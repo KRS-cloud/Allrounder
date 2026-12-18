@@ -1,0 +1,2405 @@
+{
+ "note": "Starter syllabus data. School topics follow the NCERT/CBSE pattern; college subjects are common across Indian universities. Always check your own board or university syllabus.",
+ "tracks": [
+  {
+   "id": "cbse-1",
+   "name": "CBSE Class 1",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 1,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Shapes and Space",
+      "Numbers from 1 to 9",
+      "Addition",
+      "Subtraction",
+      "Numbers from 10 to 20",
+      "Time",
+      "Measurement",
+      "Numbers from 21 to 50",
+      "Data Handling",
+      "Patterns",
+      "Numbers up to 100",
+      "Money"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Alphabet and Phonics",
+      "Simple Words",
+      "Rhymes and Poems",
+      "Short Stories",
+      "Naming Words",
+      "Action Words",
+      "Simple Sentences"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Varnamala (Swar)",
+      "Varnamala (Vyanjan)",
+      "Matra",
+      "Chhoti Kavitayen",
+      "Kahaniyan",
+      "Shabd Banana"
+     ]
+    },
+    {
+     "name": "General Awareness",
+     "chapters": [
+      "My Body",
+      "My Family",
+      "Animals Around Us",
+      "Plants Around Us",
+      "Food We Eat",
+      "Good Habits",
+      "Festivals"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-2",
+   "name": "CBSE Class 2",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 2,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Numbers up to 1000",
+      "Addition with Carrying",
+      "Subtraction with Borrowing",
+      "Multiplication Tables",
+      "Shapes and Patterns",
+      "Measurement of Length and Weight",
+      "Time and Calendar",
+      "Money",
+      "Data Handling"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Phonics and Spelling",
+      "Nouns and Pronouns",
+      "Verbs",
+      "Adjectives",
+      "Poems",
+      "Stories",
+      "Picture Composition"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Matra Revision",
+      "Sangya",
+      "Kavitayen",
+      "Kahaniyan",
+      "Vilom Shabd",
+      "Chitra Varnan"
+     ]
+    },
+    {
+     "name": "General Awareness",
+     "chapters": [
+      "Our Helpers",
+      "Means of Transport",
+      "Seasons",
+      "Water",
+      "Safety Rules",
+      "Our Country"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-3",
+   "name": "CBSE Class 3",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 3,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Numbers up to 10000",
+      "Addition and Subtraction",
+      "Multiplication",
+      "Division",
+      "Fractions (Basics)",
+      "Shapes and Designs",
+      "Measurement",
+      "Time",
+      "Money",
+      "Patterns",
+      "Data Handling"
+     ]
+    },
+    {
+     "name": "EVS",
+     "chapters": [
+      "Plants and Their Parts",
+      "Animals and Their Homes",
+      "Food",
+      "Water",
+      "Shelter",
+      "Travel and Transport",
+      "Family and Friends",
+      "Our Earth"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Nouns, Pronouns and Verbs",
+      "Adjectives and Adverbs",
+      "Tenses (Simple)",
+      "Poems",
+      "Story Writing",
+      "Letter Writing (Informal)"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran: Sangya, Sarvanam",
+      "Kriya",
+      "Kavitayen",
+      "Kahaniyan",
+      "Anuchchhed Lekhan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-4",
+   "name": "CBSE Class 4",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 4,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Large Numbers",
+      "Addition and Subtraction",
+      "Multiplication and Division",
+      "Factors and Multiples",
+      "Fractions",
+      "Decimals (Introduction)",
+      "Geometry: Lines and Angles",
+      "Perimeter and Area",
+      "Time",
+      "Money",
+      "Data Handling",
+      "Patterns"
+     ]
+    },
+    {
+     "name": "EVS",
+     "chapters": [
+      "Plants and Their Uses",
+      "Animal Life",
+      "Food and Digestion",
+      "Water and Its Sources",
+      "Houses and Shelter",
+      "Our Environment",
+      "Maps and Directions",
+      "Our Helpers and Community"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Parts of Speech",
+      "Tenses",
+      "Punctuation",
+      "Poems",
+      "Paragraph Writing",
+      "Letter Writing"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran: Vachan, Ling",
+      "Visheshan",
+      "Kavitayen",
+      "Kahaniyan",
+      "Patra Lekhan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-5",
+   "name": "CBSE Class 5",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 5,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Large Numbers and Place Value",
+      "Operations on Numbers",
+      "Factors and Multiples",
+      "Fractions",
+      "Decimals",
+      "Geometry: Angles and Shapes",
+      "Perimeter, Area and Volume",
+      "Time and Temperature",
+      "Money and Profit/Loss Basics",
+      "Data Handling",
+      "Patterns and Symmetry"
+     ]
+    },
+    {
+     "name": "EVS",
+     "chapters": [
+      "Plants: Seeds and Germination",
+      "Animals: Senses and Behaviour",
+      "Food and Health",
+      "Water: Sources and Conservation",
+      "Air and Weather",
+      "Our Body: Bones and Muscles",
+      "Natural Disasters and Safety",
+      "Maps and Our World"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Grammar: Tenses and Voice Basics",
+      "Sentences and Clauses",
+      "Vocabulary",
+      "Poems",
+      "Story and Essay Writing",
+      "Formal and Informal Letters"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran: Kaal, Muhavare",
+      "Kavitayen",
+      "Kahaniyan",
+      "Nibandh Lekhan",
+      "Patra Lekhan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-6",
+   "name": "CBSE Class 6",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 6,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Patterns in Mathematics",
+      "Lines and Angles",
+      "Number Play",
+      "Data Handling and Presentation",
+      "Prime Time (Factors and Multiples)",
+      "Perimeter and Area",
+      "Fractions",
+      "Playing with Constructions",
+      "Symmetry",
+      "The Other Side of Zero (Integers)"
+     ]
+    },
+    {
+     "name": "Science",
+     "chapters": [
+      "The Wonderful World of Science",
+      "Diversity in the Living World",
+      "Mindful Eating: A Path to a Healthy Body",
+      "Exploring Magnets",
+      "Measurement of Length and Motion",
+      "Materials Around Us",
+      "Temperature and its Measurement",
+      "A Journey through States of Water",
+      "Methods of Separation in Everyday Life",
+      "Living Creatures: Exploring their Characteristics",
+      "Nature's Treasures",
+      "Beyond Earth"
+     ]
+    },
+    {
+     "name": "Social Science",
+     "chapters": [
+      "Locating Places on the Earth",
+      "Oceans and Continents",
+      "Landforms and Life",
+      "Timeline and Sources of History",
+      "India's Cultural Roots",
+      "Unity in Diversity",
+      "Family and Community",
+      "Grassroots Democracy",
+      "The Value of Work",
+      "Economic Activities Around Us"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Grammar: Parts of Speech",
+      "Tenses",
+      "Prose Chapters",
+      "Poems",
+      "Notice and Paragraph Writing",
+      "Letter Writing"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran",
+      "Gadya Path",
+      "Kavya Path",
+      "Lekhan Kaushal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-7",
+   "name": "CBSE Class 7",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 7,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Integers",
+      "Fractions and Decimals",
+      "Data Handling",
+      "Simple Equations",
+      "Lines and Angles",
+      "The Triangle and its Properties",
+      "Comparing Quantities (Percentages)",
+      "Rational Numbers",
+      "Perimeter and Area",
+      "Algebraic Expressions",
+      "Exponents and Powers",
+      "Symmetry",
+      "Visualising Solid Shapes"
+     ]
+    },
+    {
+     "name": "Science",
+     "chapters": [
+      "Nutrition in Plants",
+      "Nutrition in Animals",
+      "Heat",
+      "Acids, Bases and Salts",
+      "Physical and Chemical Changes",
+      "Respiration in Organisms",
+      "Transportation in Animals and Plants",
+      "Reproduction in Plants",
+      "Motion and Time",
+      "Electric Current and its Effects",
+      "Light",
+      "Forests: Our Lifeline",
+      "Wastewater Story"
+     ]
+    },
+    {
+     "name": "Social Science",
+     "chapters": [
+      "Environment and Its Components",
+      "Inside Our Earth",
+      "Air and Water",
+      "Medieval Indian History: Kingdoms and Sultans",
+      "The Mughal Empire",
+      "Towns, Traders and Craftspersons",
+      "Equality in Democracy",
+      "State Government",
+      "Markets Around Us",
+      "Media and Advertising"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Grammar: Voice and Speech",
+      "Prose Chapters",
+      "Poems",
+      "Story and Diary Writing",
+      "Formal Letters"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran",
+      "Gadya Path",
+      "Kavya Path",
+      "Lekhan Kaushal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-8",
+   "name": "CBSE Class 8",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 8,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Rational Numbers",
+      "Linear Equations in One Variable",
+      "Understanding Quadrilaterals",
+      "Data Handling",
+      "Squares and Square Roots",
+      "Cubes and Cube Roots",
+      "Comparing Quantities",
+      "Algebraic Expressions and Identities",
+      "Mensuration",
+      "Exponents and Powers",
+      "Direct and Inverse Proportions",
+      "Factorisation",
+      "Introduction to Graphs"
+     ]
+    },
+    {
+     "name": "Science",
+     "chapters": [
+      "Crop Production and Management",
+      "Microorganisms: Friend and Foe",
+      "Coal and Petroleum",
+      "Combustion and Flame",
+      "Conservation of Plants and Animals",
+      "Reproduction in Animals",
+      "Reaching the Age of Adolescence",
+      "Force and Pressure",
+      "Friction",
+      "Sound",
+      "Chemical Effects of Electric Current",
+      "Some Natural Phenomena",
+      "Light"
+     ]
+    },
+    {
+     "name": "Social Science",
+     "chapters": [
+      "Resources",
+      "Land, Soil, Water, Natural Vegetation and Wildlife",
+      "Agriculture",
+      "Industries",
+      "Modern Indian History: Colonialism",
+      "The Revolt of 1857",
+      "The Indian National Movement",
+      "The Indian Constitution",
+      "Parliament and Making of Laws",
+      "The Judiciary",
+      "Public Facilities"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Grammar: Clauses and Reported Speech",
+      "Prose Chapters",
+      "Poems",
+      "Essay and Report Writing",
+      "Formal Letters and Emails"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran",
+      "Gadya Path",
+      "Kavya Path",
+      "Lekhan Kaushal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-9",
+   "name": "CBSE Class 9",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 9,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Number Systems",
+      "Polynomials",
+      "Coordinate Geometry",
+      "Linear Equations in Two Variables",
+      "Introduction to Euclid's Geometry",
+      "Lines and Angles",
+      "Triangles",
+      "Quadrilaterals",
+      "Circles",
+      "Heron's Formula",
+      "Surface Areas and Volumes",
+      "Statistics"
+     ]
+    },
+    {
+     "name": "Science",
+     "chapters": [
+      "Matter in Our Surroundings",
+      "Is Matter Around Us Pure?",
+      "Atoms and Molecules",
+      "Structure of the Atom",
+      "The Fundamental Unit of Life",
+      "Tissues",
+      "Motion",
+      "Force and Laws of Motion",
+      "Gravitation",
+      "Work and Energy",
+      "Sound",
+      "Improvement in Food Resources"
+     ]
+    },
+    {
+     "name": "Social Science",
+     "chapters": [
+      "History: The French Revolution",
+      "History: Socialism in Europe and the Russian Revolution",
+      "History: Nazism and the Rise of Hitler",
+      "History: Forest Society and Colonialism",
+      "History: Pastoralists in the Modern World",
+      "Geography: India - Size and Location",
+      "Geography: Physical Features of India",
+      "Geography: Drainage",
+      "Geography: Climate",
+      "Geography: Natural Vegetation and Wildlife",
+      "Geography: Population",
+      "Civics: What is Democracy? Why Democracy?",
+      "Civics: Constitutional Design",
+      "Civics: Electoral Politics",
+      "Civics: Working of Institutions",
+      "Civics: Democratic Rights",
+      "Economics: The Story of Village Palampur",
+      "Economics: People as Resource",
+      "Economics: Poverty as a Challenge",
+      "Economics: Food Security in India"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Grammar: Tenses, Modals, Reported Speech",
+      "Writing: Descriptive Paragraph",
+      "Writing: Story Writing",
+      "Literature: Prose (Beehive)",
+      "Literature: Poems (Beehive)",
+      "Supplementary Reader (Moments)"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran",
+      "Gadya Khand",
+      "Kavya Khand",
+      "Lekhan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-10",
+   "name": "CBSE Class 10",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 10,
+   "subjects": [
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Real Numbers",
+      "Polynomials",
+      "Pair of Linear Equations in Two Variables",
+      "Quadratic Equations",
+      "Arithmetic Progressions",
+      "Triangles",
+      "Coordinate Geometry",
+      "Introduction to Trigonometry",
+      "Some Applications of Trigonometry",
+      "Circles",
+      "Areas Related to Circles",
+      "Surface Areas and Volumes",
+      "Statistics",
+      "Probability"
+     ]
+    },
+    {
+     "name": "Science",
+     "chapters": [
+      "Chemical Reactions and Equations",
+      "Acids, Bases and Salts",
+      "Metals and Non-metals",
+      "Carbon and its Compounds",
+      "Life Processes",
+      "Control and Coordination",
+      "How do Organisms Reproduce?",
+      "Heredity",
+      "Light - Reflection and Refraction",
+      "The Human Eye and the Colourful World",
+      "Electricity",
+      "Magnetic Effects of Electric Current",
+      "Our Environment"
+     ]
+    },
+    {
+     "name": "Social Science",
+     "chapters": [
+      "History: The Rise of Nationalism in Europe",
+      "History: Nationalism in India",
+      "History: The Making of a Global World",
+      "History: The Age of Industrialisation",
+      "History: Print Culture and the Modern World",
+      "Geography: Resources and Development",
+      "Geography: Forest and Wildlife Resources",
+      "Geography: Water Resources",
+      "Geography: Agriculture",
+      "Geography: Minerals and Energy Resources",
+      "Geography: Manufacturing Industries",
+      "Geography: Lifelines of National Economy",
+      "Civics: Power Sharing",
+      "Civics: Federalism",
+      "Civics: Gender, Religion and Caste",
+      "Civics: Political Parties",
+      "Civics: Outcomes of Democracy",
+      "Economics: Development",
+      "Economics: Sectors of the Indian Economy",
+      "Economics: Money and Credit",
+      "Economics: Globalisation and the Indian Economy",
+      "Economics: Consumer Rights"
+     ]
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Grammar: Tenses, Modals, Subject-Verb Agreement, Reported Speech",
+      "Writing: Formal Letter",
+      "Writing: Analytical Paragraph",
+      "Literature: First Flight (Prose)",
+      "Literature: First Flight (Poems)",
+      "Supplementary Reader (Footprints Without Feet)"
+     ]
+    },
+    {
+     "name": "Hindi",
+     "chapters": [
+      "Vyakaran",
+      "Gadya Khand",
+      "Kavya Khand",
+      "Lekhan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-11",
+   "name": "CBSE Class 11",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 11,
+   "subjects": [
+    {
+     "name": "Physics",
+     "chapters": [
+      "Units and Measurements",
+      "Motion in a Straight Line",
+      "Motion in a Plane",
+      "Laws of Motion",
+      "Work, Energy and Power",
+      "System of Particles and Rotational Motion",
+      "Gravitation",
+      "Mechanical Properties of Solids",
+      "Mechanical Properties of Fluids",
+      "Thermal Properties of Matter",
+      "Thermodynamics",
+      "Kinetic Theory",
+      "Oscillations",
+      "Waves"
+     ],
+     "stream": "Science"
+    },
+    {
+     "name": "Chemistry",
+     "chapters": [
+      "Some Basic Concepts of Chemistry",
+      "Structure of Atom",
+      "Classification of Elements and Periodicity in Properties",
+      "Chemical Bonding and Molecular Structure",
+      "Thermodynamics",
+      "Equilibrium",
+      "Redox Reactions",
+      "Organic Chemistry - Some Basic Principles and Techniques",
+      "Hydrocarbons"
+     ],
+     "stream": "Science"
+    },
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Sets",
+      "Relations and Functions",
+      "Trigonometric Functions",
+      "Complex Numbers and Quadratic Equations",
+      "Linear Inequalities",
+      "Permutations and Combinations",
+      "Binomial Theorem",
+      "Sequences and Series",
+      "Straight Lines",
+      "Conic Sections",
+      "Introduction to Three Dimensional Geometry",
+      "Limits and Derivatives",
+      "Statistics",
+      "Probability"
+     ]
+    },
+    {
+     "name": "Biology",
+     "chapters": [
+      "The Living World",
+      "Biological Classification",
+      "Plant Kingdom",
+      "Animal Kingdom",
+      "Morphology of Flowering Plants",
+      "Anatomy of Flowering Plants",
+      "Structural Organisation in Animals",
+      "Cell: The Unit of Life",
+      "Biomolecules",
+      "Cell Cycle and Cell Division",
+      "Photosynthesis in Higher Plants",
+      "Respiration in Plants",
+      "Plant Growth and Development",
+      "Breathing and Exchange of Gases",
+      "Body Fluids and Circulation",
+      "Excretory Products and their Elimination",
+      "Locomotion and Movement",
+      "Neural Control and Coordination",
+      "Chemical Coordination and Integration"
+     ],
+     "stream": "Science"
+    },
+    {
+     "name": "Accountancy",
+     "chapters": [
+      "Introduction to Accounting",
+      "Theory Base of Accounting",
+      "Recording of Transactions I",
+      "Recording of Transactions II",
+      "Bank Reconciliation Statement",
+      "Trial Balance and Rectification of Errors",
+      "Depreciation, Provisions and Reserves",
+      "Financial Statements I",
+      "Financial Statements II"
+     ],
+     "stream": "Commerce"
+    },
+    {
+     "name": "Business Studies",
+     "chapters": [
+      "Business, Trade and Commerce",
+      "Forms of Business Organisation",
+      "Public, Private and Global Enterprises",
+      "Business Services",
+      "Emerging Modes of Business",
+      "Social Responsibility of Business and Business Ethics",
+      "Sources of Business Finance",
+      "Small Business and Entrepreneurship",
+      "Internal Trade",
+      "International Business"
+     ],
+     "stream": "Commerce"
+    },
+    {
+     "name": "Economics",
+     "chapters": [
+      "Statistics: Introduction",
+      "Statistics: Collection of Data",
+      "Statistics: Organisation of Data",
+      "Statistics: Presentation of Data",
+      "Statistics: Measures of Central Tendency",
+      "Statistics: Correlation",
+      "Statistics: Index Numbers",
+      "Indian Economy on the Eve of Independence",
+      "Indian Economy 1950-1990",
+      "Liberalisation, Privatisation and Globalisation",
+      "Human Capital Formation in India",
+      "Rural Development",
+      "Employment",
+      "Environment and Sustainable Development"
+     ],
+     "stream": "Commerce"
+    },
+    {
+     "name": "History",
+     "chapters": [
+      "Writing and City Life",
+      "An Empire Across Three Continents",
+      "Nomadic Empires",
+      "The Three Orders",
+      "Changing Cultural Traditions",
+      "Displacing Indigenous Peoples",
+      "Paths to Modernisation"
+     ],
+     "stream": "Arts"
+    },
+    {
+     "name": "Political Science",
+     "chapters": [
+      "Constitution: Why and How?",
+      "Rights in the Indian Constitution",
+      "Election and Representation",
+      "Executive",
+      "Legislature",
+      "Judiciary",
+      "Federalism",
+      "Local Governments",
+      "Political Theory: An Introduction",
+      "Freedom",
+      "Equality",
+      "Social Justice",
+      "Rights",
+      "Citizenship",
+      "Nationalism",
+      "Secularism"
+     ],
+     "stream": "Arts"
+    },
+    {
+     "name": "Geography",
+     "chapters": [
+      "Geography as a Discipline",
+      "The Origin and Evolution of the Earth",
+      "Interior of the Earth",
+      "Distribution of Oceans and Continents",
+      "Geomorphic Processes",
+      "Landforms and their Evolution",
+      "Composition and Structure of Atmosphere",
+      "Solar Radiation, Heat Balance and Temperature",
+      "Atmospheric Circulation and Weather Systems",
+      "Water in the Atmosphere",
+      "World Climate and Climate Change",
+      "Water (Oceans)",
+      "Movements of Ocean Water",
+      "Biodiversity and Conservation",
+      "India: Physical Environment"
+     ],
+     "stream": "Arts"
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Note Making and Summarising",
+      "Writing: Notice, Advertisement, Letter, Speech",
+      "Literature: Hornbill",
+      "Supplementary Reader: Snapshots"
+     ]
+    },
+    {
+     "name": "Computer Science",
+     "chapters": [
+      "Computer Systems and Organisation",
+      "Introduction to Problem Solving",
+      "Getting Started with Python",
+      "Flow of Control",
+      "Functions",
+      "Strings",
+      "Lists",
+      "Tuples and Dictionaries",
+      "Society, Law and Ethics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cbse-12",
+   "name": "CBSE Class 12",
+   "level": "school",
+   "board": "CBSE",
+   "class_level": 12,
+   "subjects": [
+    {
+     "name": "Physics",
+     "chapters": [
+      "Electric Charges and Fields",
+      "Electrostatic Potential and Capacitance",
+      "Current Electricity",
+      "Moving Charges and Magnetism",
+      "Magnetism and Matter",
+      "Electromagnetic Induction",
+      "Alternating Current",
+      "Electromagnetic Waves",
+      "Ray Optics and Optical Instruments",
+      "Wave Optics",
+      "Dual Nature of Radiation and Matter",
+      "Atoms",
+      "Nuclei",
+      "Semiconductor Electronics"
+     ],
+     "stream": "Science"
+    },
+    {
+     "name": "Chemistry",
+     "chapters": [
+      "Solutions",
+      "Electrochemistry",
+      "Chemical Kinetics",
+      "The d- and f-Block Elements",
+      "Coordination Compounds",
+      "Haloalkanes and Haloarenes",
+      "Alcohols, Phenols and Ethers",
+      "Aldehydes, Ketones and Carboxylic Acids",
+      "Amines",
+      "Biomolecules"
+     ],
+     "stream": "Science"
+    },
+    {
+     "name": "Mathematics",
+     "chapters": [
+      "Relations and Functions",
+      "Inverse Trigonometric Functions",
+      "Matrices",
+      "Determinants",
+      "Continuity and Differentiability",
+      "Application of Derivatives",
+      "Integrals",
+      "Application of Integrals",
+      "Differential Equations",
+      "Vector Algebra",
+      "Three Dimensional Geometry",
+      "Linear Programming",
+      "Probability"
+     ]
+    },
+    {
+     "name": "Biology",
+     "chapters": [
+      "Sexual Reproduction in Flowering Plants",
+      "Human Reproduction",
+      "Reproductive Health",
+      "Principles of Inheritance and Variation",
+      "Molecular Basis of Inheritance",
+      "Evolution",
+      "Human Health and Disease",
+      "Microbes in Human Welfare",
+      "Biotechnology: Principles and Processes",
+      "Biotechnology and its Applications",
+      "Organisms and Populations",
+      "Ecosystem",
+      "Biodiversity and Conservation"
+     ],
+     "stream": "Science"
+    },
+    {
+     "name": "Accountancy",
+     "chapters": [
+      "Accounting for Partnership: Basic Concepts",
+      "Admission of a Partner",
+      "Retirement and Death of a Partner",
+      "Dissolution of Partnership Firm",
+      "Accounting for Share Capital",
+      "Issue and Redemption of Debentures",
+      "Financial Statements of a Company",
+      "Analysis of Financial Statements",
+      "Accounting Ratios",
+      "Cash Flow Statement"
+     ],
+     "stream": "Commerce"
+    },
+    {
+     "name": "Business Studies",
+     "chapters": [
+      "Nature and Significance of Management",
+      "Principles of Management",
+      "Business Environment",
+      "Planning",
+      "Organising",
+      "Staffing",
+      "Directing",
+      "Controlling",
+      "Financial Management",
+      "Financial Markets",
+      "Marketing",
+      "Consumer Protection"
+     ],
+     "stream": "Commerce"
+    },
+    {
+     "name": "Economics",
+     "chapters": [
+      "Introduction to Macroeconomics",
+      "National Income Accounting",
+      "Money and Banking",
+      "Determination of Income and Employment",
+      "Government Budget and the Economy",
+      "Open Economy Macroeconomics",
+      "Introduction to Microeconomics",
+      "Theory of Consumer Behaviour",
+      "Production and Costs",
+      "The Theory of the Firm under Perfect Competition",
+      "Market Equilibrium"
+     ],
+     "stream": "Commerce"
+    },
+    {
+     "name": "History",
+     "chapters": [
+      "Bricks, Beads and Bones (Harappan Civilisation)",
+      "Kings, Farmers and Towns",
+      "Kinship, Caste and Class",
+      "Thinkers, Beliefs and Buildings",
+      "Through the Eyes of Travellers",
+      "Bhakti-Sufi Traditions",
+      "An Imperial Capital: Vijayanagara",
+      "Peasants, Zamindars and the State",
+      "Colonialism and the Countryside",
+      "Rebels and the Raj",
+      "Mahatma Gandhi and the Nationalist Movement",
+      "Framing the Constitution"
+     ],
+     "stream": "Arts"
+    },
+    {
+     "name": "Political Science",
+     "chapters": [
+      "The End of Bipolarity",
+      "New Centres of Power",
+      "Contemporary South Asia",
+      "United Nations and its Organisations",
+      "Security in the Contemporary World",
+      "Environment and Natural Resources",
+      "Globalisation",
+      "Challenges of Nation Building",
+      "Era of One-Party Dominance",
+      "Politics of Planned Development",
+      "India's External Relations",
+      "Challenges to and Restoration of the Congress System",
+      "The Crisis of Democratic Order",
+      "Regional Aspirations",
+      "Recent Developments in Indian Politics"
+     ],
+     "stream": "Arts"
+    },
+    {
+     "name": "Geography",
+     "chapters": [
+      "Human Geography: Nature and Scope",
+      "The World Population",
+      "Human Development",
+      "Primary Activities",
+      "Secondary Activities",
+      "Tertiary and Quaternary Activities",
+      "Transport and Communication",
+      "International Trade",
+      "India: Population",
+      "Human Settlements",
+      "Land Resources and Agriculture",
+      "Water Resources",
+      "Mineral and Energy Resources",
+      "Planning and Sustainable Development",
+      "Geographical Perspective on Selected Issues"
+     ],
+     "stream": "Arts"
+    },
+    {
+     "name": "English",
+     "chapters": [
+      "Reading Comprehension",
+      "Writing: Notice, Invitation, Letter, Article, Report",
+      "Literature: Flamingo (Prose)",
+      "Literature: Flamingo (Poems)",
+      "Supplementary Reader: Vistas"
+     ]
+    },
+    {
+     "name": "Computer Science",
+     "chapters": [
+      "Python Revision Tour",
+      "Functions",
+      "Exception Handling",
+      "File Handling",
+      "Data Structures: Stack",
+      "Computer Networks",
+      "Database Concepts",
+      "Structured Query Language (SQL)",
+      "Interface of Python with SQL"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "btech-cse",
+   "name": "B.Tech Computer Science (CSE / IT / AI&ML)",
+   "level": "college",
+   "degree": "B.Tech",
+   "subjects": [
+    {
+     "name": "Engineering Mathematics I",
+     "chapters": [
+      "Differential Calculus",
+      "Integral Calculus",
+      "Multivariable Calculus",
+      "Matrices and Linear Algebra",
+      "Sequences and Series"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Programming in C",
+     "chapters": [
+      "Introduction to Programming and Algorithms",
+      "Data Types, Operators and Expressions",
+      "Control Statements and Loops",
+      "Arrays and Strings",
+      "Functions and Recursion",
+      "Pointers",
+      "Structures and Unions",
+      "File Handling"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Engineering Physics",
+     "chapters": [
+      "Wave Optics",
+      "Lasers and Fibre Optics",
+      "Quantum Mechanics Basics",
+      "Semiconductor Physics",
+      "Electromagnetic Theory"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Basic Electrical Engineering",
+     "chapters": [
+      "DC Circuits",
+      "AC Circuits",
+      "Transformers",
+      "Electrical Machines Basics",
+      "Electrical Installations and Safety"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Engineering Mathematics II",
+     "chapters": [
+      "Ordinary Differential Equations",
+      "Laplace Transforms",
+      "Fourier Series",
+      "Complex Variables",
+      "Vector Calculus"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Data Structures",
+     "chapters": [
+      "Introduction and Complexity Analysis",
+      "Arrays and Linked Lists",
+      "Stacks and Queues",
+      "Trees and Binary Search Trees",
+      "Heaps and Priority Queues",
+      "Graphs and Traversals",
+      "Hashing",
+      "Sorting and Searching"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Discrete Mathematics",
+     "chapters": [
+      "Sets, Relations and Functions",
+      "Propositional and Predicate Logic",
+      "Counting and Combinatorics",
+      "Recurrence Relations",
+      "Graph Theory",
+      "Algebraic Structures"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Digital Logic Design",
+     "chapters": [
+      "Number Systems and Codes",
+      "Boolean Algebra and Logic Gates",
+      "Combinational Circuits",
+      "Sequential Circuits: Flip-flops",
+      "Counters and Registers",
+      "Memory and Programmable Logic"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Object-Oriented Programming",
+     "chapters": [
+      "OOP Concepts",
+      "Classes and Objects",
+      "Constructors and Destructors",
+      "Inheritance",
+      "Polymorphism",
+      "Exception Handling",
+      "Templates and Generics",
+      "File I/O"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Database Management Systems",
+     "chapters": [
+      "Introduction to DBMS",
+      "ER Model",
+      "Relational Model and Algebra",
+      "SQL",
+      "Normalization",
+      "Transactions and Concurrency Control",
+      "Indexing and Hashing",
+      "Recovery"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Operating Systems",
+     "chapters": [
+      "Introduction and OS Structures",
+      "Processes and Threads",
+      "CPU Scheduling",
+      "Process Synchronization",
+      "Deadlocks",
+      "Memory Management",
+      "Virtual Memory",
+      "File Systems",
+      "Disk Scheduling"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Design and Analysis of Algorithms",
+     "chapters": [
+      "Asymptotic Analysis",
+      "Divide and Conquer",
+      "Greedy Algorithms",
+      "Dynamic Programming",
+      "Backtracking and Branch and Bound",
+      "Graph Algorithms",
+      "NP-Completeness"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Computer Organization and Architecture",
+     "chapters": [
+      "Basic Computer Organization",
+      "Instruction Set Architecture",
+      "CPU Design and Pipelining",
+      "Memory Hierarchy and Cache",
+      "Input/Output Organization",
+      "Parallel Processing"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Computer Networks",
+     "chapters": [
+      "Network Models: OSI and TCP/IP",
+      "Physical Layer",
+      "Data Link Layer",
+      "Network Layer and IP Addressing",
+      "Routing Algorithms",
+      "Transport Layer: TCP and UDP",
+      "Application Layer Protocols",
+      "Network Security Basics"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Theory of Computation",
+     "chapters": [
+      "Finite Automata",
+      "Regular Expressions and Languages",
+      "Context-Free Grammars",
+      "Pushdown Automata",
+      "Turing Machines",
+      "Decidability"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Software Engineering",
+     "chapters": [
+      "Software Process Models",
+      "Requirements Engineering",
+      "Software Design",
+      "UML Diagrams",
+      "Software Testing",
+      "Project Management and Estimation",
+      "Maintenance"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Machine Learning",
+     "chapters": [
+      "Introduction to Machine Learning",
+      "Linear and Logistic Regression",
+      "Decision Trees and Random Forests",
+      "Support Vector Machines",
+      "Clustering",
+      "Dimensionality Reduction",
+      "Neural Networks Basics",
+      "Model Evaluation"
+     ],
+     "semester": 6
+    },
+    {
+     "name": "Artificial Intelligence",
+     "chapters": [
+      "Intelligent Agents",
+      "Search Algorithms",
+      "Heuristic Search",
+      "Knowledge Representation",
+      "Reasoning under Uncertainty",
+      "Planning",
+      "Natural Language Processing Basics"
+     ],
+     "semester": 6
+    },
+    {
+     "name": "Compiler Design",
+     "chapters": [
+      "Phases of a Compiler",
+      "Lexical Analysis",
+      "Syntax Analysis and Parsing",
+      "Syntax-Directed Translation",
+      "Intermediate Code Generation",
+      "Code Optimization",
+      "Code Generation"
+     ],
+     "semester": 6
+    },
+    {
+     "name": "Web Technologies",
+     "chapters": [
+      "HTML and CSS",
+      "JavaScript",
+      "Front-end Frameworks",
+      "Server-side Programming",
+      "Databases for the Web",
+      "REST APIs",
+      "Web Security"
+     ],
+     "semester": 6
+    },
+    {
+     "name": "Cloud Computing",
+     "chapters": [
+      "Cloud Concepts and Service Models",
+      "Virtualization",
+      "Containers and Docker",
+      "Cloud Storage",
+      "Cloud Security",
+      "Serverless Computing"
+     ],
+     "semester": 7
+    },
+    {
+     "name": "Information Security",
+     "chapters": [
+      "Security Concepts",
+      "Classical Ciphers",
+      "Symmetric Key Cryptography",
+      "Public Key Cryptography",
+      "Hash Functions and Digital Signatures",
+      "Network and Web Security"
+     ],
+     "semester": 7
+    }
+   ]
+  },
+  {
+   "id": "btech-mech",
+   "name": "B.Tech Mechanical Engineering",
+   "level": "college",
+   "degree": "B.Tech",
+   "subjects": [
+    {
+     "name": "Engineering Mechanics",
+     "chapters": [
+      "Force Systems",
+      "Equilibrium",
+      "Friction",
+      "Centroid and Moment of Inertia",
+      "Kinematics",
+      "Kinetics"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Engineering Thermodynamics",
+     "chapters": [
+      "Basic Concepts",
+      "First Law of Thermodynamics",
+      "Second Law and Entropy",
+      "Properties of Pure Substances",
+      "Gas Power Cycles",
+      "Vapour Power Cycles"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Strength of Materials",
+     "chapters": [
+      "Simple Stresses and Strains",
+      "Shear Force and Bending Moment",
+      "Bending Stresses",
+      "Torsion",
+      "Deflection of Beams",
+      "Columns"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Fluid Mechanics",
+     "chapters": [
+      "Fluid Properties",
+      "Fluid Statics",
+      "Fluid Kinematics",
+      "Bernoulli's Equation",
+      "Flow through Pipes",
+      "Boundary Layer Theory"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Manufacturing Processes",
+     "chapters": [
+      "Casting",
+      "Forming",
+      "Welding",
+      "Machining",
+      "Unconventional Machining"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Theory of Machines",
+     "chapters": [
+      "Mechanisms",
+      "Velocity and Acceleration Analysis",
+      "Cams",
+      "Gears and Gear Trains",
+      "Flywheel and Governors",
+      "Balancing and Vibrations"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Heat and Mass Transfer",
+     "chapters": [
+      "Conduction",
+      "Convection",
+      "Radiation",
+      "Heat Exchangers",
+      "Mass Transfer"
+     ],
+     "semester": 6
+    },
+    {
+     "name": "Machine Design",
+     "chapters": [
+      "Design Process",
+      "Design for Static and Fatigue Loads",
+      "Shafts and Keys",
+      "Bearings",
+      "Springs",
+      "Gears"
+     ],
+     "semester": 6
+    }
+   ]
+  },
+  {
+   "id": "btech-civil",
+   "name": "B.Tech Civil Engineering",
+   "level": "college",
+   "degree": "B.Tech",
+   "subjects": [
+    {
+     "name": "Surveying",
+     "chapters": [
+      "Chain and Compass Surveying",
+      "Levelling",
+      "Theodolite",
+      "Total Station and GPS",
+      "Contouring"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Building Materials and Construction",
+     "chapters": [
+      "Stones, Bricks and Cement",
+      "Concrete",
+      "Masonry",
+      "Foundations",
+      "Floors and Roofs"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Structural Analysis",
+     "chapters": [
+      "Determinate Structures",
+      "Influence Lines",
+      "Indeterminate Structures",
+      "Slope Deflection Method",
+      "Moment Distribution Method"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Geotechnical Engineering",
+     "chapters": [
+      "Soil Properties",
+      "Soil Classification",
+      "Permeability and Seepage",
+      "Compaction and Consolidation",
+      "Shear Strength",
+      "Bearing Capacity"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Transportation Engineering",
+     "chapters": [
+      "Highway Planning",
+      "Geometric Design",
+      "Pavement Materials",
+      "Pavement Design",
+      "Traffic Engineering",
+      "Railways and Airports"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Environmental Engineering",
+     "chapters": [
+      "Water Demand and Sources",
+      "Water Treatment",
+      "Sewage Collection",
+      "Wastewater Treatment",
+      "Solid Waste Management",
+      "Air Pollution"
+     ],
+     "semester": 6
+    },
+    {
+     "name": "Design of Concrete Structures",
+     "chapters": [
+      "Limit State Design",
+      "Beams",
+      "Slabs",
+      "Columns",
+      "Footings"
+     ],
+     "semester": 6
+    }
+   ]
+  },
+  {
+   "id": "btech-ece",
+   "name": "B.Tech Electronics / Electrical (ECE / EE)",
+   "level": "college",
+   "degree": "B.Tech",
+   "subjects": [
+    {
+     "name": "Electronic Devices",
+     "chapters": [
+      "Semiconductor Physics",
+      "PN Junction Diode",
+      "BJT",
+      "FET and MOSFET",
+      "Special Diodes"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Signals and Systems",
+     "chapters": [
+      "Classification of Signals",
+      "LTI Systems",
+      "Fourier Series",
+      "Fourier Transform",
+      "Laplace Transform",
+      "Z-Transform"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Analog Circuits",
+     "chapters": [
+      "Amplifiers",
+      "Feedback",
+      "Oscillators",
+      "Operational Amplifiers",
+      "Power Amplifiers"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Digital Electronics",
+     "chapters": [
+      "Boolean Algebra",
+      "Combinational Circuits",
+      "Sequential Circuits",
+      "Logic Families",
+      "A/D and D/A Converters"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Electrical Machines",
+     "chapters": [
+      "DC Machines",
+      "Transformers",
+      "Induction Motors",
+      "Synchronous Machines"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Control Systems",
+     "chapters": [
+      "Transfer Functions",
+      "Time Response",
+      "Stability and Routh Criterion",
+      "Root Locus",
+      "Frequency Response",
+      "State Space"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Microprocessors and Microcontrollers",
+     "chapters": [
+      "8085/8086 Architecture",
+      "Instruction Set",
+      "Assembly Programming",
+      "Interfacing",
+      "8051 Microcontroller",
+      "Embedded Basics"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Communication Systems",
+     "chapters": [
+      "Amplitude Modulation",
+      "Frequency Modulation",
+      "Sampling and Pulse Modulation",
+      "Digital Modulation",
+      "Noise",
+      "Information Theory"
+     ],
+     "semester": 6
+    }
+   ]
+  },
+  {
+   "id": "bca",
+   "name": "BCA (Computer Applications)",
+   "level": "college",
+   "degree": "BCA",
+   "subjects": [
+    {
+     "name": "Fundamentals of Computers",
+     "chapters": [
+      "Computer Basics",
+      "Number Systems",
+      "Hardware and Software",
+      "Operating System Basics",
+      "Internet Basics"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Programming in C",
+     "chapters": [
+      "Basics of C",
+      "Control Structures",
+      "Arrays and Strings",
+      "Functions",
+      "Pointers",
+      "Structures and Files"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Data Structures",
+     "chapters": [
+      "Arrays and Linked Lists",
+      "Stacks and Queues",
+      "Trees",
+      "Graphs",
+      "Sorting and Searching"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Object-Oriented Programming with Java",
+     "chapters": [
+      "Java Basics",
+      "Classes and Objects",
+      "Inheritance and Interfaces",
+      "Exception Handling",
+      "Collections",
+      "GUI Basics"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Database Management Systems",
+     "chapters": [
+      "DBMS Concepts",
+      "ER Model",
+      "SQL",
+      "Normalization",
+      "Transactions"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Python Programming",
+     "chapters": [
+      "Python Basics",
+      "Data Types and Collections",
+      "Functions and Modules",
+      "File Handling",
+      "OOP in Python",
+      "Libraries: NumPy and Pandas"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Web Development",
+     "chapters": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "PHP or Node.js Basics",
+      "Databases with Web Apps"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Computer Networks",
+     "chapters": [
+      "Network Basics",
+      "OSI and TCP/IP",
+      "IP Addressing",
+      "Protocols",
+      "Network Security"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Software Engineering",
+     "chapters": [
+      "SDLC Models",
+      "Requirements",
+      "Design",
+      "Testing",
+      "Maintenance"
+     ],
+     "semester": 5
+    }
+   ]
+  },
+  {
+   "id": "bsc-pcm",
+   "name": "B.Sc (Physics, Chemistry, Mathematics)",
+   "level": "college",
+   "degree": "B.Sc",
+   "subjects": [
+    {
+     "name": "Mechanics",
+     "chapters": [
+      "Vectors",
+      "Laws of Motion",
+      "Work and Energy",
+      "Rotational Dynamics",
+      "Gravitation",
+      "Oscillations",
+      "Special Relativity"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Electricity and Magnetism",
+     "chapters": [
+      "Electrostatics",
+      "Dielectrics",
+      "Magnetostatics",
+      "Electromagnetic Induction",
+      "Maxwell's Equations"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Waves and Optics",
+     "chapters": [
+      "Wave Motion",
+      "Superposition",
+      "Interference",
+      "Diffraction",
+      "Polarization"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Quantum Mechanics",
+     "chapters": [
+      "Origin of Quantum Theory",
+      "Wave-Particle Duality",
+      "Schrodinger Equation",
+      "Particle in a Box",
+      "Hydrogen Atom"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Inorganic Chemistry",
+     "chapters": [
+      "Atomic Structure",
+      "Periodic Properties",
+      "Chemical Bonding",
+      "s- and p-Block Elements",
+      "Coordination Chemistry"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Organic Chemistry",
+     "chapters": [
+      "Basic Concepts",
+      "Stereochemistry",
+      "Hydrocarbons",
+      "Alcohols, Phenols and Ethers",
+      "Carbonyl Compounds",
+      "Amines"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Physical Chemistry",
+     "chapters": [
+      "Gaseous State",
+      "Thermodynamics",
+      "Chemical Equilibrium",
+      "Chemical Kinetics",
+      "Electrochemistry"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Calculus",
+     "chapters": [
+      "Limits and Continuity",
+      "Differentiation",
+      "Applications of Derivatives",
+      "Integration",
+      "Partial Derivatives"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Algebra",
+     "chapters": [
+      "Matrices",
+      "Group Theory",
+      "Rings and Fields",
+      "Vector Spaces",
+      "Linear Transformations"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Real Analysis",
+     "chapters": [
+      "Real Number System",
+      "Sequences",
+      "Series",
+      "Continuity",
+      "Riemann Integration"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Differential Equations",
+     "chapters": [
+      "First Order Equations",
+      "Higher Order Linear Equations",
+      "Series Solutions",
+      "Partial Differential Equations"
+     ],
+     "semester": 4
+    }
+   ]
+  },
+  {
+   "id": "bsc-bio",
+   "name": "B.Sc (Biology: Zoology, Botany, Chemistry)",
+   "level": "college",
+   "degree": "B.Sc",
+   "subjects": [
+    {
+     "name": "Cell Biology",
+     "chapters": [
+      "Cell Structure",
+      "Cell Membrane",
+      "Cell Organelles",
+      "Cell Cycle",
+      "Cell Signalling"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Plant Diversity",
+     "chapters": [
+      "Algae",
+      "Fungi",
+      "Bryophytes",
+      "Pteridophytes",
+      "Gymnosperms",
+      "Angiosperms"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Animal Diversity",
+     "chapters": [
+      "Protista",
+      "Non-chordates",
+      "Chordates",
+      "Animal Classification"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Genetics",
+     "chapters": [
+      "Mendelian Genetics",
+      "Linkage and Crossing Over",
+      "Mutations",
+      "Molecular Genetics",
+      "Population Genetics"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Biochemistry",
+     "chapters": [
+      "Biomolecules",
+      "Enzymes",
+      "Metabolism of Carbohydrates",
+      "Metabolism of Lipids and Proteins",
+      "Bioenergetics"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Ecology",
+     "chapters": [
+      "Ecosystem Structure",
+      "Population Ecology",
+      "Community Ecology",
+      "Biogeochemical Cycles",
+      "Conservation"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Microbiology",
+     "chapters": [
+      "Microbial World",
+      "Bacteria",
+      "Viruses",
+      "Microbial Growth",
+      "Applied Microbiology"
+     ],
+     "semester": 4
+    }
+   ]
+  },
+  {
+   "id": "bcom",
+   "name": "B.Com (Commerce)",
+   "level": "college",
+   "degree": "B.Com",
+   "subjects": [
+    {
+     "name": "Financial Accounting",
+     "chapters": [
+      "Accounting Concepts",
+      "Journal and Ledger",
+      "Final Accounts",
+      "Depreciation",
+      "Bills of Exchange",
+      "Consignment and Joint Venture"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Business Economics",
+     "chapters": [
+      "Demand and Supply",
+      "Consumer Behaviour",
+      "Production and Cost",
+      "Market Structures",
+      "National Income"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Business Law",
+     "chapters": [
+      "Indian Contract Act",
+      "Sale of Goods Act",
+      "Partnership Act",
+      "Negotiable Instruments Act",
+      "Consumer Protection Act"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Business Statistics",
+     "chapters": [
+      "Data Collection and Presentation",
+      "Measures of Central Tendency",
+      "Dispersion",
+      "Correlation and Regression",
+      "Index Numbers",
+      "Probability"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Corporate Accounting",
+     "chapters": [
+      "Issue of Shares",
+      "Debentures",
+      "Company Final Accounts",
+      "Amalgamation",
+      "Valuation of Shares"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Cost Accounting",
+     "chapters": [
+      "Cost Concepts",
+      "Material Costing",
+      "Labour Costing",
+      "Overheads",
+      "Marginal Costing"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "Income Tax",
+     "chapters": [
+      "Basic Concepts",
+      "Residential Status",
+      "Income from Salary",
+      "Income from House Property",
+      "Business Income",
+      "Capital Gains",
+      "Deductions"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Auditing",
+     "chapters": [
+      "Introduction to Auditing",
+      "Internal Control",
+      "Vouching",
+      "Company Audit",
+      "Audit Report"
+     ],
+     "semester": 5
+    },
+    {
+     "name": "Banking and Insurance",
+     "chapters": [
+      "Banking System in India",
+      "RBI and Monetary Policy",
+      "Digital Banking",
+      "Principles of Insurance",
+      "Life and General Insurance"
+     ],
+     "semester": 6
+    },
+    {
+     "name": "Management Accounting",
+     "chapters": [
+      "Ratio Analysis",
+      "Fund Flow and Cash Flow",
+      "Budgetary Control",
+      "Standard Costing"
+     ],
+     "semester": 6
+    }
+   ]
+  },
+  {
+   "id": "ba",
+   "name": "BA (Arts / Humanities)",
+   "level": "college",
+   "degree": "BA",
+   "subjects": [
+    {
+     "name": "Indian History",
+     "chapters": [
+      "Ancient India",
+      "Mauryan and Gupta Empires",
+      "Medieval India: Delhi Sultanate",
+      "The Mughal Empire",
+      "Colonial India",
+      "Freedom Struggle"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Political Theory",
+     "chapters": [
+      "What is Politics",
+      "State and Sovereignty",
+      "Liberty, Equality and Justice",
+      "Rights",
+      "Democracy"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Indian Constitution",
+     "chapters": [
+      "Making of the Constitution",
+      "Preamble",
+      "Fundamental Rights and Duties",
+      "Directive Principles",
+      "Union and State Government",
+      "Judiciary"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Microeconomics",
+     "chapters": [
+      "Demand and Supply",
+      "Consumer Theory",
+      "Production",
+      "Costs",
+      "Market Forms"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Macroeconomics",
+     "chapters": [
+      "National Income",
+      "Money and Inflation",
+      "Consumption and Investment",
+      "Fiscal and Monetary Policy",
+      "Economic Growth"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Sociology",
+     "chapters": [
+      "Sociology as a Discipline",
+      "Society, Culture and Socialization",
+      "Social Groups",
+      "Social Stratification",
+      "Social Change"
+     ],
+     "semester": 3
+    },
+    {
+     "name": "Psychology",
+     "chapters": [
+      "Introduction to Psychology",
+      "Sensation and Perception",
+      "Learning",
+      "Memory",
+      "Motivation and Emotion",
+      "Personality"
+     ],
+     "semester": 4
+    },
+    {
+     "name": "English Literature",
+     "chapters": [
+      "Poetry",
+      "Drama",
+      "Prose and Essays",
+      "The Novel",
+      "Literary Criticism"
+     ],
+     "semester": 4
+    }
+   ]
+  },
+  {
+   "id": "mba",
+   "name": "MBA (Business Administration)",
+   "level": "college",
+   "degree": "MBA",
+   "subjects": [
+    {
+     "name": "Principles of Management",
+     "chapters": [
+      "Evolution of Management",
+      "Planning",
+      "Organising",
+      "Leading",
+      "Controlling"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Managerial Economics",
+     "chapters": [
+      "Demand Analysis",
+      "Production and Cost",
+      "Pricing Decisions",
+      "Market Structures",
+      "Macroeconomic Environment"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Financial Accounting for Managers",
+     "chapters": [
+      "Accounting Concepts",
+      "Financial Statements",
+      "Ratio Analysis",
+      "Cash Flow Analysis"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Organisational Behaviour",
+     "chapters": [
+      "Individual Behaviour",
+      "Motivation",
+      "Group Dynamics",
+      "Leadership",
+      "Organisational Culture and Change"
+     ],
+     "semester": 1
+    },
+    {
+     "name": "Marketing Management",
+     "chapters": [
+      "Marketing Concepts",
+      "Consumer Behaviour",
+      "Segmentation, Targeting and Positioning",
+      "Product and Pricing",
+      "Promotion and Distribution",
+      "Digital Marketing"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Human Resource Management",
+     "chapters": [
+      "HR Planning",
+      "Recruitment and Selection",
+      "Training and Development",
+      "Performance Appraisal",
+      "Compensation",
+      "Industrial Relations"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Financial Management",
+     "chapters": [
+      "Time Value of Money",
+      "Capital Budgeting",
+      "Cost of Capital",
+      "Capital Structure",
+      "Working Capital Management",
+      "Dividend Policy"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Operations Management",
+     "chapters": [
+      "Operations Strategy",
+      "Forecasting",
+      "Capacity and Facility Planning",
+      "Inventory Management",
+      "Quality Management",
+      "Supply Chain Management"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Business Research Methods",
+     "chapters": [
+      "Research Design",
+      "Data Collection",
+      "Sampling",
+      "Hypothesis Testing",
+      "Report Writing"
+     ],
+     "semester": 2
+    },
+    {
+     "name": "Strategic Management",
+     "chapters": [
+      "Strategy Concepts",
+      "Environmental Analysis",
+      "Competitive Strategy",
+      "Corporate Strategy",
+      "Strategy Implementation"
+     ],
+     "semester": 3
+    }
+   ]
+  }
+ ]
+}

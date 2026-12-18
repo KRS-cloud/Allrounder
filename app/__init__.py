@@ -38,8 +38,11 @@ def create_app(config_name=None):
     from .auth.routes import bp as auth_bp
     from .dashboard.routes import bp as dashboard_bp
     from .modules.careermap.routes import bp as careermap_bp
+    from .modules.doubts.routes import bp as doubts_bp
     from .modules.documind.routes import bp as documind_bp
     from .modules.edupredict.routes import bp as edupredict_bp
+    from .modules.planner.routes import bp as planner_bp
+    from .modules.syllabus.routes import bp as syllabus_bp
     from .profile.routes import bp as profile_bp
 
     app.register_blueprint(auth_bp)
@@ -48,6 +51,9 @@ def create_app(config_name=None):
     app.register_blueprint(documind_bp)
     app.register_blueprint(edupredict_bp)
     app.register_blueprint(careermap_bp)
+    app.register_blueprint(syllabus_bp)
+    app.register_blueprint(doubts_bp)
+    app.register_blueprint(planner_bp)
     app.register_blueprint(admin_bp)
 
     _register_error_pages(app)
@@ -141,6 +147,9 @@ def _register_nav(app):
         ("dashboard.index", "grid-1x2", "Dashboard"),
         ("dashboard.report", "clipboard-data", "Development report"),
         ("profile.view", "person-circle", "My Profile"),
+        ("syllabus.index", "journal-bookmark", "Syllabus"),
+        ("doubts.index", "question-circle", "Doubt solver"),
+        ("planner.index", "calendar2-week", "Study planner"),
         ("documind.index", "file-earmark-text", "Document Intelligence"),
         ("documind.ask", "chat-square-quote", "Ask my documents"),
         ("edupredict.index", "graph-up", "Academic Analysis"),

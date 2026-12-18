@@ -8,7 +8,8 @@
     <form method="post" novalidate>
       {{ form.hidden_tag() }}
       {% for f in [form.email, form.password] %}{% with field=f %}{% include "_form_field.html" %}{% endwith %}{% endfor %}
-      <div class="form-check mb-3">{{ form.remember(class="form-check-input") }} {{ form.remember.label(class="form-check-label") }}</div>
+      <div class="d-flex align-items-center mb-3"><div class="form-check me-auto">{{ form.remember(class="form-check-input") }} {{ form.remember.label(class="form-check-label") }}</div>
+        <a class="small" href="{{ url_for('auth.forgot') }}">Forgot password?</a></div>
       {{ form.submit(class="btn btn-primary w-100") }}
     </form>
     <p class="text-center mt-3 mb-0 small">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>

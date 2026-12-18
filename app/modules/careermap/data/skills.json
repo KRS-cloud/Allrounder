@@ -518,5 +518,244 @@
    "led a team",
    "team lead"
   ]
+ },
+ "Biology": {
+  "category": "science",
+  "aliases": [
+   "biology",
+   "zoology",
+   "botany"
+  ]
+ },
+ "Chemistry": {
+  "category": "science",
+  "aliases": [
+   "chemistry"
+  ]
+ },
+ "Physics": {
+  "category": "science",
+  "aliases": [
+   "physics"
+  ]
+ },
+ "Accounting": {
+  "category": "commerce",
+  "aliases": [
+   "accounting",
+   "accountancy",
+   "tally",
+   "bookkeeping"
+  ]
+ },
+ "Taxation": {
+  "category": "commerce",
+  "aliases": [
+   "taxation",
+   "gst",
+   "income tax"
+  ]
+ },
+ "Auditing": {
+  "category": "commerce",
+  "aliases": [
+   "auditing",
+   "audit"
+  ]
+ },
+ "Business Law": {
+  "category": "commerce",
+  "aliases": [
+   "business law",
+   "corporate law",
+   "company law"
+  ]
+ },
+ "Financial Analysis": {
+  "category": "commerce",
+  "aliases": [
+   "financial analysis",
+   "financial modelling",
+   "financial modeling"
+  ]
+ },
+ "Economics": {
+  "category": "commerce",
+  "aliases": [
+   "economics"
+  ]
+ },
+ "Teaching": {
+  "category": "humanities",
+  "aliases": [
+   "teaching",
+   "tutoring",
+   "tutor"
+  ]
+ },
+ "Public Speaking": {
+  "category": "soft",
+  "aliases": [
+   "public speaking",
+   "debate",
+   "anchoring"
+  ]
+ },
+ "Writing": {
+  "category": "humanities",
+  "aliases": [
+   "writing",
+   "essay writing"
+  ]
+ },
+ "Content Writing": {
+  "category": "creative",
+  "aliases": [
+   "content writing",
+   "copywriting",
+   "blogging"
+  ]
+ },
+ "Research": {
+  "category": "humanities",
+  "aliases": [
+   "research"
+  ]
+ },
+ "Graphic Design": {
+  "category": "creative",
+  "aliases": [
+   "graphic design",
+   "photoshop",
+   "illustrator",
+   "canva",
+   "coreldraw"
+  ]
+ },
+ "UI/UX Design": {
+  "category": "creative",
+  "aliases": [
+   "ui/ux",
+   "ux design",
+   "ui design",
+   "figma"
+  ]
+ },
+ "Drawing / Sketching": {
+  "category": "creative",
+  "aliases": [
+   "drawing",
+   "sketching"
+  ]
+ },
+ "Digital Marketing": {
+  "category": "commerce",
+  "aliases": [
+   "digital marketing",
+   "seo",
+   "social media marketing",
+   "google ads"
+  ]
+ },
+ "Sales": {
+  "category": "commerce",
+  "aliases": [
+   "sales",
+   "selling"
+  ]
+ },
+ "Psychology": {
+  "category": "humanities",
+  "aliases": [
+   "psychology",
+   "counselling",
+   "counseling"
+  ]
+ },
+ "Patient Care": {
+  "category": "health",
+  "aliases": [
+   "patient care",
+   "first aid",
+   "nursing"
+  ]
+ },
+ "Pharmacology": {
+  "category": "health",
+  "aliases": [
+   "pharmacology"
+  ]
+ },
+ "Legal Research": {
+  "category": "humanities",
+  "aliases": [
+   "legal research",
+   "legal drafting"
+  ]
+ },
+ "Current Affairs": {
+  "category": "humanities",
+  "aliases": [
+   "current affairs",
+   "general knowledge"
+  ]
+ },
+ "Indian Polity": {
+  "category": "humanities",
+  "aliases": [
+   "indian polity",
+   "polity",
+   "indian constitution"
+  ]
+ },
+ "Indian History": {
+  "category": "humanities",
+  "aliases": [
+   "indian history"
+  ]
+ },
+ "Quantitative Aptitude": {
+  "category": "math",
+  "aliases": [
+   "quantitative aptitude",
+   "aptitude"
+  ]
+ },
+ "Reasoning": {
+  "category": "math",
+  "aliases": [
+   "logical reasoning",
+   "reasoning"
+  ]
+ },
+ "Mechanical Design": {
+  "category": "engineering",
+  "aliases": [
+   "mechanical design",
+   "solidworks",
+   "catia"
+  ]
+ },
+ "AutoCAD": {
+  "category": "engineering",
+  "aliases": [
+   "autocad"
+  ]
+ },
+ "Structural Design": {
+  "category": "engineering",
+  "aliases": [
+   "structural design",
+   "staad pro",
+   "staad.pro",
+   "etabs"
+  ]
+ },
+ "Surveying": {
+  "category": "engineering",
+  "aliases": [
+   "surveying",
+   "total station"
+  ]
  }
 }

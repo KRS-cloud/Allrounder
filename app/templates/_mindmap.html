@@ -1,0 +1,12 @@
+{# A mind map drawn with HTML/CSS. Needs: mm = {"title", "branches": [{"title", "children"}]} #}
+<div class="mindmap">
+  <div class="mm-center"><i class="bi bi-diagram-3"></i> {{ mm.title }}</div>
+  <div class="mm-branches">
+    {% for b in mm.branches %}
+    <div class="mm-branch mm-c{{ loop.index0 % 8 }}">
+      <div class="mm-node">{{ b.title }}</div>
+      {% if b.children %}<ul class="mm-children">{% for c in b.children %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>

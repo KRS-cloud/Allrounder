@@ -3,7 +3,7 @@ import io
 import pytest
 
 from app.models import (CareerProfile, LearningProgress, LearningRoadmap, Resume, Skill, StudentSkill, User)
-from app.modules.careermap.catalog import ensure_seeded
+from app.modules.careermap.catalog import _load, ensure_seeded
 from app.modules.careermap.matching import recommend, skill_gap
 from app.modules.careermap.resume_parser import parse_resume
 from tests import samples
@@ -26,7 +26,7 @@ def test_seed_is_idempotent(app):
     n_skills, n_careers = Skill.query.count(), CareerProfile.query.count()
     ensure_seeded()
     assert Skill.query.count() == n_skills > 50
-    assert CareerProfile.query.count() == n_careers == 9
+    assert CareerProfile.query.count() == n_careers == len(_load("careers.json")) >= 20
 
 
 def test_resume_parser_sections_and_skills(app):

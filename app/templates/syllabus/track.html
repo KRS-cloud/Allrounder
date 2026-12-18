@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ track.name }}{% endblock %}
+{% block page_title %}Syllabus{% endblock %}
+{% block content %}
+<a href="{{ url_for('syllabus.index') }}" class="small"><i class="bi bi-arrow-left"></i> All classes and courses</a>
+<div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-3">
+  <h2 class="h5 mb-0 me-auto">{{ track.name }}</h2>
+  {% if is_mine %}<span class="badge text-bg-success"><i class="bi bi-check2"></i> My syllabus</span>
+  {% else %}
+  <form method="post" action="{{ url_for('syllabus.choose', track_id=track.id) }}">{{ action_form.hidden_tag() }}
+    <button class="btn btn-outline-primary btn-sm"><i class="bi bi-bookmark-plus"></i> Make this my syllabus</button></form>
+  {% endif %}
+</div>
+{% macro subject_card(s, i) %}
+<div class="col-md-6 col-xl-4"><a class="card track-card h-100 reveal text-decoration-none" style="--i:{{ i % 12 }}" href="{{ url_for('syllabus.subject', track_id=track.id, slug=s.slug) }}">
+  <div class="card-body"><div class="d-flex align-items-start gap-2">
+    <span class="icon-bubble"><i class="bi bi-book"></i></span>
+    <div><div class="fw-semibold">{{ s.name }}</div>
+      <div class="small text-muted">{{ s.chapters|length }} {{ 'chapters' if track.level == 'school' else 'units' }}{% if s.stream %} · {{ s.stream }}{% endif %}</div></div></div></div></a></div>
+{% endmacro %}
+{% if semesters %}
+  {% for sem in semesters %}
+  <h3 class="h6 mt-3">Semester {{ sem }}{% if profile.current_semester == sem %} <span class="badge text-bg-primary">Your semester</span>{% endif %}</h3>
+  <div class="row g-2">{% for s in subjects if s.semester == sem %}{{ subject_card(s, loop.index0) }}{% endfor %}</div>
+  {% endfor %}
+{% else %}
+  {% if profile.stream and track.class_level and track.class_level >= 11 %}<p class="small text-muted">Your stream ({{ profile.stream }}) subjects are shown first.</p>{% endif %}
+  <div class="row g-2">{% for s in subjects %}{{ subject_card(s, loop.index0) }}{% endfor %}</div>
+{% endif %}
+<p class="small text-muted mt-3"><i class="bi bi-info-circle"></i> {{ note }}</p>
+{% endblock %}

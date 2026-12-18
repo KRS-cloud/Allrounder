@@ -66,6 +66,15 @@ class Config:
     LLM_MODEL = os.environ.get("LLM_MODEL", "claude-opus-5-5")
     LLM_EFFORT = os.environ.get("LLM_EFFORT", "low")
 
+    # ---------- Email (password reset) ----------
+    MAIL_SERVER = os.environ.get("MAIL_SERVER", "")
+    MAIL_PORT = int(os.environ.get("MAIL_PORT", 587))
+    MAIL_USERNAME = os.environ.get("MAIL_USERNAME", "")
+    MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD", "")
+    MAIL_USE_TLS = _bool("MAIL_USE_TLS", True)
+    MAIL_FROM = os.environ.get("MAIL_FROM", "")
+    PASSWORD_RESET_MAX_AGE = 3600  # reset links work for 1 hour
+
     # ---------- Rate limiting ----------
     RATELIMIT_ENABLED = True
     RATELIMIT_STORAGE_URI = os.environ.get("RATELIMIT_STORAGE_URI", "memory://")

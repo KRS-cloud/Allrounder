@@ -13,10 +13,17 @@
   <div class="progress mb-4" role="progressbar" aria-label="Profile completeness" aria-valuenow="{{ completeness }}" aria-valuemin="0" aria-valuemax="100">
     <div class="progress-bar" data-width="{{ completeness }}" style="width: {{ completeness }}%"></div></div>
   <dl class="row mb-0">
-    {% for label, value in [('College', profile.college), ('Degree', profile.degree), ('Branch', profile.branch),
-                            ('Current semester', profile.current_semester), ('Graduation year', profile.graduation_year)] %}
+    {% if profile.is_school %}
+    {% set rows = [('School', profile.college), ('Board', profile.board), ('Class', profile.class_level), ('Stream', profile.stream)] %}
+    {% else %}
+    {% set rows = [('College', profile.college), ('Degree', profile.degree), ('Branch', profile.branch),
+                   ('Current semester', profile.current_semester), ('Graduation year', profile.graduation_year)] %}
+    {% endif %}
+    {% for label, value in rows %}
       <dt class="col-sm-4">{{ label }}</dt><dd class="col-sm-8">{{ value if value else '—' }}</dd>
     {% endfor %}
+    <dt class="col-sm-4">My syllabus</dt>
+    <dd class="col-sm-8">{% if syllabus %}<a href="{{ url_for('syllabus.track', track_id=syllabus.id) }}">{{ syllabus.name }}</a>{% else %}—{% endif %}</dd>
     <dt class="col-sm-4">Interests</dt>
     <dd class="col-sm-8">{% for i in profile.interest_list %}<span class="badge text-bg-light border me-1">{{ i }}</span>{% else %}—{% endfor %}</dd>
   </dl>

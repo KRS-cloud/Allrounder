@@ -909,5 +909,862 @@
    "llm",
    "text"
   ]
+ },
+ {
+  "career_name": "Doctor (MBBS)",
+  "career_description": "Diagnoses and treats patients. Needs Science (PCB) in Class 11-12, the NEET exam and an MBBS degree.",
+  "stages": [
+   "Class 11-12 Science (PCB)",
+   "NEET Preparation",
+   "MBBS Degree",
+   "Internship and Specialisation"
+  ],
+  "required_skills": [
+   {
+    "skill": "Biology",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Chemistry",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Physics",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Patient Care",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "biology",
+   "chemistry",
+   "physics",
+   "zoology",
+   "botany"
+  ],
+  "interests": [
+   "medicine",
+   "doctor",
+   "health",
+   "biology",
+   "helping people"
+  ]
+ },
+ {
+  "career_name": "Nurse",
+  "career_description": "Cares for patients in hospitals and clinics. Needs a B.Sc Nursing or GNM course after Class 12 (Science).",
+  "stages": [
+   "Class 11-12 Science",
+   "B.Sc Nursing / GNM",
+   "Clinical Training",
+   "Registration and Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Biology",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Chemistry",
+    "weight": 1,
+    "stage": 1
+   },
+   {
+    "skill": "Patient Care",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Teamwork",
+    "weight": 2,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "biology",
+   "chemistry"
+  ],
+  "interests": [
+   "health",
+   "nursing",
+   "helping people",
+   "medicine"
+  ]
+ },
+ {
+  "career_name": "Pharmacist",
+  "career_description": "Prepares and explains medicines. Needs a D.Pharm or B.Pharm after Class 12 (Science).",
+  "stages": [
+   "Class 11-12 Science",
+   "D.Pharm / B.Pharm",
+   "Practical Training",
+   "Registration and Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Chemistry",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Biology",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Pharmacology",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Patient Care",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Communication",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "chemistry",
+   "biology"
+  ],
+  "interests": [
+   "medicine",
+   "pharmacy",
+   "chemistry",
+   "health"
+  ]
+ },
+ {
+  "career_name": "Chartered Accountant",
+  "career_description": "Handles accounts, audit and tax for companies. Path: CA Foundation, Intermediate, articleship and CA Final (ICAI).",
+  "stages": [
+   "Commerce Foundations",
+   "CA Foundation",
+   "CA Intermediate",
+   "Articleship and CA Final"
+  ],
+  "required_skills": [
+   {
+    "skill": "Accounting",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Economics",
+    "weight": 1,
+    "stage": 1
+   },
+   {
+    "skill": "Business Law",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Taxation",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Auditing",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Financial Analysis",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Excel",
+    "weight": 2,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "accountancy",
+   "accounting",
+   "economics",
+   "business studies",
+   "taxation",
+   "auditing"
+  ],
+  "interests": [
+   "accounts",
+   "finance",
+   "commerce",
+   "tax",
+   "ca"
+  ]
+ },
+ {
+  "career_name": "Financial Analyst",
+  "career_description": "Studies companies and markets to guide investment decisions. Common after B.Com, BBA, MBA or CFA.",
+  "stages": [
+   "Commerce / Maths Foundations",
+   "Accounting and Finance",
+   "Tools and Analysis",
+   "Certification and Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Economics",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Statistics",
+    "weight": 1,
+    "stage": 1
+   },
+   {
+    "skill": "Accounting",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Financial Analysis",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Excel",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Communication",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "economics",
+   "accountancy",
+   "statistics",
+   "financial management"
+  ],
+  "interests": [
+   "finance",
+   "stock market",
+   "investment",
+   "money"
+  ]
+ },
+ {
+  "career_name": "Bank Officer (PO)",
+  "career_description": "Works in a public or private bank. Selected through IBPS / SBI exams after any graduation.",
+  "stages": [
+   "Graduation (any stream)",
+   "Aptitude Practice",
+   "IBPS / SBI Exams",
+   "Bank Training"
+  ],
+  "required_skills": [
+   {
+    "skill": "Quantitative Aptitude",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Reasoning",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Current Affairs",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Economics",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Excel",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "mathematics",
+   "economics",
+   "banking"
+  ],
+  "interests": [
+   "banking",
+   "government job",
+   "finance"
+  ]
+ },
+ {
+  "career_name": "Civil Services Officer (IAS / IPS)",
+  "career_description": "Runs government departments and districts. Selected through the UPSC Civil Services Exam after graduation.",
+  "stages": [
+   "Graduation (any stream)",
+   "Foundation: NCERTs and Newspapers",
+   "UPSC Prelims",
+   "UPSC Mains and Interview"
+  ],
+  "required_skills": [
+   {
+    "skill": "Indian History",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Indian Polity",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Current Affairs",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Economics",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Writing",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Leadership",
+    "weight": 2,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "history",
+   "political science",
+   "geography",
+   "economics"
+  ],
+  "interests": [
+   "ias",
+   "upsc",
+   "government",
+   "public service",
+   "civil services"
+  ]
+ },
+ {
+  "career_name": "Lawyer",
+  "career_description": "Advises clients and argues cases in court. Path: CLAT or other entrance, a law degree (5-year BA LLB or 3-year LLB) and Bar Council enrolment.",
+  "stages": [
+   "Class 12 (any stream)",
+   "CLAT and Law Degree",
+   "Internships",
+   "Bar Enrolment and Practice"
+  ],
+  "required_skills": [
+   {
+    "skill": "Indian Polity",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Legal Research",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Business Law",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Writing",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Public Speaking",
+    "weight": 3,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "political science",
+   "legal studies",
+   "english",
+   "history"
+  ],
+  "interests": [
+   "law",
+   "lawyer",
+   "justice",
+   "debate"
+  ]
+ },
+ {
+  "career_name": "Teacher",
+  "career_description": "Teaches students in schools or coaching. Needs graduation in a subject, B.Ed and the CTET / State TET exam.",
+  "stages": [
+   "Graduation in your Subject",
+   "B.Ed / D.El.Ed",
+   "CTET / TET Exam",
+   "Classroom Practice"
+  ],
+  "required_skills": [
+   {
+    "skill": "Writing",
+    "weight": 1,
+    "stage": 1
+   },
+   {
+    "skill": "Teaching",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Communication",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Public Speaking",
+    "weight": 2,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "english",
+   "mathematics",
+   "science",
+   "education"
+  ],
+  "interests": [
+   "teaching",
+   "education",
+   "children",
+   "helping people"
+  ]
+ },
+ {
+  "career_name": "Psychologist",
+  "career_description": "Helps people with mental health and behaviour. Needs a BA/B.Sc and MA/M.Sc in Psychology, then supervised practice.",
+  "stages": [
+   "BA / B.Sc Psychology",
+   "MA / M.Sc Psychology",
+   "Supervised Practice",
+   "Licence and Practice"
+  ],
+  "required_skills": [
+   {
+    "skill": "Psychology",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Research",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Statistics",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Communication",
+    "weight": 3,
+    "stage": 3
+   }
+  ],
+  "related_subjects": [
+   "psychology",
+   "sociology",
+   "biology"
+  ],
+  "interests": [
+   "psychology",
+   "mental health",
+   "counselling",
+   "helping people"
+  ]
+ },
+ {
+  "career_name": "Journalist",
+  "career_description": "Reports and writes news for newspapers, TV and websites. Common after a degree in mass communication or any subject.",
+  "stages": [
+   "Graduation / Mass Communication",
+   "Writing and Reporting",
+   "Internships",
+   "Newsroom Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Writing",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Current Affairs",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Research",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Public Speaking",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "english",
+   "political science",
+   "history",
+   "journalism"
+  ],
+  "interests": [
+   "news",
+   "writing",
+   "media",
+   "journalism"
+  ]
+ },
+ {
+  "career_name": "Graphic Designer",
+  "career_description": "Creates posters, logos, social media designs and brand visuals. A design degree helps, but a strong portfolio matters most.",
+  "stages": [
+   "Drawing and Design Basics",
+   "Design Tools",
+   "Portfolio",
+   "Freelance or Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Drawing / Sketching",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Graphic Design",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "UI/UX Design",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Communication",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "fine arts",
+   "design",
+   "computer applications"
+  ],
+  "interests": [
+   "design",
+   "art",
+   "drawing",
+   "creative"
+  ]
+ },
+ {
+  "career_name": "UI/UX Designer",
+  "career_description": "Designs apps and websites that are easy and pleasant to use.",
+  "stages": [
+   "Design Basics",
+   "UX Research and Wireframes",
+   "UI Design and Prototyping",
+   "Portfolio and Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Graphic Design",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Research",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "UI/UX Design",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "HTML",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "CSS",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Communication",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "design",
+   "computer science",
+   "psychology"
+  ],
+  "interests": [
+   "design",
+   "apps",
+   "ux",
+   "creative"
+  ]
+ },
+ {
+  "career_name": "Digital Marketer",
+  "career_description": "Grows brands online with social media, search ads, content and analytics.",
+  "stages": [
+   "Marketing Basics",
+   "Content and Social Media",
+   "SEO and Ads",
+   "Analytics and Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Content Writing",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Digital Marketing",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Excel",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Sales",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "marketing",
+   "business studies",
+   "economics"
+  ],
+  "interests": [
+   "marketing",
+   "social media",
+   "business",
+   "creative"
+  ]
+ },
+ {
+  "career_name": "Entrepreneur",
+  "career_description": "Starts and runs a business. No fixed degree, but business, money and people skills are key.",
+  "stages": [
+   "Idea and Learning",
+   "Business Basics",
+   "Build and Sell",
+   "Grow the Business"
+  ],
+  "required_skills": [
+   {
+    "skill": "Problem Solving",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Financial Analysis",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Sales",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Digital Marketing",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Leadership",
+    "weight": 3,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "business studies",
+   "economics",
+   "entrepreneurship"
+  ],
+  "interests": [
+   "business",
+   "startup",
+   "entrepreneur",
+   "money"
+  ]
+ },
+ {
+  "career_name": "Mechanical Engineer",
+  "career_description": "Designs and builds machines, engines and manufacturing systems. Needs a B.Tech / B.E in Mechanical Engineering (JEE).",
+  "stages": [
+   "Class 11-12 Science (PCM)",
+   "B.Tech Mechanical",
+   "Design Tools",
+   "Internship and Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Physics",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Mathematics",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Mechanical Design",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "AutoCAD",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 2,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "physics",
+   "mathematics",
+   "thermodynamics",
+   "engineering mechanics"
+  ],
+  "interests": [
+   "machines",
+   "cars",
+   "engineering",
+   "manufacturing"
+  ]
+ },
+ {
+  "career_name": "Civil Engineer",
+  "career_description": "Plans and builds roads, bridges and buildings. Needs a B.Tech / B.E in Civil Engineering (JEE).",
+  "stages": [
+   "Class 11-12 Science (PCM)",
+   "B.Tech Civil",
+   "Design and Site Skills",
+   "Internship and Job"
+  ],
+  "required_skills": [
+   {
+    "skill": "Physics",
+    "weight": 1,
+    "stage": 1
+   },
+   {
+    "skill": "Mathematics",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Surveying",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Structural Design",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "AutoCAD",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Teamwork",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "mathematics",
+   "physics",
+   "structural analysis",
+   "surveying"
+  ],
+  "interests": [
+   "construction",
+   "buildings",
+   "engineering"
+  ]
  }
 ]

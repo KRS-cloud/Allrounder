@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }}{% endblock %}
+{% block page_title %}Syllabus{% endblock %}
+{% block content %}
+<a href="{{ url_for('syllabus.track', track_id=track.id) }}" class="small"><i class="bi bi-arrow-left"></i> {{ track.name }}</a>
+<h2 class="h5 mt-2 mb-3">{{ subject.name }}</h2>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-list-ol text-primary"></i> {{ 'Chapters' if track.level == 'school' else 'Units' }}</h3>
+    <div class="list-group list-group-flush">
+      {% for c in subject.chapters %}
+      <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="{{ url_for('syllabus.chapter', track_id=track.id, slug=subject.slug, number=loop.index) }}">
+        <span class="badge text-bg-light border">{{ loop.index }}</span><span class="flex-grow-1">{{ c }}</span><i class="bi bi-chevron-right text-muted"></i></a>
+      {% endfor %}
+    </div>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card reveal" style="--i:1"><div class="card-body">
+    <div class="d-flex align-items-center mb-2"><h3 class="h6 mb-0 me-auto"><i class="bi bi-diagram-3 text-primary"></i> Subject at a glance</h3>
+      <button type="button" class="btn btn-outline-secondary btn-sm" data-print><i class="bi bi-printer"></i> Print</button></div>
+    {% with mm=overview %}{% include "_mindmap.html" %}{% endwith %}
+    <div class="small text-muted mt-2">Open a chapter to get its summary, important questions, MCQs, flashcards, mind map and flowchart.</div>
+  </div></div></div>
+</div>
+{% endblock %}

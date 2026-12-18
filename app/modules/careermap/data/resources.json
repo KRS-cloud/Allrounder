@@ -134,5 +134,109 @@
  "MLOps": [
   "MLflow Documentation",
   "https://mlflow.org/docs/latest/index.html"
+ ],
+ "Biology": [
+  "NCERT textbooks (free)",
+  "https://ncert.nic.in/textbook.php"
+ ],
+ "Chemistry": [
+  "NCERT textbooks (free)",
+  "https://ncert.nic.in/textbook.php"
+ ],
+ "Physics": [
+  "NCERT textbooks (free)",
+  "https://ncert.nic.in/textbook.php"
+ ],
+ "Indian History": [
+  "NCERT textbooks (free)",
+  "https://ncert.nic.in/textbook.php"
+ ],
+ "Indian Polity": [
+  "NCERT textbooks (free)",
+  "https://ncert.nic.in/textbook.php"
+ ],
+ "Current Affairs": [
+  "PIB press releases",
+  "https://pib.gov.in/"
+ ],
+ "Accounting": [
+  "ICAI study material",
+  "https://www.icai.org/"
+ ],
+ "Taxation": [
+  "ICAI study material",
+  "https://www.icai.org/"
+ ],
+ "Auditing": [
+  "ICAI study material",
+  "https://www.icai.org/"
+ ],
+ "Business Law": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Financial Analysis": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Economics": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Psychology": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Research": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Legal Research": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Patient Care": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Pharmacology": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Teaching": [
+  "DIKSHA",
+  "https://diksha.gov.in/"
+ ],
+ "Digital Marketing": [
+  "Google Skillshop",
+  "https://skillshop.withgoogle.com/"
+ ],
+ "UI/UX Design": [
+  "Figma Learn",
+  "https://help.figma.com/hc/en-us"
+ ],
+ "Mechanical Design": [
+  "NPTEL free courses",
+  "https://nptel.ac.in/"
+ ],
+ "AutoCAD": [
+  "NPTEL free courses",
+  "https://nptel.ac.in/"
+ ],
+ "Structural Design": [
+  "NPTEL free courses",
+  "https://nptel.ac.in/"
+ ],
+ "Surveying": [
+  "NPTEL free courses",
+  "https://nptel.ac.in/"
+ ],
+ "Quantitative Aptitude": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
+ ],
+ "Reasoning": [
+  "SWAYAM free courses",
+  "https://swayam.gov.in/"
  ]
 }

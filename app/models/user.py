@@ -25,6 +25,7 @@ class User(UserMixin, db.Model):
     profile = db.relationship("StudentProfile", back_populates="user",
                               uselist=False, cascade="all, delete-orphan")
     subjects = db.relationship("Subject", cascade="all, delete-orphan", passive_deletes=True, lazy="dynamic")
+    study_plans = db.relationship("StudyPlan", cascade="all, delete-orphan", passive_deletes=True, lazy="dynamic")
     documents = db.relationship("Document", cascade="all, delete-orphan",
                                 passive_deletes=True, lazy="dynamic")
 

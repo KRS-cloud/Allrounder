@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Syllabus{% endblock %}
+{% block page_title %}Syllabus{% endblock %}
+{% block content %}
+{% if mine %}
+<div class="card hero-card reveal"><div class="card-body p-4 d-flex flex-wrap align-items-center gap-3">
+  <span class="icon-bubble"><i class="bi bi-bookmark-star"></i></span>
+  <div class="flex-grow-1"><div class="small text-muted">My syllabus</div><h2 class="h5 mb-0">{{ mine.name }}</h2>
+    <div class="small text-muted">{{ mine.subjects|length }} subjects</div></div>
+  <a class="btn btn-primary" href="{{ url_for('syllabus.track', track_id=mine.id) }}">Open <i class="bi bi-arrow-right"></i></a>
+</div></div>
+{% else %}
+<div class="alert alert-info reveal">Tell us your class or course in <a href="{{ url_for('profile.edit') }}">your profile</a>,
+  or pick it below, and we will open your syllabus first next time.</div>
+{% endif %}
+
+<h2 class="h6 mt-4 mb-2"><i class="bi bi-backpack text-primary"></i> School (Class 1 to 12)</h2>
+<div class="row g-2">
+  {% for t in school %}
+  <div class="col-6 col-md-4 col-xl-2"><a class="card track-card h-100 reveal text-decoration-none" style="--i:{{ loop.index0 % 12 }}" href="{{ url_for('syllabus.track', track_id=t.id) }}">
+    <div class="card-body py-3 text-center"><div class="fs-4 fw-bold">{{ t.class_level }}</div><div class="small text-muted">Class {{ t.class_level }}</div></div></a></div>
+  {% endfor %}
+</div>
+<p class="small text-muted mt-2">School topics follow the NCERT / CBSE pattern. ICSE and many State Boards cover similar chapters, so they can use these too.</p>
+
+<h2 class="h6 mt-4 mb-2"><i class="bi bi-mortarboard text-primary"></i> College and university</h2>
+<div class="row g-2">
+  {% for t in college %}
+  <div class="col-md-6 col-xl-4"><a class="card track-card h-100 reveal text-decoration-none" style="--i:{{ loop.index0 % 12 }}" href="{{ url_for('syllabus.track', track_id=t.id) }}">
+    <div class="card-body d-flex align-items-center gap-3"><span class="icon-bubble"><i class="bi bi-journal-bookmark"></i></span>
+      <div><div class="fw-semibold">{{ t.name }}</div><div class="small text-muted">{{ t.subjects|length }} subjects</div></div></div></a></div>
+  {% endfor %}
+</div>
+<p class="small text-muted mt-3"><i class="bi bi-info-circle"></i> {{ note }}</p>
+{% endblock %}

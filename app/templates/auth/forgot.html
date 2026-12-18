@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Forgot password{% endblock %}
+{% block public_content %}
+<div class="auth-card card shadow-lg reveal">
+  <div class="card-body p-4">
+    <div class="text-center mb-4"><span class="brand-lg"><i class="bi bi-mortarboard-fill"></i> EduPath AI</span>
+      <p class="text-muted mb-0">Forgot your password? We will email you a reset link.</p></div>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {% with field=form.email %}{% include "_form_field.html" %}{% endwith %}
+      {{ form.submit(class="btn btn-primary w-100") }}
+    </form>
+    <p class="text-center mt-3 mb-0 small"><a href="{{ url_for('auth.login') }}">Back to log in</a></p>
+  </div>
+</div>
+{% endblock %}
