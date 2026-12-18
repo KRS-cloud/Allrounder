@@ -13,7 +13,7 @@ from app.modules.careermap.catalog import ensure_seeded
 from tests import samples
 from tests.conftest import login, register
 
-PUBLIC = {"dashboard.home", "auth.login", "auth.register", "static"}
+PUBLIC = {"dashboard.home", "auth.login", "auth.register", "auth.forgot", "auth.reset", "static"}
 
 
 def make_admin(email="admin@example.com", password="admin12345"):

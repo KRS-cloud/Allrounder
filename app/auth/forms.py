@@ -40,3 +40,15 @@ class DeleteAccountForm(FlaskForm):
     password = PasswordField("Your password", validators=[DataRequired(), Length(max=128)])
     confirm_text = StringField('Type DELETE to confirm', validators=[DataRequired(), Length(max=10)])
     submit = SubmitField("Delete my account and all my data")
+
+
+class ForgotPasswordForm(FlaskForm):
+    email = EmailField("Email", validators=[DataRequired(), Email(), Length(max=255)])
+    submit = SubmitField("Send reset link")
+
+
+class ResetPasswordForm(FlaskForm):
+    password = PasswordField("New password", validators=[DataRequired(), Length(min=8, max=128), strong_password])
+    confirm = PasswordField("Confirm new password",
+                            validators=[DataRequired(), EqualTo("password", "Passwords must match.")])
+    submit = SubmitField("Save new password")

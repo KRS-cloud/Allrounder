@@ -1,0 +1,9 @@
+{# A flowchart drawn with HTML/CSS. Needs: fc = {"title", "steps": [{"title", "detail"}]} #}
+<div class="flowchart">
+  <div class="fc-title">{{ fc.title }}</div>
+  {% for s in fc.steps %}
+  <div class="fc-step"><span class="fc-num">{{ loop.index }}</span>
+    <div><div class="fw-semibold">{{ s.title }}</div>{% if s.detail %}<div class="small text-muted">{{ s.detail }}</div>{% endif %}</div></div>
+  {% if not loop.last %}<div class="fc-arrow" aria-hidden="true"><i class="bi bi-arrow-down"></i></div>{% endif %}
+  {% endfor %}
+</div>

@@ -15,6 +15,7 @@ from .storage import delete_document_files, file_path
 from .summarizer import extractive_summary, llm_summary
 from .text_analysis import TYPE_LABELS
 from .upload_service import handle_upload
+from .visual_notes import extractive_mindmap, llm_mindmap
 from .validation import UploadError
 
 bp = Blueprint("documind", __name__, url_prefix="/documind")
@@ -100,7 +101,8 @@ def detail(document_id):
     for a in analyses:
         latest.setdefault(a.analysis_type, a)
     return render_template("documind/detail.html", document=document, summary=latest.get("summary"),
-                           quiz=latest.get("quiz"), action_form=ActionForm(), llm_enabled=llm.is_enabled(),
+                           quiz=latest.get("quiz"), mindmap=latest.get("mindmap"), action_form=ActionForm(),
+                           llm_enabled=llm.is_enabled(), active_tab=request.args.get("tab", "overview"),
                            question_form=QuestionForm(document_id=document.id))
 
 
@@ -177,6 +179,27 @@ def quiz(document_id):
     return redirect(url_for("documind.practice", analysis_id=record.id))
 
 
+@bp.route("/<int:document_id>/mindmap", methods=["POST"])
+@login_required
+@limiter.limit("10 per minute")
+def mindmap(document_id):
+    if not ActionForm().validate_on_submit():
+        abort(400)
+    document = own_document(document_id)
+    if not document.is_ready:
+        flash("This document has no readable text.", "warning")
+        return redirect(url_for("documind.detail", document_id=document.id))
+    try:
+        method, result = _run("mind map", document, llm_mindmap, extractive_mindmap)
+    except ValueError as exc:
+        flash(str(exc), "warning")
+        return redirect(url_for("documind.detail", document_id=document.id))
+    if method == "extractive":
+        method = "rules"
+    _save_analysis("mindmap", method, result, f"Mind map of {document.original_name}", document)
+    return redirect(url_for("documind.detail", document_id=document.id, tab="mindmap"))
+
+
 @bp.route("/practice/<int:analysis_id>")
 @login_required
 def practice(analysis_id):
@@ -222,6 +245,8 @@ def history_item(analysis_id):
     record = AIAnalysisHistory.query.filter_by(id=analysis_id, student_id=current_user.id).first_or_404()
     if record.analysis_type == "quiz":
         return redirect(url_for("documind.practice", analysis_id=record.id))
+    if record.analysis_type == "mindmap" and record.document_id:
+        return redirect(url_for("documind.detail", document_id=record.document_id, tab="mindmap"))
     if record.analysis_type == "summary" and record.document_id:
         return redirect(url_for("documind.detail", document_id=record.document_id, _anchor="summary"))
     return render_template("documind/answer.html", record=record, result=record.result)

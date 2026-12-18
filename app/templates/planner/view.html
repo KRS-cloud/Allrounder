@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ plan.title }}{% endblock %}
+{% block page_title %}Study Planner{% endblock %}
+{% block content %}
+<a href="{{ url_for('planner.index') }}" class="small"><i class="bi bi-arrow-left"></i> All plans</a>
+<div class="card hero-card mt-2 reveal"><div class="card-body p-4">
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <h2 class="h5 mb-0 me-auto">{{ plan.title }}</h2>
+    <button type="button" class="btn btn-outline-secondary btn-sm no-print" data-print><i class="bi bi-printer"></i> Print</button>
+    <button class="btn btn-outline-danger btn-sm no-print" data-bs-toggle="collapse" data-bs-target="#confirmDelete"><i class="bi bi-trash"></i> Delete</button>
+  </div>
+  <div class="small text-muted mt-1">{{ plan.start_date.strftime('%d %b') }} to exam on {{ plan.exam_date.strftime('%d %b %Y') }} · {{ plan.hours_per_day|round(1) }} hours a day</div>
+  <div class="d-flex align-items-center gap-2 mt-3"><div class="progress flex-grow-1" style="height:10px">
+    <div class="progress-bar" id="progressBar" style="width: {{ plan.progress }}%"></div></div><span class="small fw-semibold" id="progressLabel">{{ plan.progress }}%</span></div>
+  <div class="collapse" id="confirmDelete"><div class="alert alert-danger d-flex flex-wrap align-items-center gap-2 mb-0 mt-3">
+    <span>Delete this plan and all its tasks?</span>
+    <form method="post" action="{{ url_for('planner.delete', plan_id=plan.id) }}" class="ms-auto">{{ action_form.hidden_tag() }}<button class="btn btn-danger btn-sm">Yes, delete</button></form>
+  </div></div>
+</div></div>
+
+<div class="row g-3 mt-1">
+{% for day, tasks in days %}
+  <div class="col-md-6 col-xl-4" id="d{{ day.isoformat() }}"><div class="card h-100 reveal" style="--i:{{ loop.index0 % 12 }}"><div class="card-body plan-day {% if day == today %}today{% endif %}">
+    <div class="d-flex align-items-center mb-2"><strong class="me-auto">{{ day.strftime('%a, %d %b') }}</strong>
+      {% if day == today %}<span class="badge text-bg-primary">Today</span>{% elif day < today %}<span class="small text-muted">past</span>{% endif %}</div>
+    {% for t in tasks %}
+    <form method="post" action="{{ url_for('planner.toggle', task_id=t.id) }}" class="task-row d-flex align-items-start gap-2 py-1" data-toggle-task>
+      {{ action_form.hidden_tag() }}
+      <button class="task-check {{ 'done' if t.done }}" type="submit" aria-pressed="{{ 'true' if t.done else 'false' }}" aria-label="Mark “{{ t.title }}” as {{ 'not done' if t.done else 'done' }}"><i class="bi bi-check-lg"></i></button>
+      <div class="small flex-grow-1">
+        <div class="task-name {{ 'text-decoration-line-through text-muted' if t.done }}">{% if t.chapter_url %}<a href="{{ t.chapter_url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</div>
+        <div class="text-muted"><span class="task-kind">{{ t.kind }}</span> · {{ t.subject }} · {{ t.minutes }} min</div>
+      </div>
+    </form>
+    {% endfor %}
+  </div></div></div>
+{% endfor %}
+</div>
+{% endblock %}

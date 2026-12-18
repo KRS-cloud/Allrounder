@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ chapter }}{% endblock %}
+{% block page_title %}Chapter{% endblock %}
+{% block content %}
+<a href="{{ url_for('syllabus.subject', track_id=track.id, slug=subject.slug) }}" class="small"><i class="bi bi-arrow-left"></i> {{ subject.name }} · {{ track.name }}</a>
+<div class="card hero-card mt-2 reveal"><div class="card-body p-4 d-flex flex-wrap align-items-center gap-3">
+  <span class="icon-bubble" style="width:52px;height:52px;font-size:1.4rem">{{ number }}</span>
+  <div class="flex-grow-1 min-w-0"><div class="small text-muted">{{ subject.name }}</div><h2 class="h5 mb-0 text-break">{{ chapter }}</h2></div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('doubts.index', subject=subject.name, topic=chapter) }}"><i class="bi bi-question-circle"></i> Ask a doubt</a>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('documind.index') }}"><i class="bi bi-upload"></i> Upload my notes</a>
+    <button type="button" class="btn btn-outline-secondary btn-sm" data-print><i class="bi bi-printer"></i> Print</button>
+  </div>
+</div></div>
+
+{% if not llm_enabled %}
+<div class="alert alert-warning mt-3 small"><strong>AI study tools are off.</strong> The app owner has not added an AI key yet
+  (<code>ANTHROPIC_API_KEY</code>). Material saved earlier still shows below. You can also upload your own notes for this
+  chapter in <a href="{{ url_for('documind.index') }}">Document Intelligence</a> to get summaries and quizzes without AI.</div>
+{% endif %}
+
+<ul class="nav nav-pills mt-3 gap-2" role="tablist">
+  {% for kind, label in kinds.items() %}
+  <li class="nav-item"><button class="nav-link {% if active == kind %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#tab-{{ kind }}" type="button" role="tab">
+    {{ label }}{% if kind in saved %} <i class="bi bi-check2-circle"></i>{% endif %}</button></li>
+  {% endfor %}
+</ul>
+
+{% macro make_button(kind, label, refresh=False) %}
+<form method="post" action="{{ url_for('syllabus.generate', track_id=track.id, slug=subject.slug, number=number, kind=kind) }}"
+      data-loading="Making the {{ label|lower }}…" class="d-inline">
+  {{ action_form.hidden_tag() }}{% if refresh %}<input type="hidden" name="refresh" value="1">{% endif %}
+  <button class="btn {{ 'btn-outline-secondary btn-sm' if refresh else 'btn-primary' }}" {% if not llm_enabled %}disabled{% endif %}>
+    <i class="bi bi-{{ 'arrow-repeat' if refresh else 'stars' }}"></i> {{ 'Make a new version' if refresh else 'Make ' ~ label|lower }}</button>
+</form>
+{% endmacro %}
+
+<div class="tab-content mt-3">
+{% for kind, label in kinds.items() %}
+  <div class="tab-pane fade {% if active == kind %}show active{% endif %}" id="tab-{{ kind }}" role="tabpanel">
+  {% set item = saved.get(kind) %}
+  {% if not item %}
+    <div class="card reveal"><div class="card-body p-4 text-center">
+      <div class="empty-state mb-3">No {{ label|lower }} for this chapter yet.</div>{{ make_button(kind, label) }}
+    </div></div>
+  {% else %}
+    {% set r = item.result %}
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="badge badge-method {{ item.method }}">{{ item.method_label }}</span>
+      <span class="small text-muted me-auto">Written by AI. Check important facts with your textbook.</span>
+      {{ make_button(kind, label, refresh=True) }}
+    </div>
+    {% if kind == 'summary' %}
+    <div class="row g-3">
+      <div class="col-12"><div class="card reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-card-text text-primary"></i> Overview</h3><p class="mb-0">{{ r.overview }}</p></div></div></div>
+      {% if r.key_points %}<div class="col-lg-6"><div class="card h-100 reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-check2-square text-primary"></i> Key points</h3>
+        <ul class="mb-0">{% for p in r.key_points %}<li>{{ p }}</li>{% endfor %}</ul></div></div></div>{% endif %}
+      {% if r.key_terms %}<div class="col-lg-6"><div class="card h-100 reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-key text-primary"></i> Key terms</h3>
+        <dl class="mb-0">{% for t in r.key_terms %}<dt>{{ t.term }}</dt><dd class="small">{{ t.meaning }}</dd>{% endfor %}</dl></div></div></div>{% endif %}
+      {% if r.formulas %}<div class="col-lg-6"><div class="card h-100 reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-calculator text-primary"></i> Formulas and rules</h3>
+        <ul class="mb-0">{% for f in r.formulas %}<li><code class="text-body">{{ f }}</code></li>{% endfor %}</ul></div></div></div>{% endif %}
+      {% if r.examples %}<div class="col-lg-6"><div class="card h-100 reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-lightbulb text-primary"></i> Examples</h3>
+        <ul class="mb-0">{% for e in r.examples %}<li>{{ e }}</li>{% endfor %}</ul></div></div></div>{% endif %}
+      {% if r.remember %}<div class="col-12"><div class="card reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-exclamation-diamond text-primary"></i> Remember for the exam</h3>
+        <ul class="mb-0">{% for e in r.remember %}<li>{{ e }}</li>{% endfor %}</ul></div></div></div>{% endif %}
+    </div>
+    {% elif kind == 'important' %}
+    <div class="row g-3">
+      {% for key, title in [('very_short', 'Very short answer (1 mark)'), ('short', 'Short answer (2-3 marks)'), ('long', 'Long answer (5 marks)')] %}
+      {% if r[key] %}<div class="col-12"><div class="card reveal"><div class="card-body"><h3 class="h6">{{ title }}</h3>
+        <ol class="mb-0">{% for q in r[key] %}<li class="mb-2">{{ q.q }}{% if q.hint %}
+          <details class="small text-muted"><summary>Answer hint</summary>{{ q.hint }}</details>{% endif %}</li>{% endfor %}</ol></div></div></div>{% endif %}
+      {% endfor %}
+      {% if r.tips %}<div class="col-12"><div class="card reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-trophy text-primary"></i> Tips to score well</h3>
+        <ul class="mb-0">{% for t in r.tips %}<li>{{ t }}</li>{% endfor %}</ul></div></div></div>{% endif %}
+    </div>
+    {% elif kind == 'quiz' %}
+      {% with quiz=r %}{% include "_practice_body.html" %}{% endwith %}
+    {% elif kind == 'mindmap' %}
+      <div class="card reveal"><div class="card-body">{% with mm=r %}{% include "_mindmap.html" %}{% endwith %}</div></div>
+    {% elif kind == 'flowchart' %}
+      <div class="card reveal"><div class="card-body">{% with fc=r %}{% include "_flowchart.html" %}{% endwith %}</div></div>
+    {% endif %}
+  {% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

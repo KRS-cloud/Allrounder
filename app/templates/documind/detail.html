@@ -35,13 +35,14 @@
 {% if document.text_truncated %}<div class="alert alert-info mt-3 small">This document is very long. Only the first {{ '{:,}'.format(config.MAX_EXTRACTED_CHARS) }} characters were processed.</div>{% endif %}
 
 <ul class="nav nav-pills mt-3 gap-2" role="tablist">
-  <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-overview" type="button" role="tab">Overview</button></li>
+  <li class="nav-item"><button class="nav-link {% if active_tab not in ('mindmap',) %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#tab-overview" type="button" role="tab">Overview</button></li>
   <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-summary" type="button" role="tab" id="summary">Summary</button></li>
   <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-practice" type="button" role="tab">Practice</button></li>
+  <li class="nav-item"><button class="nav-link {% if active_tab == 'mindmap' %}active{% endif %}" data-bs-toggle="pill" data-bs-target="#tab-mindmap" type="button" role="tab">Mind map</button></li>
   <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ask" type="button" role="tab">Ask</button></li>
 </ul>
 <div class="tab-content mt-3">
-  <div class="tab-pane fade show active" id="tab-overview" role="tabpanel">
+  <div class="tab-pane fade {% if active_tab not in ('mindmap',) %}show active{% endif %}" id="tab-overview" role="tabpanel">
     <div class="row g-3">
       <div class="col-lg-4"><div class="card h-100 reveal"><div class="card-body">
         <h3 class="h6"><i class="bi bi-tag text-primary"></i> Detected type</h3>
@@ -116,6 +117,21 @@
       {% if quiz %}<a class="btn btn-outline-primary" href="{{ url_for('documind.practice', analysis_id=quiz.id) }}">Open last quiz</a>{% endif %}
       <form method="post" action="{{ url_for('documind.quiz', document_id=document.id) }}" data-loading="Creating your quiz…">
         {{ action_form.hidden_tag() }}<button class="btn btn-gradient"><i class="bi bi-lightning-charge"></i> New quiz</button></form>
+    </div></div>
+  </div>
+
+  <div class="tab-pane fade {% if active_tab == 'mindmap' %}show active{% endif %}" id="tab-mindmap" role="tabpanel">
+    <div class="card reveal"><div class="card-body p-4">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <div class="flex-grow-1"><div class="fw-semibold"><i class="bi bi-diagram-3 text-primary"></i> Mind map of this document</div>
+          <div class="small text-muted">{{ 'Drawn by the AI model from this document' if llm_enabled else 'Built from this document’s headings and key terms (no LLM)' }}</div></div>
+        {% if mindmap %}<span class="badge badge-method {{ mindmap.method }}">{{ mindmap.method_label }}</span>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-print><i class="bi bi-printer"></i> Print</button>{% endif %}
+        <form method="post" action="{{ url_for('documind.mindmap', document_id=document.id) }}" data-loading="Drawing your mind map…">
+          {{ action_form.hidden_tag() }}<button class="btn btn-gradient btn-sm"><i class="bi bi-diagram-3"></i> {{ 'New mind map' if mindmap else 'Make mind map' }}</button></form>
+      </div>
+      {% if mindmap %}{% with mm=mindmap.result %}{% include "_mindmap.html" %}{% endwith %}
+      {% else %}<div class="empty-state">No mind map yet.</div>{% endif %}
     </div></div>
   </div>
 

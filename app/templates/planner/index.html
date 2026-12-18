@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Study planner{% endblock %}
+{% block page_title %}Study Planner{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-7">
+    <div class="card reveal"><div class="card-body p-4">
+      <h2 class="h6"><i class="bi bi-calendar2-week text-primary"></i> Make a new study plan</h2>
+      <p class="small text-muted">Choose your subjects and exam date. The planner spreads the chapters over the days,
+        mixes subjects each day, adds a catch-up day every week and keeps the last days for revision and practice tests.</p>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {% with field=form.title %}{% include "_form_field.html" %}{% endwith %}
+        <div class="row">
+          <div class="col-md-4">{% with field=form.start_date %}{% include "_form_field.html" %}{% endwith %}</div>
+          <div class="col-md-4">{% with field=form.exam_date %}{% include "_form_field.html" %}{% endwith %}</div>
+          <div class="col-md-4">{% with field=form.hours_per_day %}{% include "_form_field.html" %}{% endwith %}</div>
+        </div>
+        {% if form.subjects.choices %}
+        <div class="mb-3"><div class="form-label">{{ form.subjects.label.text }} <span class="small text-muted">({{ track.name }})</span></div>
+          <div class="row row-cols-1 row-cols-md-2 g-1">
+            {% for sub in form.subjects %}<div class="col"><div class="form-check">{{ sub(class="form-check-input") }} {{ sub.label(class="form-check-label small") }}</div></div>{% endfor %}
+          </div></div>
+        {% else %}
+        <div class="alert alert-info small">Set your class or course in <a href="{{ url_for('profile.edit') }}">your profile</a> to pick subjects from your syllabus. You can still type topics below.</div>
+        {% endif %}
+        {% with field=form.extra_topics %}{% include "_form_field.html" %}{% endwith %}
+        {{ form.submit(class="btn btn-primary") }}
+      </form>
+    </div></div>
+  </div>
+  <div class="col-xl-5">
+    <div class="card reveal" style="--i:1"><div class="card-body">
+      <h2 class="h6"><i class="bi bi-list-check text-primary"></i> My plans</h2>
+      {% for p in plans %}
+      <a class="d-block border rounded p-2 mb-2 text-decoration-none" href="{{ url_for('planner.view', plan_id=p.id) }}">
+        <div class="d-flex"><strong class="me-auto">{{ p.title }}</strong>{% if p.is_active %}<span class="badge text-bg-primary">Current</span>{% endif %}</div>
+        <div class="small text-muted">Exam {{ p.exam_date.strftime('%d %b %Y') }} · {{ p.progress }}% done</div>
+        <div class="progress mt-1" style="height:6px"><div class="progress-bar" style="width: {{ p.progress }}%"></div></div>
+      </a>
+      {% else %}<div class="empty-state">No plans yet.</div>{% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

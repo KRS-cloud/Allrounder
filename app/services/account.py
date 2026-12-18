@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from flask import current_app
 
 from ..extensions import db
-from ..models import (AIAnalysisHistory, Document, LearningRoadmap, Resume, StudentSkill, Subject)
+from ..models import (AIAnalysisHistory, Document, LearningRoadmap, Resume, StudentSkill, StudyPlan, Subject)
 
 
 def _iso(dt):
@@ -23,7 +23,8 @@ def export_data(user):
         "exported_at": datetime.now(timezone.utc).isoformat(),
         "account": {"name": user.name, "email": user.email, "role": user.role, "created_at": _iso(user.created_at)},
         "profile": {k: getattr(p, k) for k in ("college", "degree", "branch", "current_semester", "graduation_year",
-                                              "interests")} if p else None,
+                                              "interests", "education_level", "board", "class_level", "stream",
+                                              "syllabus_track")} if p else None,
         "subjects": [{"name": s.subject_name, "code": s.subject_code, "semester": s.semester, "credits": s.credits,
                       "record": {k: getattr(s.record, k) for k in (
                           "internal_marks", "internal_max", "external_marks", "external_max", "assignment_marks",
@@ -38,6 +39,11 @@ def export_data(user):
         "roadmaps": [{"career": r.career.career_name, "active": r.is_active, "created": _iso(r.created_at),
                       "tasks": [{"task": t.task_name, "done": t.completion_status} for t in r.tasks]}
                      for r in LearningRoadmap.query.filter_by(student_id=sid).all()],
+        "study_plans": [{"title": pl.title, "start": _iso(pl.start_date), "exam": _iso(pl.exam_date),
+                         "hours_per_day": pl.hours_per_day,
+                         "tasks": [{"day": _iso(t.day), "subject": t.subject, "task": t.title, "done": t.done}
+                                   for t in pl.tasks]}
+                        for pl in StudyPlan.query.filter_by(student_id=sid).all()],
         "ai_history": [{"module": a.module_name, "type": a.analysis_type, "title": a.title, "method": a.method,
                         "created": _iso(a.created_at), "result": a.result}
                        for a in AIAnalysisHistory.query.filter_by(student_id=sid).all()],

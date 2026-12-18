@@ -3,13 +3,17 @@
 **Intelligent Academic, Document & Career Intelligence Platform**
 *Learn Smarter. Understand Better. Build Your Future.*
 
-B.Tech CSE (AI & ML) minor project. The platform has three modules that share one student profile:
+Started as a B.Tech CSE (AI & ML) minor project; now growing into one learning app for students from
+Class 1 to university (CBSE / ICSE / State Boards, B.Tech, B.Sc, B.Com, BA, BCA, MBA). All modules share one student profile:
 
 | Module | What it does | Status |
 |---|---|---|
-| DocuMind AI | Document summaries, Q&A (RAG), quizzes | Done (Phase 2) |
+| Syllabus | Class 1-12 and degree courses: subjects, chapters, and AI study tools per chapter (summary, important questions, MCQs, flashcards, mind map, flowchart) | Done (Phase 8) |
+| Doubt solver | Ask any study question; step-by-step answer at the student's level, can use their own notes | Done (Phase 8) |
+| Study planner | Day-by-day timetable from subjects and exam date, with revision days and progress ticks | Done (Phase 8) |
+| DocuMind AI | Document summaries, Q&A (RAG), quizzes, mind maps from your own notes | Done (Phase 2, 8) |
 | EduPredict | Academic performance analysis with ML | Done (Phase 3) |
-| CareerMap AI | Resume skills, career match, skill gaps, roadmap | Phase 4 (not built yet) |
+| CareerMap AI | Resume skills, career match (26 careers across Science, Commerce and Arts), skill gaps, roadmap | Done (Phase 4, 8) |
 
 **Phase 1 (done):** Flask app, PostgreSQL database, register/login/logout, student profile, dashboard.
 **Phase 2 (done):** DocuMind AI – secure uploads, text extraction, keywords, summaries, quizzes, flashcards and Q&A with page references.
@@ -105,6 +109,12 @@ Everything works the same; run `flask --app run db upgrade` once to create the t
 
 **ML model vs LLM:** EduPredict (Phase 3) trains its own ML models on a dataset and reports measured metrics.
 The LLM (Claude) is a pre-trained model we only call through an API; we do not train it, and every LLM result is labelled.
+
+**Forgot password:** set `MAIL_SERVER`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM` in `.env` to email reset
+links. Without them (in development) the link is printed in the server log so you can still test it.
+
+**Syllabus data** lives in `app/modules/syllabus/data/tracks.json`. It is a starter set (NCERT/CBSE pattern for school,
+common subjects for degrees). Add a board or course by adding a "track" to that file; no code change is needed.
 
 **Optional AI key:** add `ANTHROPIC_API_KEY=...` to `.env` to turn on LLM summaries, quizzes and answers.
 Without it, everything still works using extractive methods. The key stays on the server and is never sent to the browser.

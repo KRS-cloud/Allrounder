@@ -7,11 +7,17 @@
     {{ form.hidden_tag() }}
     <div class="row">
       <div class="col-12">{% with field=form.name %}{% include "_form_field.html" %}{% endwith %}</div>
-      <div class="col-12">{% with field=form.college %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-md-6">{% with field=form.education_level %}{% include "_select_field.html" %}{% endwith %}</div>
+      <div class="col-md-6">{% with field=form.college %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-12"><div class="small text-muted mb-2">School students: fill board and class. College students: fill degree, branch and semester.</div></div>
+      <div class="col-md-4">{% with field=form.board %}{% include "_select_field.html" %}{% endwith %}</div>
+      <div class="col-md-4">{% with field=form.class_level %}{% include "_select_field.html" %}{% endwith %}</div>
+      <div class="col-md-4">{% with field=form.stream %}{% include "_select_field.html" %}{% endwith %}</div>
       <div class="col-md-6">{% with field=form.degree %}{% include "_form_field.html" %}{% endwith %}</div>
       <div class="col-md-6">{% with field=form.branch %}{% include "_form_field.html" %}{% endwith %}</div>
       <div class="col-md-6">{% with field=form.current_semester %}{% include "_form_field.html" %}{% endwith %}</div>
       <div class="col-md-6">{% with field=form.graduation_year %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-12">{% with field=form.syllabus_track %}{% include "_select_field.html" %}{% endwith %}</div>
       <div class="col-12">{% with field=form.interests %}{% include "_form_field.html" %}{% endwith %}</div>
     </div>
     <div class="d-flex gap-2">{{ form.submit(class="btn btn-primary") }}

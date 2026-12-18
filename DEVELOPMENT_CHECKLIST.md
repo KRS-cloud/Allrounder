@@ -108,3 +108,22 @@ Legend: [x] done and tested · [ ] pending
 - [x] `docs/DEPLOYMENT.md` with honest free-plan limits
 - [x] `docs/PROJECT_REPORT.md`, `docs/DIAGRAMS.md` (+ PNGs in `docs/diagrams/`), `docs/TEST_RESULTS.md` (real results)
 - [ ] Deploying to Render needs your own Render account (steps in docs/DEPLOYMENT.md)
+
+## Phase 8: All-in-one learning (Class 1 to university)  (status: complete, tested on SQLite)
+- [x] Profile: school or college; board, class and stream for school students; "My syllabus" choice
+- [x] Syllabus browser: 22 tracks (CBSE Class 1-12, B.Tech CSE/Mech/Civil/ECE, BCA, B.Sc PCM/Bio, B.Com, BA, MBA), 169 subjects, 1,249 chapters/units
+- [x] Per-chapter AI study tools: summary, important questions with hints, MCQs + flashcards, mind map, flowchart
+- [x] Chapter AI results are validated, escaped and saved once (shared cache, no personal data), so the same chapter is not paid for twice
+- [x] AI doubt solver at the student's level, optionally grounded in their own notes (notes are treated as data, not instructions); notes-only fallback without an AI key
+- [x] Mind maps for uploaded notes (rule-based from headings and key terms, or AI)
+- [x] Study planner: chapters spread over days, subjects mixed each day, weekly catch-up day, last 15% of days for revision and tests, progress ticks
+- [x] 17 new careers across streams (Doctor, Nurse, Pharmacist, CA, Financial Analyst, Bank PO, IAS/IPS, Lawyer, Teacher, Psychologist, Journalist, Graphic and UI/UX Designer, Digital Marketer, Entrepreneur, Mechanical and Civil Engineer) with free official learning links
+- [x] Forgot password: signed one-hour, single-use reset links by email; same message whether or not the email exists
+- [x] Study plans included in "download my data" and removed with the account
+- [x] 20 new tests (95 total)
+
+### Known limits of Phase 8
+- [ ] Syllabus data is a starter set: school topics follow NCERT/CBSE; ICSE and State Boards use the closest NCERT-pattern class
+- [ ] Chapter AI tools need ANTHROPIC_API_KEY; without it, only saved material and your own uploaded notes work
+- [ ] The live LLM path is tested with a mocked model only
+- [ ] Email sending is tested with the development log only (no real mail server in the build environment)

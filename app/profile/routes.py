@@ -7,6 +7,7 @@ from ..auth.forms import ChangePasswordForm, DeleteAccountForm
 from ..extensions import db, limiter
 from ..services.account import delete_account, export_data
 from ..services.profile_service import get_or_create_profile, profile_completeness
+from ..modules.syllabus.catalog import BOARDS, STREAMS, get_track
 from .forms import ProfileForm
 
 bp = Blueprint("profile", __name__, url_prefix="/profile")
@@ -21,7 +22,9 @@ def _clean(text):
 @login_required
 def view():
     profile = get_or_create_profile(current_user)
-    return render_template("profile/view.html", profile=profile,
+    from ..modules.syllabus.catalog import suggest_track
+
+    return render_template("profile/view.html", profile=profile, syllabus=suggest_track(profile),
                            completeness=profile_completeness(profile))
 
 
@@ -33,9 +36,22 @@ def edit():
     form = ProfileForm(obj=profile)
     if not form.is_submitted():
         form.name.data = current_user.name
+        form.education_level.data = profile.education_level or "college"
+        for name in ("board", "stream", "syllabus_track"):
+            getattr(form, name).data = getattr(profile, name) or ""
     if form.validate_on_submit():
         current_user.name = form.name.data.strip()
+        # Select values are checked here against the allowed lists (anything else is ignored).
+        profile.education_level = "school" if form.education_level.data == "school" else "college"
         profile.college = _clean(form.college.data)
+        if profile.education_level == "school":
+            cls = form.class_level.data if isinstance(form.class_level.data, int) else None
+            profile.board = form.board.data if form.board.data in BOARDS else None
+            profile.class_level = cls if cls and 1 <= cls <= 12 else None
+            profile.stream = form.stream.data if (form.stream.data in STREAMS and (profile.class_level or 0) >= 11) else None
+        profile.syllabus_track = form.syllabus_track.data if get_track(form.syllabus_track.data or "") else None
+        if not profile.syllabus_track and profile.education_level == "school" and profile.class_level:
+            profile.syllabus_track = f"cbse-{profile.class_level}"
         profile.degree = _clean(form.degree.data)
         profile.branch = _clean(form.branch.data)
         profile.current_semester = form.current_semester.data

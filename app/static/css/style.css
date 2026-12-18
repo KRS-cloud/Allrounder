@@ -158,3 +158,26 @@ body { background:var(--bg); color:var(--ink); font-family: "Inter", system-ui,-
   .main { margin: 0 !important; } .card { box-shadow: none !important; break-inside: avoid; }
   .reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- Syllabus, mind maps, flowcharts, planner ---------- */
+.track-card { color:var(--ink); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.track-card:hover { transform: translateY(-3px); box-shadow:0 12px 26px -16px rgba(79,70,229,.6); color:var(--ink); }
+.mindmap { display:flex; flex-direction:column; align-items:center; gap:1rem; }
+.mm-center { background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; font-weight:700; padding:.8rem 1.3rem; border-radius:999px; text-align:center; max-width:100%; box-shadow:0 10px 24px -12px rgba(79,70,229,.8); }
+.mm-branches { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:.8rem; width:100%; position:relative; }
+.mm-branch { --c:#4f46e5; border:2px solid var(--c); border-radius:14px; background:#fff; padding:.6rem .75rem; position:relative; }
+.mm-branch::before { content:""; position:absolute; top:-1rem; left:50%; width:2px; height:1rem; background:var(--c); }
+.mm-node { font-weight:600; color:var(--c); margin-bottom:.25rem; }
+.mm-children { margin:0; padding-left:1.1rem; font-size:.88rem; }
+.mm-children li { margin:.1rem 0; }
+.mm-c0{--c:#4f46e5}.mm-c1{--c:#0891b2}.mm-c2{--c:#059669}.mm-c3{--c:#d97706}.mm-c4{--c:#db2777}.mm-c5{--c:#7c3aed}.mm-c6{--c:#dc2626}.mm-c7{--c:#475569}
+.flowchart { display:flex; flex-direction:column; align-items:center; max-width:640px; margin:0 auto; }
+.fc-title { font-weight:700; margin-bottom:.75rem; text-align:center; }
+.fc-step { display:flex; gap:.75rem; align-items:flex-start; width:100%; background:#fff; border:2px solid var(--brand); border-radius:12px; padding:.65rem .85rem; }
+.fc-num { flex:0 0 28px; height:28px; border-radius:50%; background:var(--brand); color:#fff; display:grid; place-items:center; font-weight:700; font-size:.85rem; }
+.fc-arrow { color:var(--brand); font-size:1.3rem; line-height:1; padding:.2rem 0; }
+.doubt-answer { white-space:pre-line; line-height:1.6; }
+.plan-day { border-left:4px solid var(--line); padding-left:.85rem; }
+.plan-day.today { border-left-color:var(--brand); }
+.plan-task.done .task-title { text-decoration:line-through; color:var(--muted); }
+.task-kind { font-size:.7rem; text-transform:uppercase; letter-spacing:.04em; }

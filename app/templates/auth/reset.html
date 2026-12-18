@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Choose a new password{% endblock %}
+{% block public_content %}
+<div class="auth-card card shadow-lg reveal">
+  <div class="card-body p-4">
+    <div class="text-center mb-4"><span class="brand-lg"><i class="bi bi-mortarboard-fill"></i> EduPath AI</span>
+      <p class="text-muted mb-0">Choose a new password</p></div>
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      {% for f in [form.password, form.confirm] %}{% with field=f %}{% include "_form_field.html" %}{% endwith %}{% endfor %}
+      {{ form.submit(class="btn btn-primary w-100") }}
+    </form>
+  </div>
+</div>
+{% endblock %}
