@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block content %}
+<div class="card reveal" style="max-width:760px"><div class="card-body p-4">
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <div class="avatar">{{ current_user.name[:1]|upper }}</div>
+    <div><h2 class="h5 mb-0">{{ current_user.name }}</h2><div class="text-muted small">{{ current_user.email }}</div></div>
+    <a class="btn btn-outline-primary ms-auto" href="{{ url_for('profile.security') }}"><i class="bi bi-shield-lock"></i> Account & privacy</a>
+    <a class="btn btn-primary" href="{{ url_for('profile.edit') }}"><i class="bi bi-pencil"></i> Edit</a>
+  </div>
+  <div class="small text-muted mb-1">Profile {{ completeness }}% complete</div>
+  <div class="progress mb-4" role="progressbar" aria-label="Profile completeness" aria-valuenow="{{ completeness }}" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" data-width="{{ completeness }}" style="width: {{ completeness }}%"></div></div>
+  <dl class="row mb-0">
+    {% for label, value in [('College', profile.college), ('Degree', profile.degree), ('Branch', profile.branch),
+                            ('Current semester', profile.current_semester), ('Graduation year', profile.graduation_year)] %}
+      <dt class="col-sm-4">{{ label }}</dt><dd class="col-sm-8">{{ value if value else '—' }}</dd>
+    {% endfor %}
+    <dt class="col-sm-4">Interests</dt>
+    <dd class="col-sm-8">{% for i in profile.interest_list %}<span class="badge text-bg-light border me-1">{{ i }}</span>{% else %}—{% endfor %}</dd>
+  </dl>
+</div></div>
+{% endblock %}

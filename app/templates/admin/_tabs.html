@@ -1,0 +1,5 @@
+<ul class="nav nav-pills mb-3 gap-1 reveal">
+  {% for ep, label, icon in [('admin.index','Overview','speedometer2'), ('admin.users','Users','people'), ('admin.careers','Careers','compass')] %}
+  <li class="nav-item"><a class="nav-link {% if request.endpoint == ep %}active{% endif %}" href="{{ url_for(ep) }}"><i class="bi bi-{{ icon }}"></i> {{ label }}</a></li>
+  {% endfor %}
+</ul>

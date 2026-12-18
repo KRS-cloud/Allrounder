@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block public_content %}
+<div class="text-center landing">
+  <span class="brand-lg"><i class="bi bi-mortarboard-fill"></i> EduPath AI</span>
+  <h1 class="display-6 fw-bold mt-3"><span class="gradient-text">Learn Smarter.</span> Understand Better. Build Your Future.</h1>
+  <p class="lead text-muted mx-auto" style="max-width:640px">One place to understand your study material, analyse your academic
+    performance and plan your career.</p>
+  <div class="d-flex gap-2 justify-content-center mt-4">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">Get started</a>
+    <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('auth.login') }}">Log in</a>
+  </div>
+  <div class="row g-3 mt-5 text-start">
+    {% for icon, name, text in [('file-earmark-text','DocuMind AI','Summaries, Q&A and quizzes from your documents.'),
+        ('graph-up','EduPredict','Find your strong and weak subjects.'),
+        ('compass','CareerMap AI','Career matches, skill gaps and a roadmap.')] %}
+    <div class="col-md-4"><div class="card card-hover h-100 reveal"><div class="card-body">
+      <i class="bi bi-{{ icon }} fs-3 text-primary"></i><h2 class="h6 mt-2">{{ name }}</h2>
+      <p class="text-muted small mb-0">{{ text }}</p></div></div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,913 @@
+[
+ {
+  "career_name": "Machine Learning Engineer",
+  "career_description": "Builds, trains, evaluates and deploys machine learning models in real products.",
+  "stages": [
+   "Programming Foundations",
+   "Data Science",
+   "Machine Learning",
+   "Advanced AI",
+   "Deployment",
+   "Career Preparation"
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Git",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "NumPy",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Pandas",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Data Visualization",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Statistics",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Linear Algebra",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Machine Learning",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Scikit-learn",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Model Evaluation",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Deep Learning",
+    "weight": 3,
+    "stage": 4
+   },
+   {
+    "skill": "PyTorch",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Natural Language Processing",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Flask",
+    "weight": 1,
+    "stage": 5
+   },
+   {
+    "skill": "REST APIs",
+    "weight": 2,
+    "stage": 5
+   },
+   {
+    "skill": "Model Deployment",
+    "weight": 3,
+    "stage": 5
+   },
+   {
+    "skill": "Docker",
+    "weight": 2,
+    "stage": 5
+   },
+   {
+    "skill": "MLOps",
+    "weight": 2,
+    "stage": 5
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 2,
+    "stage": 6
+   },
+   {
+    "skill": "Communication",
+    "weight": 1,
+    "stage": 6
+   }
+  ],
+  "related_subjects": [
+   "machine learning",
+   "artificial intelligence",
+   "data structures",
+   "statistics",
+   "mathematics",
+   "linear algebra",
+   "python",
+   "deep learning"
+  ],
+  "interests": [
+   "machine learning",
+   "ai",
+   "artificial intelligence",
+   "deep learning",
+   "data"
+  ]
+ },
+ {
+  "career_name": "Data Scientist",
+  "career_description": "Finds insights in data using statistics and machine learning, and explains them to decision makers.",
+  "stages": [
+   "Programming Foundations",
+   "Data Handling",
+   "Statistics",
+   "Machine Learning",
+   "Communication of Results",
+   "Career Preparation"
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "SQL",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Pandas",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "NumPy",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Data Cleaning",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Statistics",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Linear Algebra",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Mathematics",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Machine Learning",
+    "weight": 3,
+    "stage": 4
+   },
+   {
+    "skill": "Scikit-learn",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Model Evaluation",
+    "weight": 3,
+    "stage": 4
+   },
+   {
+    "skill": "Data Visualization",
+    "weight": 3,
+    "stage": 5
+   },
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 5
+   },
+   {
+    "skill": "Git",
+    "weight": 1,
+    "stage": 6
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 2,
+    "stage": 6
+   },
+   {
+    "skill": "Big Data",
+    "weight": 1,
+    "stage": 6
+   }
+  ],
+  "related_subjects": [
+   "statistics",
+   "probability",
+   "mathematics",
+   "machine learning",
+   "dbms",
+   "database",
+   "data science",
+   "data mining"
+  ],
+  "interests": [
+   "data science",
+   "data",
+   "statistics",
+   "analytics",
+   "machine learning"
+  ]
+ },
+ {
+  "career_name": "Data Analyst",
+  "career_description": "Cleans, analyses and visualises business data to answer questions and build reports.",
+  "stages": [
+   "Foundations",
+   "Analysis",
+   "Visualisation",
+   "Career Preparation"
+  ],
+  "required_skills": [
+   {
+    "skill": "Excel",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "SQL",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Statistics",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Data Cleaning",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Python",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Pandas",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Data Visualization",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Power BI",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Tableau",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Communication",
+    "weight": 3,
+    "stage": 4
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 2,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "statistics",
+   "dbms",
+   "database",
+   "mathematics",
+   "data analytics",
+   "business"
+  ],
+  "interests": [
+   "data",
+   "analytics",
+   "business",
+   "statistics",
+   "visualization"
+  ]
+ },
+ {
+  "career_name": "Software Developer",
+  "career_description": "Designs, writes, tests and maintains software applications.",
+  "stages": [
+   "Programming Foundations",
+   "Computer Science Core",
+   "Engineering Practice",
+   "Advanced",
+   "Career Preparation"
+  ],
+  "required_skills": [
+   {
+    "skill": "Java",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Python",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "C++",
+    "weight": 1,
+    "stage": 1
+   },
+   {
+    "skill": "Object-Oriented Programming",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Data Structures and Algorithms",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "DBMS",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Operating Systems",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Computer Networks",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Git",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Testing",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "SQL",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "REST APIs",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "System Design",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Docker",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Linux",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 3,
+    "stage": 5
+   },
+   {
+    "skill": "Teamwork",
+    "weight": 1,
+    "stage": 5
+   }
+  ],
+  "related_subjects": [
+   "data structures",
+   "algorithms",
+   "object oriented",
+   "programming",
+   "dbms",
+   "operating systems",
+   "software engineering",
+   "java"
+  ],
+  "interests": [
+   "software",
+   "programming",
+   "coding",
+   "development"
+  ]
+ },
+ {
+  "career_name": "AI Engineer",
+  "career_description": "Builds applications on top of AI models, including large language models, retrieval and computer vision.",
+  "stages": [
+   "Programming Foundations",
+   "Machine Learning Basics",
+   "Deep Learning",
+   "Applied AI",
+   "Deployment"
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Git",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "REST APIs",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Machine Learning",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Statistics",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Model Evaluation",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Deep Learning",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "PyTorch",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "TensorFlow",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Transformers / LLMs",
+    "weight": 3,
+    "stage": 4
+   },
+   {
+    "skill": "Natural Language Processing",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Computer Vision",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Model Deployment",
+    "weight": 2,
+    "stage": 5
+   },
+   {
+    "skill": "Docker",
+    "weight": 2,
+    "stage": 5
+   },
+   {
+    "skill": "Cloud Fundamentals",
+    "weight": 1,
+    "stage": 5
+   }
+  ],
+  "related_subjects": [
+   "artificial intelligence",
+   "machine learning",
+   "deep learning",
+   "natural language",
+   "python"
+  ],
+  "interests": [
+   "ai",
+   "artificial intelligence",
+   "llm",
+   "generative ai",
+   "deep learning",
+   "nlp"
+  ]
+ },
+ {
+  "career_name": "Cybersecurity Analyst",
+  "career_description": "Protects systems and networks by monitoring threats, finding weaknesses and responding to incidents.",
+  "stages": [
+   "Foundations",
+   "Security Core",
+   "Offensive and Defensive Skills",
+   "Automation",
+   "Career Preparation"
+  ],
+  "required_skills": [
+   {
+    "skill": "Computer Networks",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Operating Systems",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Linux",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Network Security",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Cryptography",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Web Security",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Ethical Hacking",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Security Monitoring",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Python",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Cloud Fundamentals",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Communication",
+    "weight": 2,
+    "stage": 5
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 2,
+    "stage": 5
+   }
+  ],
+  "related_subjects": [
+   "computer networks",
+   "network security",
+   "cryptography",
+   "operating systems",
+   "information security",
+   "cyber"
+  ],
+  "interests": [
+   "security",
+   "cybersecurity",
+   "hacking",
+   "networks"
+  ]
+ },
+ {
+  "career_name": "Cloud Engineer",
+  "career_description": "Builds and runs applications and infrastructure on cloud platforms.",
+  "stages": [
+   "Foundations",
+   "Cloud Platforms",
+   "Containers and Automation",
+   "Career Preparation"
+  ],
+  "required_skills": [
+   {
+    "skill": "Linux",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Computer Networks",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Python",
+    "weight": 2,
+    "stage": 1
+   },
+   {
+    "skill": "Cloud Fundamentals",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "AWS",
+    "weight": 3,
+    "stage": 2
+   },
+   {
+    "skill": "Azure",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Google Cloud",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Docker",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Kubernetes",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "CI/CD",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Terraform",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Git",
+    "weight": 2,
+    "stage": 4
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 1,
+    "stage": 4
+   }
+  ],
+  "related_subjects": [
+   "cloud computing",
+   "computer networks",
+   "operating systems",
+   "distributed systems"
+  ],
+  "interests": [
+   "cloud",
+   "devops",
+   "infrastructure"
+  ]
+ },
+ {
+  "career_name": "Web Developer",
+  "career_description": "Builds websites and web applications, from the user interface to the server.",
+  "stages": [
+   "Frontend Basics",
+   "Frontend Frameworks",
+   "Backend",
+   "Engineering Practice",
+   "Career Preparation"
+  ],
+  "required_skills": [
+   {
+    "skill": "HTML",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "CSS",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "JavaScript",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "React",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "TypeScript",
+    "weight": 1,
+    "stage": 2
+   },
+   {
+    "skill": "Node.js",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Flask",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Django",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "REST APIs",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "SQL",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "MongoDB",
+    "weight": 1,
+    "stage": 3
+   },
+   {
+    "skill": "Git",
+    "weight": 3,
+    "stage": 4
+   },
+   {
+    "skill": "Testing",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Web Security",
+    "weight": 1,
+    "stage": 4
+   },
+   {
+    "skill": "Problem Solving",
+    "weight": 1,
+    "stage": 5
+   },
+   {
+    "skill": "Communication",
+    "weight": 1,
+    "stage": 5
+   }
+  ],
+  "related_subjects": [
+   "web technology",
+   "web development",
+   "internet programming",
+   "dbms",
+   "javascript"
+  ],
+  "interests": [
+   "web",
+   "web development",
+   "frontend",
+   "backend",
+   "full stack",
+   "ui"
+  ]
+ },
+ {
+  "career_name": "NLP Engineer",
+  "career_description": "Builds systems that understand and generate human language, such as chatbots, search and summarisation.",
+  "stages": [
+   "Programming Foundations",
+   "Machine Learning",
+   "Language Processing",
+   "Modern NLP",
+   "Deployment"
+  ],
+  "required_skills": [
+   {
+    "skill": "Python",
+    "weight": 3,
+    "stage": 1
+   },
+   {
+    "skill": "Git",
+    "weight": 1,
+    "stage": 1
+   },
+   {
+    "skill": "Machine Learning",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Statistics",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Model Evaluation",
+    "weight": 2,
+    "stage": 2
+   },
+   {
+    "skill": "Natural Language Processing",
+    "weight": 3,
+    "stage": 3
+   },
+   {
+    "skill": "Deep Learning",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "PyTorch",
+    "weight": 2,
+    "stage": 3
+   },
+   {
+    "skill": "Transformers / LLMs",
+    "weight": 3,
+    "stage": 4
+   },
+   {
+    "skill": "REST APIs",
+    "weight": 1,
+    "stage": 5
+   },
+   {
+    "skill": "Model Deployment",
+    "weight": 2,
+    "stage": 5
+   }
+  ],
+  "related_subjects": [
+   "natural language",
+   "machine learning",
+   "artificial intelligence",
+   "deep learning",
+   "linguistics"
+  ],
+  "interests": [
+   "nlp",
+   "language",
+   "chatbot",
+   "llm",
+   "text"
+  ]
+ }
+]

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My Roadmap{% endblock %}
+{% block page_title %}My Roadmap &amp; Learning Progress{% endblock %}
+{% block content %}
+<div class="row g-3">
+{% for r in roadmaps %}
+  <div class="col-md-6 col-xl-4"><a class="card card-hover h-100 text-decoration-none text-reset reveal" href="{{ url_for('careermap.roadmap', roadmap_id=r.id) }}"><div class="card-body">
+    <div class="d-flex align-items-center gap-3"><div class="score-ring" style="--p:{{ r.progress_pct }};width:72px;height:72px"><span style="width:56px;height:56px;font-size:1rem">{{ r.progress_pct }}%</span></div>
+      <div><div class="fw-semibold">{{ r.career.career_name }}</div><div class="small text-muted">{{ r.tasks|length }} tasks · started {{ r.created_at.strftime('%d %b %Y') }}</div></div></div>
+  </div></a></div>
+{% else %}
+  <div class="col-12"><div class="card reveal"><div class="card-body empty-state text-center py-5 border-0"><i class="bi bi-signpost-split fs-1 text-primary"></i>
+    <p class="mt-2">No roadmap yet. Pick a career and generate your personalised roadmap.</p>
+    <a class="btn btn-gradient" href="{{ url_for('careermap.index') }}">See career matches</a></div></div></div>
+{% endfor %}
+</div>
+{% endblock %}

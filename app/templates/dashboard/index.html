@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-12">
+    <div class="card hero-card reveal"><div class="card-body p-4 d-flex flex-wrap align-items-center gap-3">
+      <div class="avatar">{{ current_user.name[:1]|upper }}</div>
+      <div class="flex-grow-1">
+        <h2 class="h5 mb-1">Hello, {{ current_user.name }} 👋</h2>
+        <p class="mb-0 text-muted">
+          {% if profile.branch or profile.college %}
+            {{ [profile.degree, profile.branch]|select|join(' · ') }}{% if profile.college %} at {{ profile.college }}{% endif %}
+            {% if profile.current_semester %} · Semester {{ profile.current_semester }}{% endif %}
+          {% else %}Tell us about your studies so we can personalise EduPath AI.{% endif %}
+        </p>
+      </div>
+      <div class="text-end" style="min-width:200px">
+        <div class="small text-muted mb-1">Profile {{ completeness }}% complete</div>
+        <div class="progress" role="progressbar" aria-label="Profile completeness" aria-valuenow="{{ completeness }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" data-width="{{ completeness }}" style="width: {{ completeness }}%"></div></div>
+        {% if missing %}<a class="small" href="{{ url_for('profile.edit') }}">Add: {{ missing|join(', ') }}</a>{% endif %}
+      </div>
+    </div></div>
+  </div>
+
+  {% for value, label, icon, link in dashboard_stats %}
+  <div class="col-6 col-xl-3">
+    <a href="{{ link }}" class="card card-hover h-100 text-decoration-none text-reset reveal"><div class="card-body d-flex align-items-center gap-3">
+      <span class="icon-bubble"><i class="bi bi-{{ icon }}"></i></span>
+      <div><div class="stat-value" data-count="{{ value }}">{{ value }}</div><div class="small text-muted">{{ label }}</div></div>
+    </div></a>
+  </div>
+  {% endfor %}
+
+  {# ---- Intelligence engine: one view across all modules ---- #}
+  {% set acad = snap.academics %}
+  <div class="col-lg-7">
+    <div class="card h-100 reveal"><div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-3"><span class="icon-bubble"><i class="bi bi-lightning-charge"></i></span>
+        <h3 class="h6 mb-0 me-auto">Your next steps</h3><a class="small" href="{{ url_for('dashboard.report') }}">Full report</a></div>
+      {% for s in suggestions %}
+        <div class="suggestion d-flex gap-3 py-2 border-bottom">
+          <i class="bi bi-{{ s.icon }} fs-5 text-primary"></i>
+          <div class="flex-grow-1">
+            <div class="fw-semibold">{{ s.title }}</div>
+            <div class="small text-muted">{{ s.why }}</div>
+            <div class="mt-1">{% for src in s.sources %}<span class="badge badge-soft me-1">{{ src }}</span>{% endfor %}
+              {% if s.link %}<a class="small ms-1" href="{{ s.link }}" {% if s.link.startswith('http') %}target="_blank" rel="noopener noreferrer"{% endif %}>{{ s.action or 'Open' }} <i class="bi bi-arrow-right"></i></a>{% endif %}</div>
+          </div>
+        </div>
+      {% else %}<div class="empty-state">You are all caught up. Keep going! 🎉</div>{% endfor %}
+      <p class="small text-muted mt-2 mb-0">Each step says which part of EduPath AI it came from and why. Rule based, no guessing.</p>
+    </div></div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card mb-3 reveal"><div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-2"><span class="icon-bubble"><i class="bi bi-graph-up"></i></span>
+        <h3 class="h6 mb-0 me-auto">Academic overview</h3><a class="small" href="{{ url_for('edupredict.index') }}">Details</a></div>
+      {% if acad.results %}
+        <div class="d-flex gap-4 mb-2">
+          <div><div class="stat-value">{{ acad.cgpa if acad.cgpa is not none else '–' }}</div><div class="small text-muted">CGPA</div></div>
+          <div><div class="stat-value">{{ acad.overall_pct ~ '%' if acad.overall_pct is not none else '–' }}</div><div class="small text-muted">Average</div></div>
+          <div><div class="stat-value">{{ acad.weak|length }}</div><div class="small text-muted">Need attention</div></div>
+        </div>
+        {% if acad.trend %}<div class="small mb-2">SGPA {% if acad.trend.change > 0 %}<span class="text-success">rose by {{ acad.trend.change }}</span>{% elif acad.trend.change < 0 %}<span class="text-danger">fell by {{ -acad.trend.change }}</span>{% else %}stayed the same{% endif %} from semester {{ acad.trend.from }} to {{ acad.trend.to }}.</div>{% endif %}
+        {% if sgpa_chart|length > 1 %}<div style="height:140px"><canvas id="semesterChart" aria-label="SGPA by semester"></canvas></div>{% endif %}
+      {% else %}<div class="empty-state">No marks yet. <a href="{{ url_for('edupredict.records') }}">Add your marks</a>.</div>{% endif %}
+    </div></div>
+
+    <div class="card reveal"><div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-2"><span class="icon-bubble"><i class="bi bi-compass"></i></span>
+        <h3 class="h6 mb-0 me-auto">Career direction</h3><a class="small" href="{{ url_for('careermap.index') }}">All matches</a></div>
+      {% if snap.top_career %}{% set t = snap.top_career %}
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <div class="score-ring" style="--p:{{ t.score }};width:64px;height:64px"><span style="width:50px;height:50px;font-size:.95rem">{{ t.score|round|int }}</span></div>
+          <div><div class="fw-semibold">{{ t.career.career_name }}</div>
+            <div class="small text-muted">Best match · you have {{ snap.gap.coverage }}% of its skills</div></div>
+        </div>
+        {% if snap.gap.missing %}<div class="small text-muted mb-1">Skills to learn next:</div>
+          {% for i in snap.gap.learning_order[:5] %}<span class="chip">{{ i.skill }}</span>{% endfor %}{% endif %}
+      {% else %}<div class="empty-state">Add skills or upload your resume to see career matches.</div>{% endif %}
+      {% for rm in snap.roadmaps[:2] %}
+        <a class="d-block mt-3 text-decoration-none text-reset" href="{{ url_for('careermap.roadmap', roadmap_id=rm.id) }}">
+          <div class="d-flex small"><span class="me-auto">{{ rm.career.career_name }} roadmap</span><span>{{ rm.progress_pct }}%</span></div>
+          <div class="progress" style="height:6px"><div class="progress-bar" data-width="{{ rm.progress_pct }}" style="width:{{ rm.progress_pct }}%"></div></div></a>
+      {% endfor %}
+    </div></div>
+  </div>
+
+
+  <div class="col-lg-6">
+    <div class="card h-100 reveal"><div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-3"><span class="icon-bubble"><i class="bi bi-file-earmark-text"></i></span>
+        <h3 class="h6 mb-0 me-auto">Recent documents</h3><a class="small" href="{{ url_for('documind.index') }}">View all</a></div>
+      {% for d in recent_documents %}
+        <a class="d-flex align-items-center gap-2 py-2 border-bottom text-decoration-none text-reset" href="{{ url_for('documind.detail', document_id=d.id) }}">
+          <i class="bi bi-filetype-{{ d.file_type }} text-primary"></i><span class="text-truncate">{{ d.original_name }}</span>
+          <span class="ms-auto small text-muted"><span class="status-dot status-{{ d.processing_status }}"></span>{{ d.upload_date.strftime('%d %b') }}</span></a>
+      {% else %}<div class="empty-state">No documents yet. <a href="{{ url_for('documind.index') }}">Upload your notes</a>.</div>{% endfor %}
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100 reveal"><div class="card-body">
+      <div class="d-flex align-items-center gap-2 mb-3"><span class="icon-bubble"><i class="bi bi-stars"></i></span>
+        <h3 class="h6 mb-0">Recent AI analyses</h3></div>
+      {% for a in recent_analyses %}
+        <a class="d-flex align-items-center gap-2 py-2 border-bottom text-decoration-none text-reset" href="{{ analysis_link(a) }}">
+          <span class="badge badge-soft text-uppercase">{{ a.analysis_type }}</span><span class="text-truncate">{{ a.title }}</span>
+          <span class="ms-auto small text-muted">{{ a.created_at.strftime('%d %b') }}</span></a>
+      {% else %}<div class="empty-state">No analyses yet. Summaries, quizzes and answers will appear here.</div>{% endfor %}
+    </div></div>
+  </div>
+
+  {% if profile.interest_list %}
+  <div class="col-12"><div class="card reveal"><div class="card-body">
+    <h3 class="h6">Your interests</h3>
+    {% for i in profile.interest_list %}<span class="chip">{{ i }}</span>{% endfor %}
+  </div></div></div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if sgpa_chart|length > 1 %}
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script id="chartData" type="application/json">{{ {"subjects": [], "semesters": sgpa_chart}|tojson }}</script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endif %}
+{% endblock %}

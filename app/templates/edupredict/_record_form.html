@@ -1,0 +1,16 @@
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="row g-2">
+    {% macro f(field, col="col-md-6") %}<div class="{{ col }}">{{ field.label(class="form-label small") }}
+      {{ field(class="form-control" + (" is-invalid" if field.errors else "")) }}
+      {% for e in field.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}</div>{% endmacro %}
+    {{ f(form.subject_name, "col-md-8") }}{{ f(form.subject_code, "col-md-4") }}
+    {{ f(form.semester, "col-4") }}{{ f(form.credits, "col-4") }}{{ f(form.attendance, "col-4") }}
+    {{ f(form.internal_marks) }}{{ f(form.internal_max) }}
+    {{ f(form.external_marks) }}{{ f(form.external_max) }}
+    {{ f(form.assignment_marks) }}{{ f(form.assignment_max) }}
+    {{ f(form.academic_year) }}
+  </div>
+  <p class="form-text">Leave “External marks” empty if the final exam result is not out yet. The app will then show an experimental prediction.</p>
+  <button class="btn btn-gradient"><i class="bi bi-check2"></i> {{ button or 'Save' }}</button>
+</form>

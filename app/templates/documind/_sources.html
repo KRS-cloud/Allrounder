@@ -1,0 +1,19 @@
+{# expects: sources, found #}
+{% if sources %}
+<h3 class="h6 mt-4">Sources from your documents</h3>
+<div class="vstack gap-2">
+  {% for s in sources %}
+  <div class="card source-card {% if s.cited %}cited{% endif %} reveal" id="src-{{ s.id }}">
+    <div class="card-body py-2">
+      <div class="d-flex flex-wrap gap-2 align-items-center small">
+        <span class="badge text-bg-primary">{{ s.id }}</span>
+        <a href="{{ url_for('documind.detail', document_id=s.document_id) }}" class="fw-semibold">{{ s.document }}</a>
+        <span class="text-muted">{{ s.location }}</span>
+        <span class="ms-auto text-muted" title="How closely this passage matches your question (0 to 1)">match {{ '%.2f'|format(s.score) }}</span>
+      </div>
+      <details class="small mt-1"><summary class="text-muted">Show passage</summary><p class="mb-0 mt-1">{{ s.text }}</p></details>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,522 @@
+{
+ "Python": {
+  "category": "programming",
+  "aliases": [
+   "python",
+   "python3"
+  ]
+ },
+ "Java": {
+  "category": "programming",
+  "aliases": [
+   "java"
+  ]
+ },
+ "C": {
+  "category": "programming",
+  "aliases": [
+   "c language",
+   "c programming"
+  ]
+ },
+ "C++": {
+  "category": "programming",
+  "aliases": [
+   "c++",
+   "cpp"
+  ]
+ },
+ "JavaScript": {
+  "category": "programming",
+  "aliases": [
+   "javascript",
+   "js",
+   "es6"
+  ]
+ },
+ "TypeScript": {
+  "category": "programming",
+  "aliases": [
+   "typescript"
+  ]
+ },
+ "SQL": {
+  "category": "data",
+  "aliases": [
+   "sql",
+   "mysql",
+   "postgresql",
+   "postgres",
+   "sqlite",
+   "oracle sql"
+  ]
+ },
+ "Data Structures and Algorithms": {
+  "category": "cs_fundamentals",
+  "aliases": [
+   "data structures",
+   "algorithms",
+   "dsa",
+   "data structures and algorithms",
+   "competitive programming",
+   "leetcode"
+  ]
+ },
+ "Object-Oriented Programming": {
+  "category": "cs_fundamentals",
+  "aliases": [
+   "oop",
+   "oops",
+   "object oriented",
+   "object-oriented programming"
+  ]
+ },
+ "Operating Systems": {
+  "category": "cs_fundamentals",
+  "aliases": [
+   "operating systems",
+   "operating system"
+  ]
+ },
+ "DBMS": {
+  "category": "cs_fundamentals",
+  "aliases": [
+   "dbms",
+   "database management",
+   "database design",
+   "normalization"
+  ]
+ },
+ "Computer Networks": {
+  "category": "cs_fundamentals",
+  "aliases": [
+   "computer networks",
+   "networking",
+   "tcp/ip",
+   "tcp ip",
+   "osi model"
+  ]
+ },
+ "Linux": {
+  "category": "tools",
+  "aliases": [
+   "linux",
+   "ubuntu",
+   "bash",
+   "shell scripting"
+  ]
+ },
+ "Git": {
+  "category": "tools",
+  "aliases": [
+   "git",
+   "github",
+   "gitlab",
+   "version control"
+  ]
+ },
+ "Statistics": {
+  "category": "math",
+  "aliases": [
+   "statistics",
+   "statistical analysis",
+   "hypothesis testing",
+   "probability"
+  ]
+ },
+ "Linear Algebra": {
+  "category": "math",
+  "aliases": [
+   "linear algebra",
+   "matrices"
+  ]
+ },
+ "Mathematics": {
+  "category": "math",
+  "aliases": [
+   "mathematics",
+   "calculus",
+   "discrete mathematics"
+  ]
+ },
+ "NumPy": {
+  "category": "data",
+  "aliases": [
+   "numpy"
+  ]
+ },
+ "Pandas": {
+  "category": "data",
+  "aliases": [
+   "pandas"
+  ]
+ },
+ "Data Visualization": {
+  "category": "data",
+  "aliases": [
+   "data visualization",
+   "matplotlib",
+   "seaborn",
+   "plotly",
+   "visualisation",
+   "visualization"
+  ]
+ },
+ "Excel": {
+  "category": "data",
+  "aliases": [
+   "excel",
+   "ms excel",
+   "spreadsheets"
+  ]
+ },
+ "Power BI": {
+  "category": "data",
+  "aliases": [
+   "power bi",
+   "powerbi"
+  ]
+ },
+ "Tableau": {
+  "category": "data",
+  "aliases": [
+   "tableau"
+  ]
+ },
+ "Data Cleaning": {
+  "category": "data",
+  "aliases": [
+   "data cleaning",
+   "data preprocessing",
+   "data wrangling"
+  ]
+ },
+ "Machine Learning": {
+  "category": "ml",
+  "aliases": [
+   "machine learning",
+   "ml",
+   "supervised learning",
+   "unsupervised learning"
+  ]
+ },
+ "Scikit-learn": {
+  "category": "ml",
+  "aliases": [
+   "scikit-learn",
+   "sklearn",
+   "scikit learn"
+  ]
+ },
+ "Model Evaluation": {
+  "category": "ml",
+  "aliases": [
+   "model evaluation",
+   "cross validation",
+   "cross-validation",
+   "precision and recall",
+   "confusion matrix"
+  ]
+ },
+ "Deep Learning": {
+  "category": "ml",
+  "aliases": [
+   "deep learning",
+   "neural networks",
+   "neural network",
+   "cnn",
+   "rnn",
+   "lstm"
+  ]
+ },
+ "TensorFlow": {
+  "category": "ml",
+  "aliases": [
+   "tensorflow",
+   "keras"
+  ]
+ },
+ "PyTorch": {
+  "category": "ml",
+  "aliases": [
+   "pytorch"
+  ]
+ },
+ "Natural Language Processing": {
+  "category": "ml",
+  "aliases": [
+   "natural language processing",
+   "nlp",
+   "text classification",
+   "named entity recognition"
+  ]
+ },
+ "Transformers / LLMs": {
+  "category": "ml",
+  "aliases": [
+   "transformers",
+   "bert",
+   "gpt",
+   "large language models",
+   "llm",
+   "llms",
+   "hugging face",
+   "huggingface",
+   "prompt engineering",
+   "rag"
+  ]
+ },
+ "Computer Vision": {
+  "category": "ml",
+  "aliases": [
+   "computer vision",
+   "opencv",
+   "image processing",
+   "object detection"
+  ]
+ },
+ "MLOps": {
+  "category": "ml",
+  "aliases": [
+   "mlops",
+   "mlflow",
+   "model monitoring",
+   "ml pipelines"
+  ]
+ },
+ "Model Deployment": {
+  "category": "ml",
+  "aliases": [
+   "model deployment",
+   "deploying models",
+   "model serving",
+   "deployed the model"
+  ]
+ },
+ "Big Data": {
+  "category": "data",
+  "aliases": [
+   "spark",
+   "pyspark",
+   "hadoop",
+   "big data"
+  ]
+ },
+ "Flask": {
+  "category": "web",
+  "aliases": [
+   "flask"
+  ]
+ },
+ "Django": {
+  "category": "web",
+  "aliases": [
+   "django"
+  ]
+ },
+ "REST APIs": {
+  "category": "web",
+  "aliases": [
+   "rest api",
+   "rest apis",
+   "restful",
+   "api development",
+   "fastapi"
+  ]
+ },
+ "HTML": {
+  "category": "web",
+  "aliases": [
+   "html",
+   "html5"
+  ]
+ },
+ "CSS": {
+  "category": "web",
+  "aliases": [
+   "css",
+   "css3",
+   "bootstrap",
+   "tailwind"
+  ]
+ },
+ "React": {
+  "category": "web",
+  "aliases": [
+   "react",
+   "react.js",
+   "reactjs"
+  ]
+ },
+ "Node.js": {
+  "category": "web",
+  "aliases": [
+   "node.js",
+   "nodejs",
+   "express.js",
+   "expressjs"
+  ]
+ },
+ "MongoDB": {
+  "category": "data",
+  "aliases": [
+   "mongodb",
+   "nosql"
+  ]
+ },
+ "Docker": {
+  "category": "cloud",
+  "aliases": [
+   "docker",
+   "containers",
+   "containerization"
+  ]
+ },
+ "Kubernetes": {
+  "category": "cloud",
+  "aliases": [
+   "kubernetes",
+   "k8s"
+  ]
+ },
+ "AWS": {
+  "category": "cloud",
+  "aliases": [
+   "aws",
+   "amazon web services",
+   "ec2",
+   "s3"
+  ]
+ },
+ "Azure": {
+  "category": "cloud",
+  "aliases": [
+   "azure",
+   "microsoft azure"
+  ]
+ },
+ "Google Cloud": {
+  "category": "cloud",
+  "aliases": [
+   "gcp",
+   "google cloud"
+  ]
+ },
+ "CI/CD": {
+  "category": "cloud",
+  "aliases": [
+   "ci/cd",
+   "continuous integration",
+   "github actions",
+   "jenkins"
+  ]
+ },
+ "Terraform": {
+  "category": "cloud",
+  "aliases": [
+   "terraform",
+   "infrastructure as code"
+  ]
+ },
+ "Cloud Fundamentals": {
+  "category": "cloud",
+  "aliases": [
+   "cloud computing",
+   "cloud fundamentals",
+   "cloud"
+  ]
+ },
+ "Network Security": {
+  "category": "security",
+  "aliases": [
+   "network security",
+   "firewalls"
+  ]
+ },
+ "Cryptography": {
+  "category": "security",
+  "aliases": [
+   "cryptography",
+   "encryption"
+  ]
+ },
+ "Ethical Hacking": {
+  "category": "security",
+  "aliases": [
+   "ethical hacking",
+   "penetration testing",
+   "pentesting",
+   "kali linux",
+   "metasploit",
+   "burp suite"
+  ]
+ },
+ "Security Monitoring": {
+  "category": "security",
+  "aliases": [
+   "siem",
+   "splunk",
+   "incident response",
+   "threat detection"
+  ]
+ },
+ "Web Security": {
+  "category": "security",
+  "aliases": [
+   "owasp",
+   "web security",
+   "xss",
+   "sql injection"
+  ]
+ },
+ "Testing": {
+  "category": "tools",
+  "aliases": [
+   "unit testing",
+   "pytest",
+   "junit",
+   "testing",
+   "selenium"
+  ]
+ },
+ "System Design": {
+  "category": "cs_fundamentals",
+  "aliases": [
+   "system design",
+   "scalability",
+   "microservices"
+  ]
+ },
+ "Communication": {
+  "category": "soft",
+  "aliases": [
+   "communication",
+   "presentation skills",
+   "public speaking"
+  ]
+ },
+ "Teamwork": {
+  "category": "soft",
+  "aliases": [
+   "teamwork",
+   "team player",
+   "collaboration"
+  ]
+ },
+ "Problem Solving": {
+  "category": "soft",
+  "aliases": [
+   "problem solving",
+   "problem-solving",
+   "analytical thinking"
+  ]
+ },
+ "Leadership": {
+  "category": "soft",
+  "aliases": [
+   "leadership",
+   "led a team",
+   "team lead"
+  ]
+ }
+}

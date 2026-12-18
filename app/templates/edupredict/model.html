@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Prediction model{% endblock %}
+{% block page_title %}How EduPredict's model works{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('edupredict.index') }}"><i class="bi bi-arrow-left"></i> Back to analysis</a>
+{% if not metrics %}
+<div class="alert alert-secondary mt-2">The model has not been trained yet. Run <code>python -m ml.edupredict.train</code>.</div>
+{% else %}{% set c = metrics.classification %}{% set r = metrics.regression %}
+<div class="row g-3 mt-1">
+  <div class="col-12"><div class="card hero-card reveal"><div class="card-body p-4">
+    <h2 class="h5">A real machine-learning model, measured honestly</h2>
+    <p class="mb-1">Trained on <strong>{{ metrics.rows_used }}</strong> real students from the public UCI Student Performance dataset (Portuguese secondary schools).
+      It uses only two inputs the app can collect from you: <strong>internal marks %</strong> and <strong>number of past failed subjects</strong>.</p>
+    <p class="small text-muted mb-0">Because the data is not from Indian engineering colleges, predictions are shown as <strong>experimental</strong>. All numbers below were measured by <code>ml/edupredict/train.py</code> on {{ metrics.trained_on }}.</p>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6">Risk classifier (final grade below 50%?)</h3>
+    <div class="small text-muted mb-2">Chosen: <strong>{{ c.selected }}</strong>, by validation F1. Test set: {{ metrics.split.test }} unseen students.</div>
+    <div class="row text-center g-2">
+      {% for k in ['accuracy', 'precision', 'recall', 'f1'] %}<div class="col-3"><div class="stat-value fs-4">{{ '%.2f'|format(c.test[k]) }}</div><div class="small text-muted text-capitalize">{{ k }}</div></div>{% endfor %}
+    </div>
+    <div class="small mt-3">Confusion matrix (test): correctly flagged {{ c.test_confusion.tp }}, missed {{ c.test_confusion.fn }}, false alarms {{ c.test_confusion.fp }}, correctly clear {{ c.test_confusion.tn }}.
+      Baseline that never flags anyone: accuracy {{ '%.2f'|format(c.test_baseline.accuracy) }}, F1 {{ '%.2f'|format(c.test_baseline.f1) }}.</div>
+    <table class="table table-sm small mt-3 mb-0"><thead><tr><th>Validation</th><th>Acc</th><th>Prec</th><th>Rec</th><th>F1</th></tr></thead><tbody>
+      {% for n, v in c.validation.items() %}<tr class="{{ 'table-primary' if n == c.selected }}"><td>{{ n }}</td><td>{{ '%.2f'|format(v.accuracy) }}</td><td>{{ '%.2f'|format(v.precision) }}</td><td>{{ '%.2f'|format(v.recall) }}</td><td>{{ '%.2f'|format(v.f1) }}</td></tr>{% endfor %}
+    </tbody></table>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6">Final-grade regressor</h3>
+    <div class="small text-muted mb-2">Chosen: <strong>{{ r.selected }}</strong>, by validation MAE.</div>
+    <div class="row text-center g-2">
+      <div class="col-4"><div class="stat-value fs-4">{{ '%.1f'|format(r.test.mae) }}</div><div class="small text-muted">MAE (% points)</div></div>
+      <div class="col-4"><div class="stat-value fs-4">{{ '%.1f'|format(r.test.rmse) }}</div><div class="small text-muted">RMSE</div></div>
+      <div class="col-4"><div class="stat-value fs-4">{{ '%.2f'|format(r.test.r2) }}</div><div class="small text-muted">R²</div></div>
+    </div>
+    <div class="small mt-3">Baseline that always predicts the average: MAE {{ '%.1f'|format(r.test_baseline.mae) }}, R² {{ '%.2f'|format(r.test_baseline.r2) }}.</div>
+    <table class="table table-sm small mt-3 mb-0"><thead><tr><th>Validation</th><th>MAE</th><th>RMSE</th><th>R²</th></tr></thead><tbody>
+      {% for n, v in r.validation.items() %}<tr class="{{ 'table-primary' if n == r.selected }}"><td>{{ n }}</td><td>{{ '%.2f'|format(v.mae) }}</td><td>{{ '%.2f'|format(v.rmse) }}</td><td>{{ '%.3f'|format(v.r2) }}</td></tr>{% endfor %}
+    </tbody></table>
+  </div></div></div>
+  {% for img, cap in [('eda_final_grades.png', 'Final grade distribution'), ('eda_internal_vs_final.png', 'Internal marks vs final grade'), ('eda_failures_risk.png', 'Risk by past failures')] %}
+  <div class="col-md-4"><div class="card h-100 reveal"><div class="card-body"><img class="img-fluid rounded" src="{{ url_for('static', filename='ml/' ~ img) }}" alt="{{ cap }}"><div class="small text-muted mt-1">{{ cap }}</div></div></div></div>
+  {% endfor %}
+  <div class="col-lg-6" id="scale"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6">Grade-point scale used for SGPA / CGPA</h3>
+    <table class="table table-sm small mb-0"><thead><tr><th>Minimum %</th><th>Grade</th><th>Points</th></tr></thead><tbody>
+      {% for m, g, p in grade_scale %}<tr><td>{{ m }}</td><td>{{ g }}</td><td>{{ p }}</td></tr>{% endfor %}</tbody></table>
+    <div class="small text-muted mt-2">A common 10-point scale. Your university's scale may differ.</div>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6">ML model vs LLM: what is the difference?</h3>
+    <p class="small mb-2"><strong>This ML model</strong> was trained by us on a dataset. We know exactly what it learned from and we measured its accuracy on students it had never seen.</p>
+    <p class="small mb-0"><strong>An LLM</strong> (used optionally in DocuMind) is a huge pre-trained language model we only call through an API. We do not train it, so we ground it in your own documents and label its answers.</p>
+  </div></div></div>
+</div>
+{% endif %}
+{% endblock %}

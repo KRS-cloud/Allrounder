@@ -1,0 +1,33 @@
+# Render Blueprint for EduPath AI.
+# In Render: New > Blueprint > pick this GitHub repo. Render creates the web app and a PostgreSQL database.
+# Secrets (ANTHROPIC_API_KEY) are typed into the Render dashboard, never into this file.
+services:
+  - type: web
+    name: edupath-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Applies database migrations, then starts the app. One worker keeps the in-memory rate limiter consistent.
+    startCommand: flask --app run db upgrade && gunicorn run:app --workers 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /auth/login
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: edupath-db
+          property: connectionString
+      - key: EMBEDDING_BACKEND
+        value: tfidf
+      - key: ANTHROPIC_API_KEY
+        sync: false   # optional: set it in the dashboard to enable LLM answers
+
+databases:
+  - name: edupath-db
+    plan: free
+    databaseName: edupath
+    user: edupath

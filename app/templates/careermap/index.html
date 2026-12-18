@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Career Intelligence{% endblock %}
+{% block page_title %}Career Intelligence{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-4">
+    <div class="card hero-card reveal"><div class="card-body p-4">
+      <h2 class="h6"><i class="bi bi-person-badge text-primary"></i> Your skill profile</h2>
+      <div class="stat-value" data-count="{{ skills|length }}">{{ skills|length }}</div><div class="small text-muted mb-3">skills recorded</div>
+      {% for name, s in skills.items()|list %}{% if loop.index <= 14 %}<span class="chip" title="{{ s.level_label }} · from {{ s.evidence_source }}">{{ name }}</span>{% endif %}{% endfor %}
+      <div class="d-flex gap-2 mt-3 flex-wrap">
+        <a class="btn btn-gradient btn-sm" href="{{ url_for('careermap.resume') }}"><i class="bi bi-file-earmark-person"></i> {{ 'Re-analyse resume' if resume else 'Upload resume' }}</a>
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('careermap.skills') }}"><i class="bi bi-sliders"></i> Edit skills</a>
+      </div>
+    </div></div>
+    {% if roadmaps %}
+    <div class="card mt-3 reveal"><div class="card-body">
+      <h2 class="h6"><i class="bi bi-signpost-split text-primary"></i> Active roadmaps</h2>
+      {% for r in roadmaps %}<a class="d-block text-decoration-none text-reset py-2 border-bottom" href="{{ url_for('careermap.roadmap', roadmap_id=r.id) }}">
+        <div class="d-flex justify-content-between small"><span class="fw-semibold">{{ r.career.career_name }}</span><span>{{ r.progress_pct }}%</span></div>
+        <div class="progress" style="height:6px"><div class="progress-bar" data-width="{{ r.progress_pct }}" style="width:{{ r.progress_pct }}%"></div></div></a>{% endfor %}
+    </div></div>{% endif %}
+    <div class="card mt-3 reveal"><div class="card-body small text-muted">
+      <strong>How the score works:</strong> skills 60%, marks in related subjects 20%, interests 10%, text similarity 10%.
+      Missing parts are left out. A high score means your profile <em>looks similar</em> to what the career needs. It does not mean you are qualified yet.
+    </div></div>
+  </div>
+  <div class="col-xl-8">
+    <h2 class="h6 mb-2 reveal">Recommended career paths</h2>
+    {% if not skills %}<div class="alert alert-info reveal">Upload your resume or add skills to get meaningful matches. Scores below are based only on your marks and interests.</div>{% endif %}
+    <div class="vstack gap-3">
+    {% for r in results %}
+      <a href="{{ url_for('careermap.career', career_id=r.career.id) }}" class="card card-hover text-decoration-none text-reset reveal"><div class="card-body">
+        <div class="d-flex align-items-center gap-3">
+          <div class="score-ring" style="--p:{{ r.score }};width:72px;height:72px"><span style="width:56px;height:56px;font-size:1rem">{{ r.score|round|int }}</span></div>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center gap-2"><span class="fw-semibold">{{ r.career.career_name }}</span>{% if loop.first and r.score > 0 %}<span class="badge text-bg-success">Best match</span>{% endif %}</div>
+            <div class="small text-muted">{{ r.career.career_description }}</div>
+          </div><i class="bi bi-chevron-right"></i>
+        </div>
+        <div class="row g-2 mt-2 small">
+          {% for part, val in r.explanation.parts.items() %}
+          <div class="col-6 col-md-3"><div class="text-muted text-capitalize">{{ part }} <span class="opacity-75">({{ (r.explanation.weights[part]*100)|round|int }}%)</span></div>
+            <div class="progress" style="height:6px"><div class="progress-bar" data-width="{{ val }}" style="width:{{ val }}%"></div></div></div>
+          {% endfor %}
+        </div>
+        <ul class="small mb-0 mt-2 text-muted">{% for reason in r.explanation.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+      </div></a>
+    {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

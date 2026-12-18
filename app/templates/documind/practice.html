@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Practice{% endblock %}
+{% block page_title %}Practice{% endblock %}
+{% block content %}
+{% if record.document_id %}<a href="{{ url_for('documind.detail', document_id=record.document_id) }}" class="small"><i class="bi bi-arrow-left"></i> Back to document</a>{% endif %}
+<div class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-3">
+  <h2 class="h5 mb-0 me-auto">{{ record.title }}</h2>
+  <span class="badge badge-method {{ record.method }}">{{ record.method_label }}</span>
+</div>
+{% if quiz.note %}<div class="alert alert-info small">{{ quiz.note }}</div>{% endif %}
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card reveal"><div class="card-body p-4" id="mcqQuiz">
+      <h3 class="h6 mb-3"><i class="bi bi-ui-checks text-primary"></i> Multiple-choice questions</h3>
+      {% for q in quiz.mcqs %}
+      <div class="mcq mb-4 reveal" data-answer="{{ q.answer_index }}">
+        <div class="fw-semibold mb-2">{{ loop.index }}. {{ q.question }}</div>
+        {% for o in q.options %}<button type="button" class="mcq-option">{{ 'ABCD'[loop.index0] }}. {{ o }}</button>{% endfor %}
+        <div class="mcq-explain small text-muted mt-1"><i class="bi bi-info-circle"></i> {{ q.explanation }}{% if q.page %} (p. {{ q.page }}){% endif %}</div>
+      </div>
+      {% else %}<div class="empty-state">Not enough distinct key terms to build MCQs from this document.</div>{% endfor %}
+    </div></div>
+  </div>
+  <div class="col-xl-4">
+    {% if quiz.mcqs %}
+    <div class="card reveal text-center" style="position:sticky;top:80px"><div class="card-body">
+      <div class="score-ring mx-auto" id="scoreRing"><span>0/{{ quiz.mcqs|length }}</span></div>
+      <div class="small text-muted mt-2" id="scoreText"></div>
+    </div></div>
+    {% endif %}
+  </div>
+  {% if quiz.flashcards %}
+  <div class="col-12"><h3 class="h6 mt-2"><i class="bi bi-layers text-primary"></i> Flashcards <span class="small text-muted fw-normal">(click to flip)</span></h3></div>
+  {% for f in quiz.flashcards %}
+  <div class="col-sm-6 col-lg-4"><div class="flashcard reveal" tabindex="0" role="button" aria-label="Flashcard: {{ f.front }}">
+    <div class="flashcard-inner"><div class="flashcard-face flashcard-front">{{ f.front }}</div>
+      <div class="flashcard-face flashcard-back">{{ f.back }}</div></div></div></div>
+  {% endfor %}
+  {% endif %}
+  <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-pencil text-primary"></i> Short-answer questions</h3>
+    <ol class="small mb-0">{% for q in quiz.short_questions %}<li class="mb-1">{{ q }}</li>{% else %}<li class="text-muted">None</li>{% endfor %}</ol>
+  </div></div></div>
+  <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-journal-text text-primary"></i> Long-answer questions</h3>
+    <ol class="small mb-0">{% for q in quiz.long_questions %}<li class="mb-1">{{ q }}</li>{% else %}<li class="text-muted">None</li>{% endfor %}</ol>
+  </div></div></div>
+</div>
+{% endblock %}

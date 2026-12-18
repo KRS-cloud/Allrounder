@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My skills{% endblock %}
+{% block page_title %}My skills{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('careermap.index') }}"><i class="bi bi-arrow-left"></i> Career Intelligence</a>
+<div class="row g-3 mt-1">
+  <div class="col-xl-4"><div class="card reveal"><div class="card-body p-4">
+    <h2 class="h6">Add or correct a skill</h2>
+    <form method="post" novalidate>{{ form.hidden_tag() }}
+      <div class="mb-2">{{ form.skill_id.label(class="form-label small") }}{{ form.skill_id(class="form-select") }}</div>
+      <div class="mb-3">{{ form.level.label(class="form-label small") }}{{ form.level(class="form-select") }}</div>
+      <button class="btn btn-gradient w-100">Save skill</button></form>
+    <p class="small text-muted mt-3 mb-0">Skills you set here are marked “manual” and are never changed by resume analysis.</p>
+  </div></div></div>
+  <div class="col-xl-8">
+    {% for category, rows in grouped.items() %}
+    <div class="card mb-3 reveal"><div class="card-body">
+      <h3 class="h6 text-capitalize">{{ category|replace('_', ' ') }}</h3>
+      {% for r in rows %}
+      <div class="d-flex align-items-center gap-2 py-2 border-bottom small">
+        <span class="fw-semibold">{{ r.skill.skill_name }}</span>
+        <span class="badge badge-soft">{{ r.level_label }}</span>
+        <span class="badge {{ 'text-bg-light border' if r.evidence_source == 'manual' else 'badge-method extractive' }}">{{ r.evidence_source }}</span>
+        <span class="text-muted text-truncate d-none d-md-inline" style="max-width:320px" title="{{ r.evidence_text }}">{{ r.evidence_text }}</span>
+        <form method="post" action="{{ url_for('careermap.delete_skill', row_id=r.id) }}" class="ms-auto">{{ action_form.hidden_tag() }}
+          <button class="btn btn-sm btn-light text-danger" aria-label="Remove {{ r.skill.skill_name }}"><i class="bi bi-x-lg"></i></button></form>
+      </div>{% endfor %}
+    </div></div>
+    {% else %}<div class="card reveal"><div class="card-body empty-state text-center py-5 border-0">No skills yet. Upload a resume or add skills here.</div></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

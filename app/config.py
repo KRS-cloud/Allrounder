@@ -1,0 +1,100 @@
+"""App settings. All secrets come from environment variables (.env file).
+
+Works with PostgreSQL (recommended) or SQLite (easy local setup):
+  DATABASE_URL=postgresql://user:password@localhost:5432/edupath
+  DATABASE_URL=sqlite:///edupath.db
+"""
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _bool(name, default=False):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() in ("1", "true", "yes", "on")
+
+
+class Config:
+    SECRET_KEY = os.environ.get("SECRET_KEY")
+    SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
+    if SQLALCHEMY_DATABASE_URI and SQLALCHEMY_DATABASE_URI.startswith("postgres://"):
+        # Some hosts give "postgres://"; SQLAlchemy needs "postgresql://" (uses psycopg 3).
+        SQLALCHEMY_DATABASE_URI = "postgresql://" + SQLALCHEMY_DATABASE_URI[len("postgres://"):]
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    # Session cookie safety
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SAMESITE = "Lax"
+
+    WTF_CSRF_ENABLED = True
+
+    # ---------- File uploads (DocuMind AI) ----------
+    # Hard limit on one request. Bigger uploads get a friendly 413 page.
+    MAX_CONTENT_LENGTH = 10 * 1024 * 1024
+    # Files are kept OUTSIDE the static folder, so they can never be opened by URL directly.
+    UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", os.path.join(BASE_DIR, "instance", "uploads"))
+    EMBEDDINGS_FOLDER = os.environ.get("EMBEDDINGS_FOLDER", os.path.join(BASE_DIR, "instance", "embeddings"))
+    ALLOWED_EXTENSIONS = {"pdf", "docx", "pptx", "txt"}
+    MAX_DOCUMENTS_PER_STUDENT = int(os.environ.get("MAX_DOCUMENTS_PER_STUDENT", 100))
+    MAX_STORAGE_PER_STUDENT = int(os.environ.get("MAX_STORAGE_MB_PER_STUDENT", 200)) * 1024 * 1024
+    MAX_PDF_PAGES = 500
+    MAX_EXTRACTED_CHARS = 1_000_000
+
+    # ---------- Retrieval ----------
+    # "tfidf" works everywhere with no downloads.
+    # "sentence-transformers" gives better meaning-based search; needs
+    #   pip install sentence-transformers  (downloads a ~90 MB model the first time).
+    EMBEDDING_BACKEND = os.environ.get("EMBEDDING_BACKEND", "tfidf")
+    EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+    # Minimum similarity for a passage to count as evidence. Below this the app says
+    # "not found in your documents" instead of guessing.
+    MIN_RELEVANCE_TFIDF = float(os.environ.get("MIN_RELEVANCE_TFIDF", 0.10))
+    MIN_RELEVANCE_DENSE = float(os.environ.get("MIN_RELEVANCE_DENSE", 0.35))
+
+    # ---------- LLM (optional) ----------
+    # Without a key the app still works using extractive (non-LLM) methods,
+    # and every result is labelled with the method that produced it.
+    LLM_ENABLED = _bool("LLM_ENABLED", True) and bool(os.environ.get("ANTHROPIC_API_KEY"))
+    LLM_MODEL = os.environ.get("LLM_MODEL", "claude-opus-5-5")
+    LLM_EFFORT = os.environ.get("LLM_EFFORT", "low")
+
+    # ---------- Rate limiting ----------
+    RATELIMIT_ENABLED = True
+    RATELIMIT_STORAGE_URI = os.environ.get("RATELIMIT_STORAGE_URI", "memory://")
+    RATELIMIT_HEADERS_ENABLED = True
+
+
+class DevelopmentConfig(Config):
+    DEBUG = True
+
+
+class ProductionConfig(Config):
+    DEBUG = False
+    BEHIND_PROXY = _bool("BEHIND_PROXY", True)
+    SESSION_COOKIE_SECURE = True
+    REMEMBER_COOKIE_SECURE = True
+
+
+class TestingConfig(Config):
+    TESTING = True
+    SECRET_KEY = "test-only-secret-key"
+    # Uses in-memory SQLite unless TEST_DATABASE_URL points to PostgreSQL.
+    SQLALCHEMY_DATABASE_URI = os.environ.get("TEST_DATABASE_URL") or "sqlite://"
+    WTF_CSRF_ENABLED = False  # forms are posted directly in tests
+    RATELIMIT_ENABLED = False
+    LLM_ENABLED = False
+
+
+CONFIGS = {
+    "development": DevelopmentConfig,
+    "production": ProductionConfig,
+    "testing": TestingConfig,
+}

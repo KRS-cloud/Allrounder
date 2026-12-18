@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Saved answer{% endblock %}
+{% block page_title %}Saved answer{% endblock %}
+{% block content %}
+<a href="{{ url_for('documind.ask') }}" class="small"><i class="bi bi-arrow-left"></i> Back to questions</a>
+<div style="max-width:900px">{% with question=result.question %}{% include "documind/_answer.html" %}{% endwith %}</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ career.career_name }}{% endblock %}
+{% block page_title %}{{ career.career_name }}{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('careermap.index') }}"><i class="bi bi-arrow-left"></i> All careers</a>
+<div class="card hero-card mt-2 reveal"><div class="card-body p-4 d-flex flex-wrap gap-4 align-items-center">
+  <div class="score-ring" style="--p:{{ gap.coverage }}"><span>{{ gap.coverage }}%</span></div>
+  <div class="flex-grow-1"><h2 class="h5 mb-1">Skill gap analysis</h2>
+    <p class="mb-0 text-muted">{{ career.career_description }}<br>You have <strong>{{ gap.existing|length }}</strong> of {{ career.required_skills|length }} required skills.</p></div>
+  <form method="post" action="{{ url_for('careermap.make_roadmap', career_id=career.id) }}" data-loading="Building your personalised roadmap…">{{ action_form.hidden_tag() }}
+    <button class="btn btn-gradient"><i class="bi bi-signpost-split"></i> {{ 'Rebuild my roadmap' if roadmap else 'Generate my roadmap' }}</button></form>
+  {% if roadmap %}<a class="btn btn-outline-primary" href="{{ url_for('careermap.roadmap', roadmap_id=roadmap.id) }}">Open roadmap ({{ roadmap.progress_pct }}%)</a>{% endif %}
+</div></div>
+<div class="row g-3 mt-1">
+  <div class="col-lg-4"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6 text-success"><i class="bi bi-check-circle"></i> Skills you have</h3>
+    {% for s in gap.existing %}<div class="d-flex justify-content-between small py-1 border-bottom"><span>{{ s.skill }}</span><span class="text-muted">{{ s.level_label }}</span></div>
+    {% else %}<div class="empty-state">None yet.</div>{% endfor %}
+  </div></div></div>
+  <div class="col-lg-4"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6 text-danger"><i class="bi bi-x-circle"></i> Missing skills</h3>
+    {% for s in gap.missing %}<div class="d-flex justify-content-between small py-1 border-bottom"><span>{{ s.skill }}</span>
+      <span class="badge {{ {'High':'text-bg-danger','Medium':'text-bg-warning','Low':'text-bg-secondary'}[s.priority] }}">{{ s.priority }}</span></div>
+    {% else %}<div class="empty-state">No missing skills. 🎉</div>{% endfor %}
+    {% if gap.weak %}<h3 class="h6 text-warning mt-3"><i class="bi bi-exclamation-circle"></i> Weak (Beginner) but important</h3>
+    {% for s in gap.weak %}<div class="small py-1">{{ s.skill }}</div>{% endfor %}{% endif %}
+  </div></div></div>
+  <div class="col-lg-4"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-sort-numeric-down text-primary"></i> Suggested learning order</h3>
+    <ol class="small mb-0">{% for s in gap.learning_order %}<li class="mb-1">{{ s.skill }} <span class="text-muted">– {{ s.stage_name }}</span></li>{% else %}<li class="text-muted">Nothing left to learn for this list.</li>{% endfor %}</ol>
+    {% if notes %}<div class="alert alert-warning small mt-3 mb-0">{% for n in notes %}<div>{{ n }}</div>{% endfor %}</div>{% endif %}
+  </div></div></div>
+</div>
+{% endblock %}

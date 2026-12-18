@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Resume analysis{% endblock %}
+{% block page_title %}Resume analysis{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('careermap.index') }}"><i class="bi bi-arrow-left"></i> Career Intelligence</a>
+<div class="row g-3 mt-1">
+  <div class="col-xl-4"><div class="card reveal"><div class="card-body p-4">
+    <h2 class="h6"><i class="bi bi-cloud-arrow-up text-primary"></i> Upload your resume</h2>
+    <form method="post" enctype="multipart/form-data" data-loading="Reading your resume…" novalidate>
+      {{ form.hidden_tag() }}
+      <label class="dropzone d-block my-3" for="{{ form.file.id }}">{{ form.file(accept=".pdf,.docx") }}
+        <span class="dz-icon"><i class="bi bi-file-earmark-person"></i></span>
+        <div class="fw-semibold mt-2">PDF or DOCX, up to 10 MB</div><div class="small text-muted">click to choose</div></label>
+      {% for e in form.file.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      <button class="btn btn-gradient w-100"><i class="bi bi-stars"></i> Analyse resume</button>
+    </form>
+    <p class="small text-muted mt-3 mb-0"><i class="bi bi-shield-lock text-success"></i> Your resume is private. Skills you set by hand are never overwritten by the resume.</p>
+  </div></div></div>
+  <div class="col-xl-8">
+    {% if resume %}{% set d = resume.extracted_data %}
+    <div class="card reveal"><div class="card-body p-4">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <h2 class="h6 mb-0 me-auto">Extracted from <a href="{{ url_for('documind.detail', document_id=resume.document_id) }}">{{ resume.document.original_name }}</a></h2>
+        <span class="badge badge-method extractive">Rule-based NLP (no LLM)</span></div>
+      <div class="row small g-3">
+        <div class="col-md-6"><div class="text-muted">Name</div><div class="fw-semibold">{{ d.name or 'Not found' }}</div></div>
+        <div class="col-md-6"><div class="text-muted">Contact</div><div>{{ d.email or '—' }}{% if d.phone %} · {{ d.phone }}{% endif %}</div>
+          {% for l in d.links %}<div class="text-truncate">{{ l }}</div>{% endfor %}</div>
+        <div class="col-12"><div class="text-muted">Sections found</div>{% for s in d.sections_found %}<span class="chip">{{ s|title }}</span>{% else %}—{% endfor %}</div>
+      </div>
+    </div></div>
+    <div class="card mt-3 reveal"><div class="card-body">
+      <h3 class="h6"><i class="bi bi-tools text-primary"></i> Skills found ({{ d.skills|length }})</h3>
+      <div class="table-responsive"><table class="table table-sm small align-middle mb-0">
+        <thead><tr><th>Skill</th><th>Estimated level</th><th>Evidence</th></tr></thead>
+        <tbody>{% for name, s in d.skills|dictsort %}<tr><td class="fw-semibold">{{ name }}</td>
+          <td>{{ ['', 'Beginner', 'Intermediate', 'Advanced'][s.level] }}<div class="text-muted">found in {{ s.sections|join(', ') }}</div></td>
+          <td class="text-muted">“{{ s.evidence }}”</td></tr>
+        {% else %}<tr><td colspan="3" class="text-muted">No known skills found. You can add them by hand.</td></tr>{% endfor %}</tbody></table></div>
+      <div class="small text-muted mt-2">Level rule: listed only → Beginner; used in a project or job → Intermediate; used 3+ times or certified → Advanced. <a href="{{ url_for('careermap.skills') }}">Correct your skills</a></div>
+    </div></div>
+    <div class="row g-3 mt-0">
+      {% for key, icon, label in [('education','mortarboard','Education'), ('projects','kanban','Projects'), ('experience','briefcase','Experience'), ('certifications','patch-check','Certifications')] %}
+      <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-{{ icon }} text-primary"></i> {{ label }}</h3>
+        <ul class="small mb-0">{% for l in d[key] %}<li>{{ l }}</li>{% else %}<li class="text-muted">Not found</li>{% endfor %}</ul></div></div></div>
+      {% endfor %}
+    </div>
+    {% else %}<div class="card reveal"><div class="card-body empty-state text-center py-5 border-0"><i class="bi bi-file-earmark-person fs-1 text-primary"></i><p class="mt-2 mb-0">Upload your resume to extract your skills, projects and education.</p></div></div>{% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin: careers{% endblock %}
+{% block page_title %}Career profiles{% endblock %}
+{% block content %}
+{% include "admin/_tabs.html" %}
+<div class="row g-3">
+{% for c in careers %}
+  <div class="col-lg-6"><div class="card h-100 reveal {% if not c.is_active %}opacity-75{% endif %}"><div class="card-body">
+    <div class="d-flex align-items-center mb-2">
+      <h3 class="h6 mb-0 me-auto">{{ c.career_name }}</h3>
+      <form method="post">{{ action_form.hidden_tag() }}<input type="hidden" name="career_id" value="{{ c.id }}"><input type="hidden" name="action" value="toggle">
+        <button class="btn btn-sm {{ 'btn-outline-secondary' if c.is_active else 'btn-outline-success' }}">{{ 'Hide from students' if c.is_active else 'Show to students' }}</button></form>
+    </div>
+    <form method="post">{{ action_form.hidden_tag() }}<input type="hidden" name="career_id" value="{{ c.id }}">
+      <label class="form-label small" for="desc{{ c.id }}">Description</label>
+      <textarea class="form-control mb-2" id="desc{{ c.id }}" name="career_description" rows="3" minlength="20" maxlength="1000">{{ c.career_description }}</textarea>
+      <div class="small text-muted mb-2">{{ c.required_skills|length }} required skills in {{ c.stages|length }} stages. Skills are set in <code>careers.json</code>.</div>
+      <button class="btn btn-sm btn-primary">Save</button>
+    </form>
+  </div></div></div>
+{% endfor %}
+</div>
+{% endblock %}

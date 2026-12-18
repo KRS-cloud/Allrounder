@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Edit subject{% endblock %}
+{% block page_title %}Edit {{ subject.subject_name }}{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('edupredict.records') }}"><i class="bi bi-arrow-left"></i> Back</a>
+<div class="card mt-2 reveal" style="max-width:760px"><div class="card-body p-4">{% include "edupredict/_record_form.html" %}</div></div>
+{% endblock %}

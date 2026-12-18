@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Document Intelligence{% endblock %}
+{% block page_title %}Document Intelligence{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card reveal" style="--i:0"><div class="card-body p-4">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <span class="icon-bubble"><i class="bi bi-cloud-arrow-up"></i></span>
+        <div><h2 class="h6 mb-0">Upload a document</h2>
+          <div class="small text-muted">PDF, DOCX, PPTX or TXT · up to 10 MB</div></div>
+      </div>
+      <form id="uploadForm" method="post" action="{{ url_for('documind.upload') }}" enctype="multipart/form-data"
+            data-max-bytes="{{ config.MAX_CONTENT_LENGTH }}" data-allowed="pdf,docx,pptx,txt"
+            data-fallback="{{ url_for('documind.index') }}" novalidate>
+        {{ form.hidden_tag() }}
+        <label class="dropzone d-block mb-3" for="{{ form.file.id }}">
+          {{ form.file(accept=".pdf,.docx,.pptx,.txt", **{"aria-describedby": "dzHelp"}) }}
+          <span class="dz-icon"><i class="bi bi-file-earmark-arrow-up"></i></span>
+          <div class="fw-semibold mt-2">Drag &amp; drop your file here</div>
+          <div class="small text-muted" id="dzHelp">or click to choose</div>
+          <div class="file-chip"><i class="bi bi-file-earmark-text text-primary"></i>
+            <span data-name></span><span class="text-muted small" data-size></span></div>
+        </label>
+        <div class="alert alert-danger py-2 small d-none" data-upload-error role="alert"></div>
+        <div class="row g-2">
+          <div class="col-sm-7">{{ form.subject.label(class="form-label small") }}{{ form.subject(class="form-control") }}</div>
+          <div class="col-sm-5">{{ form.category.label(class="form-label small") }}{{ form.category(class="form-select") }}</div>
+        </div>
+        <div class="upload-progress mt-3">
+          <div class="d-flex justify-content-between small mb-1"><span data-label>Uploading…</span></div>
+          <div class="progress" style="height:8px"><div class="progress-bar" style="width:0%"></div></div>
+        </div>
+        <button type="submit" class="btn btn-gradient w-100 mt-3"><i class="bi bi-stars"></i> Upload &amp; analyse</button>
+      </form>
+      <p class="small text-muted mt-3 mb-0"><i class="bi bi-shield-check text-success"></i>
+        Files are checked for their real type, macros and scripts, stored privately and only visible to you.</p>
+    </div></div>
+
+    <a href="{{ url_for('documind.ask') }}" class="card card-hover text-decoration-none text-reset mt-3 reveal" style="--i:1">
+      <div class="card-body d-flex align-items-center gap-3">
+        <span class="icon-bubble"><i class="bi bi-chat-square-quote"></i></span>
+        <div><div class="fw-semibold">Ask your documents</div>
+          <div class="small text-muted">Answers with page references, or a clear “not found”.</div></div>
+        <i class="bi bi-arrow-right ms-auto"></i>
+      </div>
+    </a>
+    <div class="small text-muted mt-3 reveal" style="--i:2">
+      AI mode:
+      {% if llm_enabled %}<span class="badge badge-method llm">AI model connected</span>
+      {% else %}<span class="badge badge-method extractive">Extractive (no LLM key set)</span>{% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3 reveal" style="--i:1">
+      <h2 class="h6 mb-0 me-auto">My documents <span class="badge badge-soft">{{ documents|length }}</span></h2>
+      <form class="d-flex gap-2" method="get">
+        <select name="subject" class="form-select form-select-sm" aria-label="Filter by subject" data-autosubmit>
+          <option value="">All subjects</option>
+          {% for s in subjects %}<option value="{{ s }}" {% if s == subject %}selected{% endif %}>{{ s }}</option>{% endfor %}
+        </select>
+        <select name="category" class="form-select form-select-sm" aria-label="Filter by category" data-autosubmit>
+          <option value="">All categories</option>
+          {% for value, label in form.category.choices %}<option value="{{ value }}" {% if value == category %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <noscript><button class="btn btn-sm btn-outline-secondary">Filter</button></noscript>
+      </form>
+    </div>
+    {% if documents %}
+    <div class="row g-3">
+      {% for d in documents %}
+      <div class="col-md-6">
+        <a href="{{ url_for('documind.detail', document_id=d.id) }}" class="card card-hover h-100 text-decoration-none text-reset reveal">
+          <div class="card-body">
+            <div class="d-flex align-items-start gap-2">
+              <span class="icon-bubble"><i class="bi bi-filetype-{{ d.file_type }}"></i></span>
+              <div class="min-w-0 flex-grow-1">
+                <div class="fw-semibold text-truncate" title="{{ d.original_name }}">{{ d.original_name }}</div>
+                <div class="small text-muted">{{ d.subject or 'No subject' }} · {{ d.category|replace('_',' ')|title }}</div>
+              </div>
+            </div>
+            <div class="small mt-3 d-flex flex-wrap gap-3 text-muted">
+              <span><span class="status-dot status-{{ d.processing_status }}"></span>{{ d.processing_status|title }}</span>
+              <span>{{ d.size_label }}</span>
+              {% if d.page_count %}<span>{{ d.page_count }} {{ 'slides' if d.file_type == 'pptx' else 'pages' }}</span>{% endif %}
+              {% if d.detected_type %}<span class="badge badge-soft">{{ doc_type_labels.get(d.detected_type, d.detected_type) }}</span>{% endif %}
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card reveal"><div class="card-body text-center py-5 empty-state border-0">
+      <i class="bi bi-folder2-open fs-1 text-primary"></i>
+      <p class="mt-2 mb-0">{% if subject or category %}No documents match this filter.{% else %}No documents yet. Upload your first notes to get started.{% endif %}</p>
+    </div></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

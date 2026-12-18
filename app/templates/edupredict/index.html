@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Academic Analysis{% endblock %}
+{% block page_title %}Academic Analysis{% endblock %}
+{% block content %}
+{% if not data.results %}
+<div class="card hero-card reveal"><div class="card-body p-5 text-center">
+  <i class="bi bi-graph-up-arrow fs-1 text-primary"></i>
+  <h2 class="h5 mt-3">Add your marks to see your analysis</h2>
+  <p class="text-muted">Enter each subject with its internal and external marks. EduPredict then shows your SGPA, CGPA, strong and weak subjects, and study priorities.</p>
+  <a class="btn btn-gradient" href="{{ url_for('edupredict.records') }}">Add my marks</a>
+</div></div>
+{% else %}
+<div class="d-flex flex-wrap gap-2 mb-3 reveal">
+  <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edupredict.records') }}"><i class="bi bi-pencil-square"></i> Edit my marks</a>
+  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edupredict.model_card') }}"><i class="bi bi-cpu"></i> How the prediction model works</a>
+</div>
+<div class="row g-3">
+  {% for value, label, icon, dec in [(data.cgpa, 'CGPA', 'award', 2), (data.overall_pct, 'Average %', 'percent', 1), (data.credits_completed, 'Credits completed', 'check2-circle', 0), (data.results|length, 'Subjects', 'journal-bookmark', 0)] %}
+  <div class="col-6 col-xl-3"><div class="card card-hover h-100 reveal"><div class="card-body d-flex align-items-center gap-3">
+    <span class="icon-bubble"><i class="bi bi-{{ icon }}"></i></span>
+    <div><div class="stat-value">{{ ('%.' ~ dec ~ 'f')|format(value) if value is not none else '—' }}</div><div class="small text-muted">{{ label }}</div></div>
+  </div></div></div>
+  {% endfor %}
+
+  {% if data.trend %}
+  <div class="col-12 reveal"><div class="alert {{ 'alert-success' if data.trend.change >= 0 else 'alert-warning' }} mb-0 d-flex gap-2 align-items-center">
+    <i class="bi bi-{{ 'graph-up-arrow' if data.trend.change >= 0 else 'graph-down-arrow' }} fs-5"></i>
+    {% if data.trend.change == 0 %}SGPA stayed the same from semester {{ data.trend['from'] }} to semester {{ data.trend.to }}.
+    {% else %}SGPA {{ 'rose' if data.trend.change > 0 else 'fell' }} by {{ '%.2f'|format(data.trend.change|abs) }} from semester {{ data.trend['from'] }} to semester {{ data.trend.to }}.{% endif %}
+  </div></div>
+  {% endif %}
+
+  <div class="col-xl-7"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6">Subject-wise performance</h3>
+    <div style="height:{{ [220, 34 * charts.subjects|length]|max }}px"><canvas id="subjectChart" aria-label="Bar chart of subject percentages"></canvas></div>
+  </div></div></div>
+  <div class="col-xl-5"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6">Semester progress (SGPA)</h3>
+    <div style="height:260px"><canvas id="semesterChart" aria-label="Line chart of SGPA by semester"></canvas></div>
+    <div class="small text-muted mt-2">SGPA uses credits and a 10-point scale (O=10 … P=4, F=0). <a href="{{ url_for('edupredict.model_card') }}#scale">See the scale</a>.</div>
+  </div></div></div>
+
+  <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-trophy text-success"></i> Strong subjects <span class="small text-muted fw-normal">(≥ {{ strong_pct }}%)</span></h3>
+    {% for r in data.strong %}<div class="d-flex justify-content-between border-bottom py-2 small"><span>{{ r.subject.subject_name }}</span><span class="fw-semibold text-success">{{ r.pct }}%</span></div>
+    {% else %}<div class="empty-state">No subject at {{ strong_pct }}% or above yet.</div>{% endfor %}
+  </div></div></div>
+  <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-exclamation-triangle text-danger"></i> Needs attention <span class="small text-muted fw-normal">(&lt; {{ weak_pct }}% or predicted at risk)</span></h3>
+    {% for r in data.weak %}<div class="d-flex justify-content-between border-bottom py-2 small"><span>{{ r.subject.subject_name }}</span><span class="fw-semibold text-danger">{{ r.pct }}%</span></div>
+    {% else %}<div class="empty-state">Nothing below {{ weak_pct }}%. Well done!</div>{% endfor %}
+  </div></div></div>
+
+  <div class="col-12"><div class="card reveal"><div class="card-body">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <h3 class="h6 mb-0 me-auto"><i class="bi bi-cpu text-primary"></i> Predictions for subjects without final marks</h3>
+      <span class="badge text-bg-warning">Experimental</span>
+    </div>
+    {% set pending = data.results|selectattr('prediction')|list %}
+    {% if not model_ready %}<div class="alert alert-secondary small mb-0">The prediction model files are missing. Run <code>python -m ml.edupredict.train</code>.</div>
+    {% elif pending %}
+    <p class="small text-muted">Estimated by a {{ metrics.classification.selected }} (risk) and {{ metrics.regression.selected }} (final %) trained on a public dataset of {{ metrics.rows_used }} school students.
+      Typical error on unseen students: ±{{ '%.1f'|format(metrics.regression.test.mae) }} percentage points. This is a rough estimate, not a forecast of your result.</p>
+    <div class="table-responsive"><table class="table small align-middle mb-0">
+      <thead><tr><th>Subject</th><th>Internal %</th><th>Expected final %</th><th>Risk of &lt; 50%</th><th>Why</th></tr></thead>
+      <tbody>{% for r in pending %}{% set p = r.prediction %}
+        <tr><td class="fw-semibold">{{ r.subject.subject_name }}</td><td>{{ r.internal_pct }}%</td>
+          <td>{{ p.expected_pct }}% <span class="text-muted">± {{ p.error_margin }}</span></td>
+          <td style="min-width:140px"><div class="progress" style="height:8px"><div class="progress-bar {{ 'bg-danger' if p.at_risk else '' }}" data-width="{{ (p.risk_probability*100)|round }}" style="width:{{ (p.risk_probability*100)|round }}%"></div></div>
+            <span class="{{ 'text-danger fw-semibold' if p.at_risk else 'text-muted' }}">{{ (p.risk_probability*100)|round|int }}%{{ ' · at risk' if p.at_risk }}</span></td>
+          <td class="text-muted">Internal marks {{ p.inputs.internal_pct }}%, past failed subjects: {{ p.inputs.past_failures }}</td></tr>
+      {% endfor %}</tbody></table></div>
+    {% else %}<div class="empty-state">All subjects have final marks. Add a current subject with only internal marks to see a prediction.</div>{% endif %}
+  </div></div></div>
+
+  <div class="col-xl-7"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-lightbulb text-warning"></i> Recommendations</h3>
+    {% for rec in data.recommendations['items'] %}
+    <div class="border-start border-3 border-primary ps-3 mb-3">
+      <div class="fw-semibold">{{ rec.title }}</div>
+      <div class="small text-muted">Why: {{ rec.why }}</div>
+      <div class="small">{{ rec.action }}</div>
+      {% for d in rec.documents %}<a class="chip mt-1" href="{{ url_for('documind.detail', document_id=d.id) }}"><i class="bi bi-file-earmark-text"></i> {{ d.name }}</a>{% endfor %}
+    </div>
+    {% else %}<div class="empty-state">No urgent recommendations. Keep it up!</div>{% endfor %}
+  </div></div></div>
+  <div class="col-xl-5"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-calendar-week text-primary"></i> Suggested weekly study priorities</h3>
+    <div class="small text-muted mb-2">About {{ data.recommendations.weekly_hours }} extra hours a week, shared by need (how far below 100%, credits, risk and attendance).</div>
+    {% for p in data.recommendations.weekly_plan %}
+    <div class="mb-2"><div class="d-flex justify-content-between small"><span class="fw-semibold">{{ p.subject }}</span><span>{{ p.hours }} h</span></div>
+      <div class="progress" style="height:6px"><div class="progress-bar" data-width="{{ (p.hours / data.recommendations.weekly_hours * 100)|round }}" style="width:{{ (p.hours / data.recommendations.weekly_hours * 100)|round }}%"></div></div>
+      <div class="small text-muted">{{ p.why }}</div></div>
+    {% else %}<div class="empty-state">Add current-semester subjects (without final marks) to get a weekly plan.</div>{% endfor %}
+  </div></div></div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if data.results %}
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}"></script>
+<script id="chartData" type="application/json">{{ charts|tojson }}</script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endif %}
+{% endblock %}

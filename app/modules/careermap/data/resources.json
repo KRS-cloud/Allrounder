@@ -1,0 +1,138 @@
+{
+ "Python": [
+  "Official Python Tutorial",
+  "https://docs.python.org/3/tutorial/"
+ ],
+ "Java": [
+  "Oracle Java Tutorials",
+  "https://docs.oracle.com/javase/tutorial/"
+ ],
+ "C++": [
+  "LearnCpp.com",
+  "https://www.learncpp.com/"
+ ],
+ "JavaScript": [
+  "MDN JavaScript Guide",
+  "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+ ],
+ "TypeScript": [
+  "TypeScript Handbook",
+  "https://www.typescriptlang.org/docs/handbook/intro.html"
+ ],
+ "HTML": [
+  "MDN: Learn HTML",
+  "https://developer.mozilla.org/en-US/docs/Learn/HTML"
+ ],
+ "CSS": [
+  "MDN: Learn CSS",
+  "https://developer.mozilla.org/en-US/docs/Learn/CSS"
+ ],
+ "React": [
+  "React: Learn",
+  "https://react.dev/learn"
+ ],
+ "Node.js": [
+  "Node.js Learn",
+  "https://nodejs.org/en/learn"
+ ],
+ "Flask": [
+  "Flask Tutorial",
+  "https://flask.palletsprojects.com/en/stable/tutorial/"
+ ],
+ "Django": [
+  "Django Tutorial",
+  "https://docs.djangoproject.com/en/stable/intro/tutorial01/"
+ ],
+ "SQL": [
+  "PostgreSQL Tutorial (official)",
+  "https://www.postgresql.org/docs/current/tutorial.html"
+ ],
+ "Git": [
+  "Pro Git book",
+  "https://git-scm.com/book/en/v2"
+ ],
+ "NumPy": [
+  "NumPy: absolute beginners",
+  "https://numpy.org/doc/stable/user/absolute_beginners.html"
+ ],
+ "Pandas": [
+  "Pandas Getting Started",
+  "https://pandas.pydata.org/docs/getting_started/index.html"
+ ],
+ "Scikit-learn": [
+  "scikit-learn User Guide",
+  "https://scikit-learn.org/stable/user_guide.html"
+ ],
+ "Model Evaluation": [
+  "scikit-learn: Model evaluation",
+  "https://scikit-learn.org/stable/modules/model_evaluation.html"
+ ],
+ "Machine Learning": [
+  "Google Machine Learning Crash Course",
+  "https://developers.google.com/machine-learning/crash-course"
+ ],
+ "Deep Learning": [
+  "Dive into Deep Learning (free book)",
+  "https://d2l.ai/"
+ ],
+ "PyTorch": [
+  "PyTorch Tutorials",
+  "https://pytorch.org/tutorials/"
+ ],
+ "TensorFlow": [
+  "TensorFlow Tutorials",
+  "https://www.tensorflow.org/tutorials"
+ ],
+ "Transformers / LLMs": [
+  "Hugging Face LLM Course",
+  "https://huggingface.co/learn/llm-course"
+ ],
+ "Natural Language Processing": [
+  "Hugging Face LLM Course",
+  "https://huggingface.co/learn/llm-course"
+ ],
+ "Docker": [
+  "Docker Get Started",
+  "https://docs.docker.com/get-started/"
+ ],
+ "Kubernetes": [
+  "Kubernetes Tutorials",
+  "https://kubernetes.io/docs/tutorials/"
+ ],
+ "AWS": [
+  "AWS Skill Builder",
+  "https://skillbuilder.aws/"
+ ],
+ "Azure": [
+  "Microsoft Learn: Azure",
+  "https://learn.microsoft.com/en-us/training/azure/"
+ ],
+ "Linux": [
+  "Linux Journey",
+  "https://linuxjourney.com/"
+ ],
+ "Web Security": [
+  "OWASP Top 10",
+  "https://owasp.org/www-project-top-ten/"
+ ],
+ "Statistics": [
+  "Khan Academy: Statistics and probability",
+  "https://www.khanacademy.org/math/statistics-probability"
+ ],
+ "Linear Algebra": [
+  "Khan Academy: Linear algebra",
+  "https://www.khanacademy.org/math/linear-algebra"
+ ],
+ "Data Structures and Algorithms": [
+  "NPTEL courses (search: Data Structures)",
+  "https://nptel.ac.in/"
+ ],
+ "Terraform": [
+  "Terraform Tutorials",
+  "https://developer.hashicorp.com/terraform/tutorials"
+ ],
+ "MLOps": [
+  "MLflow Documentation",
+  "https://mlflow.org/docs/latest/index.html"
+ ]
+}

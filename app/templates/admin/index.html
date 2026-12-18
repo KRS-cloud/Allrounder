@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block page_title %}Admin overview{% endblock %}
+{% block content %}
+{% include "admin/_tabs.html" %}
+<div class="alert alert-info small reveal"><i class="bi bi-shield-lock"></i> Admins see totals only. Student documents, marks, answers and reports are private and are not shown here.</div>
+<div class="row g-3">
+  {% for value, label, icon in [(stats.students, 'Students', 'people'), (stats.new_students, 'New in 30 days', 'person-plus'),
+       (stats.documents, 'Documents', 'file-earmark-text'), (stats.analyses, 'AI analyses', 'stars'),
+       (stats.subjects, 'Subjects tracked', 'graph-up'), (stats.skills, 'Student skills', 'tools'),
+       (stats.roadmaps, 'Active roadmaps', 'signpost-split'), (stats.storage_mb, 'Storage used (MB)', 'hdd')] %}
+  <div class="col-6 col-xl-3"><div class="card h-100 reveal"><div class="card-body d-flex align-items-center gap-3">
+    <span class="icon-bubble"><i class="bi bi-{{ icon }}"></i></span>
+    <div><div class="stat-value">{{ value }}</div><div class="small text-muted">{{ label }}</div></div></div></div></div>
+  {% endfor %}
+
+  {% macro table(title, data, icon) %}
+  <div class="col-md-6 col-xl-3"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-{{ icon }} text-primary"></i> {{ title }}</h3>
+    <table class="table table-sm mb-0">{% for k, v in data %}<tr><td>{{ k }}</td><td class="text-end">{{ v }}</td></tr>{% else %}<tr><td class="text-muted">No data yet</td></tr>{% endfor %}</table>
+  </div></div></div>
+  {% endmacro %}
+  {{ table('Document types', doc_types.items(), 'filetype-pdf') }}
+  {{ table('Processing status', doc_status.items(), 'activity') }}
+  {{ table('AI use by module', by_module.items(), 'stars') }}
+  {{ table('Method (LLM or not)', by_method.items(), 'cpu') }}
+
+  <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-compass text-primary"></i> Most common best career match</h3>
+    {% set total = top_careers|sum(attribute=1) %}
+    {% for name, n in top_careers %}
+      <div class="d-flex small"><span class="me-auto">{{ name }}</span><span>{{ n }} student{{ 's' if n != 1 }}</span></div>
+      <div class="progress mb-2" style="height:6px"><div class="progress-bar" data-width="{{ (n * 100 / total)|round }}" style="width:{{ (n * 100 / total)|round }}%"></div></div>
+    {% else %}<p class="text-muted small mb-0">No career matches yet.</p>{% endfor %}
+    {% if stats.task_completion is not none %}<p class="small mt-2 mb-0">Roadmap tasks completed overall: {{ stats.task_completion }}%</p>{% endif %}
+  </div></div></div>
+
+  <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body">
+    <h3 class="h6"><i class="bi bi-cpu text-primary"></i> EduPredict model (measured on the test set)</h3>
+    {% if metrics %}
+      <table class="table table-sm mb-1">
+        <tr><td>Risk classifier</td><td>{{ metrics.classification.selected }}</td></tr>
+        <tr><td>Accuracy / F1 / ROC-AUC</td><td>{{ metrics.classification.test.accuracy }} / {{ metrics.classification.test.f1 }} / {{ metrics.classification.test.roc_auc }}</td></tr>
+        <tr><td>Score regressor</td><td>{{ metrics.regression.selected }}</td></tr>
+        <tr><td>MAE / R²</td><td>{{ metrics.regression.test.mae }} / {{ metrics.regression.test.r2 }}</td></tr>
+        <tr><td>Trained on</td><td>{{ metrics.trained_on }}, {{ metrics.rows_used }} rows</td></tr>
+      </table>
+      <a class="small" href="{{ url_for('edupredict.model_card') }}">Full model card</a>
+    {% else %}<p class="text-muted small mb-0">Model files not found. Run <code>python -m ml.edupredict.train</code>.</p>{% endif %}
+  </div></div></div>
+</div>
+{% endblock %}

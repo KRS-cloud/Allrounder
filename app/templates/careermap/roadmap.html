@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Roadmap{% endblock %}
+{% block page_title %}{{ roadmap.career.career_name }} roadmap{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('careermap.roadmaps') }}"><i class="bi bi-arrow-left"></i> All roadmaps</a>
+<div class="card hero-card mt-2 reveal"><div class="card-body p-4">
+  <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">Progress</span><span id="progressLabel">{{ roadmap.progress_pct }}%</span></div>
+  <div class="progress" style="height:12px"><div class="progress-bar progress-bar-striped" id="progressBar" data-width="{{ roadmap.progress_pct }}" style="width:{{ roadmap.progress_pct }}%"></div></div>
+  <div class="small text-muted mt-2">Built from your skills on {{ roadmap.created_at.strftime('%d %b %Y') }} (you had {{ roadmap.roadmap_data.coverage_at_start }}% of the required skills). Skills you already know are pre-ticked.</div>
+</div></div>
+{% if roadmap.roadmap_data.llm_tips %}<div class="card mt-3 reveal"><div class="card-body"><h3 class="h6"><i class="bi bi-chat-heart text-primary"></i> Mentor tips <span class="badge badge-method llm">AI model (LLM)</span></h3>
+  <ul class="small mb-0">{% for t in roadmap.roadmap_data.llm_tips %}<li>{{ t }}</li>{% endfor %}</ul></div></div>{% endif %}
+<div class="timeline mt-3">
+{% for stage in roadmap.roadmap_data.stages %}{% set tasks = stages.get(loop.index, []) %}
+  <div class="timeline-item reveal">
+    <div class="timeline-dot">{{ loop.index }}</div>
+    <div class="card"><div class="card-body">
+      <h3 class="h6">Stage {{ loop.index }}: {{ stage.name }}</h3>
+      {% for t in tasks %}
+      <form method="post" action="{{ url_for('careermap.toggle_task', task_id=t.id) }}" class="task-row d-flex align-items-center gap-2 py-1" data-toggle-task>
+        {{ action_form.hidden_tag() }}
+        <button class="task-check {{ 'done' if t.completion_status }}" type="submit" aria-pressed="{{ 'true' if t.completion_status else 'false' }}" aria-label="Mark “{{ t.task_name }}” as {{ 'not done' if t.completion_status else 'done' }}"><i class="bi bi-check-lg"></i></button>
+        <span class="small task-name {{ 'text-decoration-line-through text-muted' if t.completion_status }}">{{ t.task_name }}</span>
+        {% set res = resources.get(t.task_name) %}{% if res %}<a class="small ms-auto text-nowrap" href="{{ res.url }}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right"></i> {{ res.title }}</a>{% endif %}
+      </form>
+      {% endfor %}
+    </div></div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{
+  "trained_on": "2026-12-16",
+  "sklearn_version": "1.10.0",
+  "dataset": "UCI Student Performance (Portuguese course), student-por.csv",
+  "rows_used": 649,
+  "rows_dropped": 0,
+  "features": [
+    "internal_pct",
+    "past_failures"
+  ],
+  "risk_definition": "final grade below 50%",
+  "split": {
+    "train": 389,
+    "validation": 130,
+    "test": 130,
+    "seed": 42
+  },
+  "eda": {
+    "rows": 649,
+    "at_risk_count": 100,
+    "at_risk_share": 0.1541,
+    "final_pct_mean": 59.53,
+    "final_pct_std": 16.15,
+    "zero_final_grade_rows": 15,
+    "missing_values_total": 0,
+    "correlation_with_final_pct": {
+      "internal_pct": 0.905,
+      "past_failures": -0.393,
+      "absences": -0.091,
+      "studytime": 0.25
+    }
+  },
+  "classification": {
+    "validation": {
+      "Baseline (always 'not at risk')": {
+        "accuracy": 0.8462,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5
+      },
+      "Logistic Regression": {
+        "accuracy": 0.9231,
+        "precision": 0.6786,
+        "recall": 0.95,
+        "f1": 0.7917,
+        "roc_auc": 0.9768
+      },
+      "Decision Tree": {
+        "accuracy": 0.9308,
+        "precision": 0.72,
+        "recall": 0.9,
+        "f1": 0.8,
+        "roc_auc": 0.97
+      },
+      "Random Forest": {
+        "accuracy": 0.9308,
+        "precision": 0.72,
+        "recall": 0.9,
+        "f1": 0.8,
+        "roc_auc": 0.9682
+      },
+      "Gradient Boosting": {
+        "accuracy": 0.9308,
+        "precision": 0.72,
+        "recall": 0.9,
+        "f1": 0.8,
+        "roc_auc": 0.9745
+      }
+    },
+    "selected": "Decision Tree",
+    "cv_f1_mean": 0.7577,
+    "cv_f1_std": 0.0614,
+    "test": {
+      "accuracy": 0.8769,
+      "precision": 0.5625,
+      "recall": 0.9,
+      "f1": 0.6923,
+      "roc_auc": 0.933
+    },
+    "test_baseline": {
+      "accuracy": 0.8462,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5
+    },
+    "test_confusion": {
+      "tn": 96,
+      "fp": 14,
+      "fn": 2,
+      "tp": 18
+    }
+  },
+  "regression": {
+    "validation": {
+      "Baseline (predict the average)": {
+        "mae": 12.781,
+        "rmse": 16.633,
+        "r2": -0.0026
+      },
+      "Linear Regression": {
+        "mae": 4.307,
+        "rmse": 6.548,
+        "r2": 0.8446
+      },
+      "Decision Tree": {
+        "mae": 4.394,
+        "rmse": 6.582,
+        "r2": 0.843
+      },
+      "Random Forest": {
+        "mae": 4.339,
+        "rmse": 6.43,
+        "r2": 0.8501
+      },
+      "Gradient Boosting": {
+        "mae": 4.296,
+        "rmse": 6.374,
+        "r2": 0.8528
+      }
+    },
+    "selected": "Gradient Boosting",
+    "test": {
+      "mae": 5.074,
+      "rmse": 8.466,
+      "r2": 0.774
+    },
+    "test_baseline": {
+      "mae": 13.002,
+      "rmse": 17.81,
+      "r2": -0.0001
+    }
+  }
+}

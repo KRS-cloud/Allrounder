@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Account & privacy{% endblock %}
+{% block page_title %}Account & privacy{% endblock %}
+{% block content %}
+<div class="row g-3" style="max-width:1000px">
+  <div class="col-md-6"><div class="card h-100 reveal"><div class="card-body p-4">
+    <h2 class="h6"><i class="bi bi-key text-primary"></i> Change password</h2>
+    <form method="post" action="{{ url_for('profile.change_password') }}" novalidate>
+      {{ pw_form.hidden_tag() }}
+      {% for f in [pw_form.current, pw_form.password, pw_form.confirm] %}{% with field=f %}{% include "_form_field.html" %}{% endwith %}{% endfor %}
+      {{ pw_form.submit(class="btn btn-primary") }}
+    </form>
+  </div></div></div>
+
+  <div class="col-md-6">
+    <div class="card mb-3 reveal"><div class="card-body p-4">
+      <h2 class="h6"><i class="bi bi-download text-primary"></i> Download my data</h2>
+      <p class="small text-muted">A JSON file with your profile, marks, document list, skills, roadmaps and AI history.
+        Your uploaded files can be downloaded one by one from Document Intelligence.</p>
+      <a class="btn btn-outline-primary" href="{{ url_for('profile.export') }}"><i class="bi bi-filetype-json"></i> Download JSON</a>
+    </div></div>
+    <div class="card border-danger reveal"><div class="card-body p-4">
+      <h2 class="h6 text-danger"><i class="bi bi-trash"></i> Delete my account</h2>
+      <p class="small text-muted">This removes your account, all uploaded files, marks, skills, roadmaps and AI history. It cannot be undone.</p>
+      <form method="post" action="{{ url_for('profile.delete') }}" novalidate>
+        {{ del_form.hidden_tag() }}
+        {% for f in [del_form.password, del_form.confirm_text] %}{% with field=f %}{% include "_form_field.html" %}{% endwith %}{% endfor %}
+        {{ del_form.submit(class="btn btn-danger") }}
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

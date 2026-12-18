@@ -1,0 +1,20 @@
+{% set ep = request.endpoint or '' %}
+{% set bp_name = ep.split('.')[0] %}
+{% set sub_items = ['dashboard.report', 'documind.ask', 'edupredict.records', 'careermap.resume', 'careermap.roadmaps'] %}
+<a class="brand" href="{{ url_for('dashboard.index') }}"><i class="bi bi-mortarboard-fill"></i> EduPath AI</a>
+<nav class="nav flex-column gap-1 mt-4" aria-label="Main">
+  {% for endpoint, icon, label in nav_items %}
+    {% if endpoint %}
+    {% set is_sub = endpoint in sub_items %}
+    {% set active = (ep == endpoint) or (not is_sub and bp_name == endpoint.split('.')[0] and ep not in sub_items) %}
+    <a class="nav-link {% if active %}active{% endif %} {% if is_sub %}nav-sub{% endif %}" {% if active %}aria-current="page"{% endif %}
+       href="{{ url_for(endpoint) }}"><i class="bi bi-{{ icon }}"></i> {{ label }}</a>
+    {% else %}
+    <span class="nav-link disabled"><i class="bi bi-{{ icon }}"></i> {{ label }}</span>
+    {% endif %}
+  {% endfor %}
+  {% if current_user.is_authenticated and current_user.is_admin %}
+    <a class="nav-link mt-2 {% if bp_name == 'admin' %}active{% endif %}" href="{{ url_for('admin.index') }}"><i class="bi bi-shield-lock"></i> Admin</a>
+  {% endif %}
+</nav>
+<div class="mt-auto small sidebar-foot">Learn Smarter. Understand Better.<br>Build Your Future.</div>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script nonce="{{ csp_nonce }}">document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EduPath AI{% endblock %} · EduPath AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar d-none d-lg-flex flex-column" id="sidebar">
+    {% include "_nav.html" %}
+  </aside>
+  <div class="offcanvas offcanvas-start sidebar-offcanvas" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header"><h5 class="offcanvas-title" id="mobileNavLabel">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+    <div class="offcanvas-body sidebar d-flex flex-column">{% include "_nav.html" %}</div>
+  </div>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-light d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Open menu">
+        <i class="bi bi-list"></i></button>
+      <h1 class="h5 mb-0">{% block page_title %}{% endblock %}</h1>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="text-muted small d-none d-sm-inline">{{ current_user.name }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="m-0">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-outline-secondary btn-sm" type="submit"><i class="bi bi-box-arrow-right"></i> Log out</button>
+        </form>
+      </div>
+    </header>
+    <main class="content page-enter">
+      {% include "_flash.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% else %}
+<main class="auth-wrap">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  {% include "_flash.html" %}
+  {% block public_content %}{% endblock %}
+</main>
+{% endif %}
+<div class="loading-overlay" id="loadingOverlay" role="status" aria-live="polite">
+  <div class="loading-card"><div class="orbit"></div><div class="fw-semibold" data-msg>Working…</div>
+    <div class="small text-muted mt-1">This can take a few seconds.</div></div>
+</div>
+<script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+{% block page_title %}Edit Profile{% endblock %}
+{% block content %}
+<div class="card reveal" style="max-width:760px"><div class="card-body p-4">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row">
+      <div class="col-12">{% with field=form.name %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-12">{% with field=form.college %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-md-6">{% with field=form.degree %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-md-6">{% with field=form.branch %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-md-6">{% with field=form.current_semester %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-md-6">{% with field=form.graduation_year %}{% include "_form_field.html" %}{% endwith %}</div>
+      <div class="col-12">{% with field=form.interests %}{% include "_form_field.html" %}{% endwith %}</div>
+    </div>
+    <div class="d-flex gap-2">{{ form.submit(class="btn btn-primary") }}
+      <a class="btn btn-outline-secondary" href="{{ url_for('profile.view') }}">Cancel</a></div>
+  </form>
+</div></div>
+{% endblock %}

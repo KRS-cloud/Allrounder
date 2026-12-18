@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ document.original_name }}{% endblock %}
+{% block page_title %}Document{% endblock %}
+{% block content %}
+<a href="{{ url_for('documind.index') }}" class="small"><i class="bi bi-arrow-left"></i> All documents</a>
+<div class="card hero-card mt-2 reveal"><div class="card-body p-4 d-flex flex-wrap gap-3 align-items-center">
+  <span class="icon-bubble" style="width:52px;height:52px;font-size:1.5rem"><i class="bi bi-filetype-{{ document.file_type }}"></i></span>
+  <div class="flex-grow-1 min-w-0">
+    <h2 class="h5 mb-1 text-break">{{ document.original_name }}</h2>
+    <div class="small text-muted d-flex flex-wrap gap-3">
+      <span><span class="status-dot status-{{ document.processing_status }}"></span>{{ document.processing_status|title }}</span>
+      <span>{{ document.subject or 'No subject' }}</span><span>{{ document.category|replace('_',' ')|title }}</span>
+      <span>{{ document.size_label }}</span>
+      {% if document.page_count %}<span>{{ document.page_count }} {{ 'slides' if document.file_type == 'pptx' else 'pages' }}</span>{% endif %}
+      {% if document.word_count %}<span>{{ '{:,}'.format(document.word_count) }} words</span>{% endif %}
+      <span>Uploaded {{ document.upload_date.strftime('%d %b %Y') }}</span>
+    </div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('documind.download', document_id=document.id) }}"><i class="bi bi-download"></i> Download</a>
+    <button class="btn btn-outline-danger btn-sm" data-bs-toggle="collapse" data-bs-target="#confirmDelete" aria-expanded="false"><i class="bi bi-trash"></i> Delete</button>
+  </div>
+  <div class="collapse w-100" id="confirmDelete">
+    <div class="alert alert-danger d-flex flex-wrap align-items-center gap-2 mb-0 mt-2">
+      <span>Delete this file, its extracted text, summaries, quizzes and saved answers? This cannot be undone.</span>
+      <form method="post" action="{{ url_for('documind.delete', document_id=document.id) }}" class="ms-auto">
+        {{ action_form.hidden_tag() }}<button class="btn btn-danger btn-sm">Yes, delete</button></form>
+    </div>
+  </div>
+</div></div>
+
+{% if not document.is_ready %}
+<div class="alert alert-warning mt-3"><strong>The text of this file could not be read.</strong> {{ document.error_message }}</div>
+{% else %}
+{% if document.text_truncated %}<div class="alert alert-info mt-3 small">This document is very long. Only the first {{ '{:,}'.format(config.MAX_EXTRACTED_CHARS) }} characters were processed.</div>{% endif %}
+
+<ul class="nav nav-pills mt-3 gap-2" role="tablist">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-overview" type="button" role="tab">Overview</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-summary" type="button" role="tab" id="summary">Summary</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-practice" type="button" role="tab">Practice</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ask" type="button" role="tab">Ask</button></li>
+</ul>
+<div class="tab-content mt-3">
+  <div class="tab-pane fade show active" id="tab-overview" role="tabpanel">
+    <div class="row g-3">
+      <div class="col-lg-4"><div class="card h-100 reveal"><div class="card-body">
+        <h3 class="h6"><i class="bi bi-tag text-primary"></i> Detected type</h3>
+        <div class="fs-5 fw-semibold">{{ doc_type_labels.get(document.detected_type, document.detected_type) }}</div>
+        <div class="small text-muted mt-1">Why: {{ document.detected_type_reason }}</div>
+      </div></div></div>
+      <div class="col-lg-8"><div class="card h-100 reveal" style="--i:1"><div class="card-body">
+        <h3 class="h6"><i class="bi bi-key text-primary"></i> Key concepts</h3>
+        {% for k in document.keywords or [] %}<span class="chip" title="importance {{ k.score }}">{{ k.term }}</span>{% else %}<div class="empty-state">No keywords found.</div>{% endfor %}
+      </div></div></div>
+      <div class="col-lg-6"><div class="card h-100 reveal" style="--i:2"><div class="card-body">
+        <h3 class="h6"><i class="bi bi-list-nested text-primary"></i> Topics and headings</h3>
+        <ol class="small mb-0 ps-3" style="max-height:320px;overflow:auto">
+          {% for h in document.headings or [] %}<li>{{ h.text }}{% if h.page %} <span class="text-muted">({{ 'slide' if document.file_type == 'pptx' else 'p.' }} {{ h.page }})</span>{% endif %}</li>
+          {% else %}<div class="empty-state">No headings detected.</div>{% endfor %}
+        </ol>
+      </div></div></div>
+      <div class="col-lg-6"><div class="card h-100 reveal" style="--i:3"><div class="card-body">
+        <h3 class="h6"><i class="bi bi-text-paragraph text-primary"></i> Extracted text (preview)</h3>
+        <div class="small text-muted" style="max-height:320px;overflow:auto;white-space:pre-wrap">{{ (document.extracted_text or '')[:4000] }}{% if (document.extracted_text or '')|length > 4000 %}…{% endif %}</div>
+        <div class="small text-muted mt-2">{{ document.chunks|length }} searchable passages</div>
+      </div></div></div>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-summary" role="tabpanel">
+    <form method="post" action="{{ url_for('documind.summary', document_id=document.id) }}" data-loading="Summarising your document…" class="mb-3">
+      {{ action_form.hidden_tag() }}
+      <button class="btn btn-gradient"><i class="bi bi-magic"></i> {{ 'Regenerate summary' if summary else 'Generate summary' }}</button>
+      <span class="small text-muted ms-2">{{ 'Uses the AI model' if llm_enabled else 'Extractive method: picks the most important sentences from the document' }}</span>
+    </form>
+    {% if summary %}{% set r = summary.result %}
+    <div class="d-flex gap-2 align-items-center mb-2"><span class="badge badge-method {{ summary.method }}">{{ summary.method_label }}</span>
+      <span class="small text-muted">{{ summary.created_at.strftime('%d %b %Y, %H:%M') }}</span></div>
+    {% if r.note %}<div class="alert alert-info small">{{ r.note }}</div>{% endif %}
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card reveal"><div class="card-body">
+        <h3 class="h6">Overview</h3>
+        {% if r.overview_text %}<p>{{ r.overview_text }}</p>{% else %}
+        <p>{% for s in r.overview %}{{ s.text }} {% endfor %}</p>{% endif %}
+        {% if r.sections %}<h3 class="h6 mt-3">Chapter / section summaries</h3>
+        <div class="accordion" id="secAcc">{% for s in r.sections %}
+          <div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed py-2 small fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#sec{{ loop.index }}">{{ s.title }}{% if s.page %}<span class="text-muted ms-2 fw-normal">p. {{ s.page }}</span>{% endif %}</button></h4>
+          <div id="sec{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#secAcc"><div class="accordion-body small">{% for p in s.points %}<p class="mb-2">{{ p }}</p>{% endfor %}</div></div></div>
+        {% endfor %}</div>{% endif %}
+      </div></div></div>
+      <div class="col-lg-5">
+        <div class="card reveal" style="--i:1"><div class="card-body">
+          <h3 class="h6"><i class="bi bi-lightbulb text-warning"></i> Important points</h3>
+          <ul class="small mb-0">{% for p in r.key_points %}<li class="mb-1">{{ p.text }}{% if p.page %} <span class="text-muted">(p. {{ p.page }})</span>{% endif %}</li>{% endfor %}</ul>
+        </div></div>
+        {% if r.concepts %}<div class="card mt-3 reveal" style="--i:2"><div class="card-body">
+          <h3 class="h6"><i class="bi bi-emoji-smile text-primary"></i> Difficult concepts, simply explained</h3>
+          {% for c in r.concepts %}<div class="small mb-2"><strong>{{ c.concept }}:</strong> {{ c.explanation }}</div>{% endfor %}
+        </div></div>{% endif %}
+        <div class="card mt-3 reveal" style="--i:3"><div class="card-body">
+          <h3 class="h6"><i class="bi bi-bullseye text-danger"></i> Likely important exam topics</h3>
+          <div class="small text-muted mb-2">Sections with the most content and the top key terms. This is an estimate, not a prediction of the exam.</div>
+          {% for t in r.exam_topics.sections %}<span class="chip">{{ t }}</span>{% endfor %}
+          {% for t in r.exam_topics.keywords %}<span class="chip" style="background:#ecfeff;color:#155e75">{{ t }}</span>{% endfor %}
+        </div></div>
+      </div>
+    </div>
+    {% else %}<div class="empty-state">No summary yet. Click “Generate summary”.</div>{% endif %}
+  </div>
+
+  <div class="tab-pane fade" id="tab-practice" role="tabpanel">
+    <div class="card reveal"><div class="card-body p-4 d-flex flex-wrap gap-3 align-items-center">
+      <span class="icon-bubble"><i class="bi bi-ui-checks"></i></span>
+      <div class="flex-grow-1"><div class="fw-semibold">MCQs, flashcards and exam questions</div>
+        <div class="small text-muted">{{ 'Written by the AI model from this document' if llm_enabled else 'Built from this document’s own sentences and key terms (no LLM)' }}</div></div>
+      {% if quiz %}<a class="btn btn-outline-primary" href="{{ url_for('documind.practice', analysis_id=quiz.id) }}">Open last quiz</a>{% endif %}
+      <form method="post" action="{{ url_for('documind.quiz', document_id=document.id) }}" data-loading="Creating your quiz…">
+        {{ action_form.hidden_tag() }}<button class="btn btn-gradient"><i class="bi bi-lightning-charge"></i> New quiz</button></form>
+    </div></div>
+  </div>
+
+  <div class="tab-pane fade" id="tab-ask" role="tabpanel">
+    <div class="card reveal"><div class="card-body p-4">
+      <form method="post" action="{{ url_for('documind.ask') }}" data-loading="Searching this document…" data-overlay="no">
+        {{ question_form.hidden_tag() }}
+        <input type="hidden" name="document_id" value="{{ document.id }}">
+        <label class="form-label fw-semibold" for="q">Ask a question about this document</label>
+        <textarea class="form-control" id="q" name="question" rows="2" maxlength="500" required placeholder="e.g. What are the main types of machine learning?"></textarea>
+        <button class="btn btn-gradient mt-3"><i class="bi bi-send"></i> Ask</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script nonce="{{ csp_nonce }}">
+  if (location.hash === "#summary") { const t = document.getElementById("summary"); if (t && window.bootstrap) bootstrap.Tab.getOrCreateInstance(t).show(); }
+</script>
+{% endblock %}

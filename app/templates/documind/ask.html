@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Ask my documents{% endblock %}
+{% block page_title %}Ask my documents{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="card hero-card reveal"><div class="card-body p-4">
+      {% if not has_documents %}
+        <p class="mb-2">Upload a document first, then ask questions about it.</p>
+        <a class="btn btn-primary" href="{{ url_for('documind.index') }}">Upload a document</a>
+      {% else %}
+      <form method="post" data-loading="Searching your documents…" data-overlay="no" novalidate>
+        {{ form.hidden_tag() }}
+        {{ form.question.label(class="form-label fw-semibold") }}
+        {{ form.question(class="form-control form-control-lg" + (" is-invalid" if form.question.errors else "")) }}
+        {% for e in form.question.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-end">
+          <div style="min-width:240px">{{ form.document_id.label(class="form-label small") }}{{ form.document_id(class="form-select") }}</div>
+          <button type="submit" class="btn btn-gradient ms-auto"><i class="bi bi-send"></i> Ask</button>
+        </div>
+      </form>
+      {% endif %}
+    </div></div>
+    {% if result %}{% with question=form.question.data %}{% include "documind/_answer.html" %}{% endwith %}{% endif %}
+  </div>
+  <div class="col-xl-4">
+    <div class="card reveal" style="--i:2"><div class="card-body">
+      <h2 class="h6"><i class="bi bi-clock-history text-primary"></i> Recent questions</h2>
+      {% for h in history %}
+        <a class="d-block small py-2 border-bottom text-decoration-none" href="{{ url_for('documind.history_item', analysis_id=h.id) }}">
+          {{ h.title }}<br><span class="text-muted">{{ 'Answered' if h.result.found else 'Not found' }} · {{ h.created_at.strftime('%d %b, %H:%M') }}</span></a>
+      {% else %}<div class="empty-state">Your questions will appear here.</div>{% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

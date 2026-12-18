@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My marks{% endblock %}
+{% block page_title %}Academic Analysis · My marks{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-xl-5"><div class="card reveal"><div class="card-body p-4">
+    <h2 class="h6 mb-3"><i class="bi bi-plus-circle text-primary"></i> Add a subject</h2>
+    {% with button="Add subject" %}{% include "edupredict/_record_form.html" %}{% endwith %}
+  </div></div></div>
+  <div class="col-xl-7">
+    <div class="d-flex align-items-center mb-2 reveal"><h2 class="h6 mb-0 me-auto">My subjects <span class="badge badge-soft">{{ subjects|length }}</span></h2>
+      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edupredict.index') }}"><i class="bi bi-graph-up"></i> See analysis</a></div>
+    {% if subjects %}
+    <div class="card reveal"><div class="table-responsive"><table class="table table-hover align-middle mb-0 small">
+      <thead><tr><th>Sem</th><th>Subject</th><th>Credits</th><th>Internal</th><th>External</th><th>Attendance</th><th></th></tr></thead>
+      <tbody>{% for s in subjects %}{% set r = s.record %}
+        <tr><td>{{ s.semester }}</td><td class="fw-semibold">{{ s.subject_name }}{% if s.subject_code %}<div class="text-muted fw-normal">{{ s.subject_code }}</div>{% endif %}</td>
+          <td>{{ s.credits|round(1) }}</td>
+          <td>{{ '%g'|format(r.internal_marks) if r and r.internal_marks is not none else '—' }}{% if r %}/{{ '%g'|format(r.internal_max) }}{% endif %}</td>
+          <td>{% if r and r.external_marks is not none %}{{ '%g'|format(r.external_marks) }}/{{ '%g'|format(r.external_max) }}{% else %}<span class="badge text-bg-warning">pending</span>{% endif %}</td>
+          <td>{{ '%g%%'|format(r.attendance) if r and r.attendance is not none else '—' }}</td>
+          <td class="text-end text-nowrap"><a class="btn btn-sm btn-light" href="{{ url_for('edupredict.edit_record', subject_id=s.id) }}" aria-label="Edit"><i class="bi bi-pencil"></i></a>
+            <form method="post" action="{{ url_for('edupredict.delete_record', subject_id=s.id) }}" class="d-inline">{{ action_form.hidden_tag() }}
+              <button class="btn btn-sm btn-light text-danger" aria-label="Delete {{ s.subject_name }}"><i class="bi bi-trash"></i></button></form></td></tr>
+      {% endfor %}</tbody></table></div></div>
+    {% else %}<div class="card reveal"><div class="card-body empty-state text-center py-5 border-0"><i class="bi bi-journal-plus fs-1 text-primary"></i>
+      <p class="mt-2 mb-0">No subjects yet. Add your subjects and marks to see your analysis.</p></div></div>{% endif %}
+  </div>
+</div>
+{% endblock %}
