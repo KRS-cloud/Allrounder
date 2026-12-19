@@ -110,11 +110,16 @@ def generate(track_id, slug, number, kind):
         abort(404)
     track, subject, chapter = _chapter_or_404(track_id, slug, number)
     key = catalog.chapter_key(track, subject, number)
+    back = url_for("syllabus.chapter", track_id=track["id"], slug=subject["slug"], number=number, tab=kind)
+    if not llm.is_enabled():
+        flash("AI is not switched on yet. Add GEMINI_API_KEY (and LLM_PROVIDER=gemini) to the .env file, "
+              "then stop and start the app again.", "warning")
+        return redirect(back)
     refresh = request.form.get("refresh") == "1"
     try:
         ai.generate(key, kind, _context(track, subject, chapter), refresh=refresh)
     except (llm.LLMError, ValueError) as exc:
         log.warning("Chapter %s %s failed: %s", key, kind, exc)
-        flash(f"Could not make the {ai.KINDS[kind].lower()}: {exc}", "warning")
-    return redirect(url_for("syllabus.chapter", track_id=track["id"], slug=subject["slug"], number=number,
-                            tab=kind))
+        message = str(exc) if isinstance(exc, llm.LLMError) else "the AI answer was incomplete. Please try again."
+        flash(f"Could not make the {ai.KINDS[kind].lower()}: {message}", "warning")
+    return redirect(back)

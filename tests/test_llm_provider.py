@@ -64,3 +64,36 @@ def test_gemini_blocked_prompt(gemini_app, monkeypatch):
     monkeypatch.setattr(llm, "_gemini_client", lambda: _fake_client(reply))
     with pytest.raises(llm.LLMError, match="declined"):
         llm.generate("system", "question")
+
+
+def test_gemini_retries_without_thinking_on_older_models(gemini_app, monkeypatch):
+    from google.genai import errors
+
+    configs = []
+
+    def generate_content(**kwargs):
+        configs.append(kwargs["config"])
+        if kwargs["config"].thinking_config is not None:
+            raise errors.ClientError(400, {"error": {"code": 400, "status": "INVALID_ARGUMENT",
+                                                     "message": "thinking_level is not supported"}})
+        return SimpleNamespace(text='{"ok": true}', prompt_feedback=None)
+
+    client = SimpleNamespace(models=SimpleNamespace(generate_content=generate_content))
+    monkeypatch.setattr(llm, "_gemini_client", lambda: client)
+    assert llm.generate("system", "question") == '{"ok": true}'
+    assert len(configs) == 2 and configs[1].thinking_config is None
+
+
+def test_missing_gemini_library_gives_clear_message(gemini_app, monkeypatch):
+    import builtins
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *args, **kwargs):
+        if name == "google" or name.startswith("google.genai"):
+            raise ImportError(name)
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    with pytest.raises(llm.LLMError, match="pip install -r requirements.txt"):
+        llm.generate("system", "question")

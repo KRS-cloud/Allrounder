@@ -76,7 +76,7 @@ def test_syllabus_pages_render(student):
     assert b"Real Numbers" in student.get("/syllabus/cbse-10/mathematics").data
     page = student.get("/syllabus/cbse-10/mathematics/1")
     assert page.status_code == 200 and b"Real Numbers" in page.data
-    assert b"AI study tools are off" in page.data
+    assert b"AI is not switched on yet" in page.data and b"GEMINI_API_KEY" in page.data
     assert student.get("/syllabus/cbse-10/mathematics/999").status_code == 404
     assert student.get("/syllabus/nope").status_code == 404
     assert b"Semester 3" in student.get("/syllabus/btech-cse").data

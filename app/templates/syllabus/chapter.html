@@ -14,9 +14,11 @@
 </div></div>
 
 {% if not llm_enabled %}
-<div class="alert alert-warning mt-3 small"><strong>AI study tools are off.</strong> The app owner has not added an AI key yet
-  (<code>ANTHROPIC_API_KEY</code>). Material saved earlier still shows below. You can also upload your own notes for this
-  chapter in <a href="{{ url_for('documind.index') }}">Document Intelligence</a> to get summaries and quizzes without AI.</div>
+<div class="alert alert-warning mt-3 small"><strong>AI is not switched on yet, so these buttons cannot make anything.</strong>
+  To switch it on: open the <code>.env</code> file, add <code>LLM_PROVIDER=gemini</code> and <code>GEMINI_API_KEY=your-key</code>
+  (free key from Google AI Studio), run <code>pip install -r requirements.txt</code>, then stop and start the app again.
+  Without AI you can still upload your own notes for this chapter in
+  <a href="{{ url_for('documind.index') }}">Document Intelligence</a> to get summaries and quizzes.</div>
 {% endif %}
 
 <ul class="nav nav-pills mt-3 gap-2" role="tablist">
@@ -30,7 +32,7 @@
 <form method="post" action="{{ url_for('syllabus.generate', track_id=track.id, slug=subject.slug, number=number, kind=kind) }}"
       data-loading="Making the {{ label|lower }}…" class="d-inline">
   {{ action_form.hidden_tag() }}{% if refresh %}<input type="hidden" name="refresh" value="1">{% endif %}
-  <button class="btn {{ 'btn-outline-secondary btn-sm' if refresh else 'btn-primary' }}" {% if not llm_enabled %}disabled{% endif %}>
+  <button class="btn {{ 'btn-outline-secondary btn-sm' if refresh else 'btn-primary' }}">
     <i class="bi bi-{{ 'arrow-repeat' if refresh else 'stars' }}"></i> {{ 'Make a new version' if refresh else 'Make ' ~ label|lower }}</button>
 </form>
 {% endmacro %}

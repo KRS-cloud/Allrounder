@@ -38,8 +38,13 @@ def _client():
 
 
 def _gemini_client():
-    from google import genai
-    from google.genai import types
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError as exc:
+        raise LLMError(
+            "The Gemini library is not installed. Run: pip install -r requirements.txt, then restart the app."
+        ) from exc
 
     return genai.Client(
         api_key=current_app.config["GEMINI_API_KEY"],
@@ -56,18 +61,35 @@ def generate(system: str, prompt: str, max_tokens: int = 4000) -> str:
     return _generate_anthropic(system, prompt, max_tokens)
 
 
+def _gemini_config(types, system, max_tokens, thinking=True):
+    options = {
+        "system_instruction": system,
+        # Gemini counts its hidden "thinking" inside the output limit, so leave extra room
+        # or long JSON answers get cut off.
+        "max_output_tokens": max_tokens + 8000,
+    }
+    if thinking:
+        options["thinking_config"] = types.ThinkingConfig(thinking_level="LOW")
+    return types.GenerateContentConfig(**options)
+
+
 def _generate_gemini(system: str, prompt: str, max_tokens: int) -> str:
+    client = _gemini_client()
     from google.genai import errors, types
 
+    model = current_app.config["LLM_MODEL"]
     try:
-        response = _gemini_client().models.generate_content(
-            model=current_app.config["LLM_MODEL"],
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system,
-                max_output_tokens=max_tokens,
-            ),
-        )
+        try:
+            response = client.models.generate_content(
+                model=model, contents=prompt, config=_gemini_config(types, system, max_tokens)
+            )
+        except errors.ClientError as exc:
+            # Older Gemini models do not accept thinking_level: try once without it.
+            if exc.code != 400 or "think" not in str(exc).lower():
+                raise
+            response = client.models.generate_content(
+                model=model, contents=prompt, config=_gemini_config(types, system, max_tokens, thinking=False)
+            )
     except errors.ClientError as exc:
         if exc.code in (401, 403) or "API_KEY" in str(exc.status or ""):
             raise LLMError("The AI model key is invalid. Check GEMINI_API_KEY.") from exc
