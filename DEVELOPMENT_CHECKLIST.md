@@ -35,7 +35,7 @@ Legend: [x] done and tested · [ ] pending
 - [x] Q&A (RAG) with [S1] citations, source document + page, and a clear "not found in your documents"
 - [x] Summaries: overview, section-wise, important points, likely exam topics; LLM version adds simple explanations of difficult concepts
 - [x] Practice: MCQs with instant feedback, flashcards, short and long questions
-- [x] Optional Claude LLM (ANTHROPIC_API_KEY); automatic fallback to extractive method; every result labelled with its method
+- [x] Optional LLM: Google Gemini (GEMINI_API_KEY, free tier) or Claude (ANTHROPIC_API_KEY), chosen by LLM_PROVIDER; automatic fallback to extractive method; every result labelled with its method
 - [x] Rate limits: login 10/min, register 20/hour, upload 30/hour, AI generation 10/min, questions 20/min
 - [x] Animated UI: staggered card entrance, drag-and-drop upload with progress bar, loaders, flip flashcards, quiz feedback, count-up stats, respects "reduce motion"
 - [x] 24 new automated tests (40 total)
@@ -124,6 +124,6 @@ Legend: [x] done and tested · [ ] pending
 
 ### Known limits of Phase 8
 - [ ] Syllabus data is a starter set: school topics follow NCERT/CBSE; ICSE and State Boards use the closest NCERT-pattern class
-- [ ] Chapter AI tools need ANTHROPIC_API_KEY; without it, only saved material and your own uploaded notes work
+- [ ] Chapter AI tools need GEMINI_API_KEY or ANTHROPIC_API_KEY; without it, only saved material and your own uploaded notes work
 - [ ] The live LLM path is tested with a mocked model only
 - [ ] Email sending is tested with the development log only (no real mail server in the build environment)

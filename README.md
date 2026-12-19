@@ -90,11 +90,13 @@ You need **Python 3.11+** and **PostgreSQL 14+**.
 
 ## Database: PostgreSQL or SQLite
 
-PostgreSQL is recommended. For a quick local setup without PostgreSQL, put this in `.env`:
+SQLite is the default for local use (no install needed). `.env.example` already has:
 ```
 DATABASE_URL=sqlite:///edupath.db
 ```
-Everything works the same; run `flask --app run db upgrade` once to create the tables.
+Run `flask --app run db upgrade` once to create the tables. If `DATABASE_URL` is missing in development,
+the app also falls back to this SQLite file. For a real deployment, use PostgreSQL
+(`DATABASE_URL=postgresql://user:password@host:5432/edupath`).
 
 ## DocuMind AI: how it works (simple version)
 
@@ -103,12 +105,12 @@ Everything works the same; run `flask --app run db upgrade` once to create the t
 3. **Understand** – headings, keywords (TF-IDF) and document type are detected, with the reason shown.
 4. **Chunk** – text is split into ~900-character passages that remember their page and section.
 5. **Search** – a question is matched against the student's own passages (TF-IDF, or Sentence Transformers + FAISS).
-6. **Answer** – with an LLM key: Claude answers using only those passages and cites them as [S1], [S2].
+6. **Answer** – with an LLM key: the AI model (Gemini or Claude) answers using only those passages and cites them as [S1], [S2].
    Without a key: the best-matching sentences are shown. If nothing matches well enough, the app says
    **"Not found in your documents"** instead of guessing.
 
 **ML model vs LLM:** EduPredict (Phase 3) trains its own ML models on a dataset and reports measured metrics.
-The LLM (Claude) is a pre-trained model we only call through an API; we do not train it, and every LLM result is labelled.
+The LLM (Gemini or Claude) is a pre-trained model we only call through an API; we do not train it, and every LLM result is labelled.
 
 **Forgot password:** set `MAIL_SERVER`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM` in `.env` to email reset
 links. Without them (in development) the link is printed in the server log so you can still test it.
@@ -116,8 +118,17 @@ links. Without them (in development) the link is printed in the server log so yo
 **Syllabus data** lives in `app/modules/syllabus/data/tracks.json`. It is a starter set (NCERT/CBSE pattern for school,
 common subjects for degrees). Add a board or course by adding a "track" to that file; no code change is needed.
 
-**Optional AI key:** add `ANTHROPIC_API_KEY=...` to `.env` to turn on LLM summaries, quizzes and answers.
-Without it, everything still works using extractive methods. The key stays on the server and is never sent to the browser.
+**Optional AI key:** turn on LLM summaries, quizzes, mind maps and the doubt solver with one of these in `.env`:
+
+| Provider | Settings in `.env` | Cost |
+|---|---|---|
+| Google Gemini | `LLM_PROVIDER=gemini` and `GEMINI_API_KEY=...` (get it at aistudio.google.com/apikey) | Free tier (daily limits) |
+| Claude (Anthropic) | `LLM_PROVIDER=anthropic` and `ANTHROPIC_API_KEY=...` | Paid |
+
+The default models are `gemini-3.8-flash` and `claude-opus-5-5`; change them with `LLM_MODEL`. Restart the app after
+editing `.env`. Without a key, everything still works using extractive methods. The key stays on the server and is
+never sent to the browser. On Gemini's free tier, Google may use your prompts to improve its products, so do not
+send private documents through it.
 
 **Optional better search:** `pip install sentence-transformers` and set `EMBEDDING_BACKEND=sentence-transformers`
 (downloads a ~90 MB model once). Without it, keyword search (TF-IDF) is used.

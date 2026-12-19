@@ -20,6 +20,26 @@ def _bool(name, default=False):
     return value.strip().lower() in ("1", "true", "yes", "on")
 
 
+DEFAULT_LLM_MODELS = {"anthropic": "claude-opus-5-5", "gemini": "gemini-3.8-flash"}
+
+
+def llm_settings(env):
+    """Return (provider, enabled, model) from environment variables."""
+    keys = {"anthropic": env.get("ANTHROPIC_API_KEY", ""), "gemini": env.get("GEMINI_API_KEY", "")}
+    provider = (env.get("LLM_PROVIDER") or "").strip().lower()
+    if not provider:
+        provider = "anthropic" if keys["anthropic"] else "gemini" if keys["gemini"] else ""
+    enabled = _bool_from(env.get("LLM_ENABLED"), True) and bool(keys.get(provider))
+    model = env.get("LLM_MODEL") or DEFAULT_LLM_MODELS.get(provider, "")
+    return provider, enabled, model
+
+
+def _bool_from(value, default):
+    if value is None:
+        return default
+    return value.strip().lower() in ("1", "true", "yes", "on")
+
+
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY")
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
@@ -62,9 +82,12 @@ class Config:
     # ---------- LLM (optional) ----------
     # Without a key the app still works using extractive (non-LLM) methods,
     # and every result is labelled with the method that produced it.
-    LLM_ENABLED = _bool("LLM_ENABLED", True) and bool(os.environ.get("ANTHROPIC_API_KEY"))
-    LLM_MODEL = os.environ.get("LLM_MODEL", "claude-opus-5-5")
-    LLM_EFFORT = os.environ.get("LLM_EFFORT", "low")
+    # LLM_PROVIDER picks the AI service: "gemini" (Google, has a free tier) or
+    # "anthropic" (Claude). If it is not set, the app uses whichever key is present.
+    ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+    GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+    LLM_PROVIDER, LLM_ENABLED, LLM_MODEL = llm_settings(os.environ)
+    LLM_EFFORT = os.environ.get("LLM_EFFORT", "low")  # Claude only
 
     # ---------- Email (password reset) ----------
     MAIL_SERVER = os.environ.get("MAIL_SERVER", "")
@@ -83,6 +106,8 @@ class Config:
 
 class DevelopmentConfig(Config):
     DEBUG = True
+    # No DATABASE_URL? Use a local SQLite file so the app starts without PostgreSQL.
+    SQLALCHEMY_DATABASE_URI = Config.SQLALCHEMY_DATABASE_URI or "sqlite:///edupath.db"
 
 
 class ProductionConfig(Config):

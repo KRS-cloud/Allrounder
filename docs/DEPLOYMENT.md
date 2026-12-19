@@ -2,7 +2,7 @@
 
 You need your own free Render account (https://render.com) and this GitHub repository.
 Nothing secret is stored in the repository: Render creates `SECRET_KEY` for you, and you type the
-optional `ANTHROPIC_API_KEY` into the Render dashboard yourself.
+optional `GEMINI_API_KEY` (or `ANTHROPIC_API_KEY`) into the Render dashboard yourself.
 
 ## Steps
 
@@ -10,7 +10,8 @@ optional `ANTHROPIC_API_KEY` into the Render dashboard yourself.
 2. In Render, click **New > Blueprint** and choose this repository. Render reads `render.yaml` and creates:
    - a web service `edupath-ai` (Python 3.13, gunicorn)
    - a PostgreSQL database `edupath-db`, connected through `DATABASE_URL`
-3. Optional: in the web service, open **Environment** and add `ANTHROPIC_API_KEY` to turn on LLM answers.
+3. Optional: in the web service, open **Environment** and add `GEMINI_API_KEY` (free tier) to turn on LLM answers.
+   To use Claude instead, set `LLM_PROVIDER=anthropic` and add `ANTHROPIC_API_KEY`.
    Without it, the app uses its extractive (non-LLM) methods and labels every result that way.
 4. Wait for the first deploy. The start command runs `flask db upgrade` first, so all tables are created automatically.
 5. Create your admin account: open the web service **Shell** and run
